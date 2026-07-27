@@ -1,0 +1,3381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TravellyAi · Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    /* IslamicInfo palette — same teal & gold for brand family consistency */
+    --teal-900: #0F2A2C;
+    --teal-800: #003F44;
+    --teal-700: #00696e;
+    --teal-500: #2ca4ab;
+    --teal-300: #6AD7DE;
+    --teal-50:  #EAF5F5;
+
+    --gold-700: #9A7C3F;
+    --gold-500: #C5A059;
+    --gold-300: #E2C896;
+    --gold-50:  #FBF6EA;
+
+    /* Travel-specific accents (still in family) */
+    --terracotta: #C77F4E;     /* warm sunset for "adventure" */
+    --sage:       #7DA08A;     /* nature accent */
+
+    --ink-900:  #0F2A2C;
+    --ink-700:  #243738;
+    --ink-500:  #3d494a;
+    --ink-400:  #6d797a;
+    --ink-300:  #9DA8A9;
+    --ink-200:  #D4DCDC;
+    --ink-100:  #EEF2F2;
+
+    --bg:       #F4F7F7;
+    --bg-card:  #FAFBFB;
+    --white:    #FFFFFF;
+
+    /* Map tokens */
+    --map-bg:   #E8EEEE;
+    --map-water:#D4E0E2;
+    --map-park: #DCE5DD;
+
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans:  'Inter', -apple-system, sans-serif;
+    --font-mono:  'JetBrains Mono', monospace;
+
+    --r-sm: 8px;
+    --r-md: 12px;
+    --r-lg: 18px;
+    --r-xl: 24px;
+    --r-pill: 999px;
+
+    --shadow-sm: 0 1px 2px rgba(0,42,44,0.04), 0 1px 3px rgba(0,42,44,0.04);
+    --shadow-md: 0 4px 16px rgba(0,42,44,0.06), 0 1px 3px rgba(0,42,44,0.04);
+    --shadow-lg: 0 12px 40px rgba(0,42,44,0.08), 0 4px 12px rgba(0,42,44,0.05);
+    --shadow-glow: 0 8px 32px rgba(0,105,110,0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--ink-900); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+  .page-wrap { max-width: 1280px; margin: 0 auto; padding: 48px 32px 96px; }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--teal-700); font-weight: 600; margin-bottom: 12px;
+  }
+  .section-label::before { content: ''; width: 24px; height: 1px; background: var(--gold-500); }
+  .section-title { font-family: var(--font-serif); font-size: 32px; font-weight: 600; color: var(--ink-900); letter-spacing: -0.015em; margin-bottom: 8px; }
+  .section-sub { font-size: 14px; color: var(--ink-400); max-width: 600px; line-height: 1.6; margin-bottom: 32px; }
+  .section { margin-bottom: 80px; }
+
+  /* === Browser frame === */
+  .browser-frame { background: var(--bg-card); border-radius: var(--r-xl); overflow: hidden; border: 0.5px solid rgba(0,42,44,0.08); box-shadow: var(--shadow-lg); }
+  .browser-bar { display: flex; align-items: center; gap: 12px; padding: 12px 18px; background: rgba(255,255,255,0.6); border-bottom: 0.5px solid rgba(0,105,110,0.10); }
+  .traffic { display: flex; gap: 6px; }
+  .traffic span { width: 11px; height: 11px; border-radius: 50%; }
+  .traffic span:nth-child(1) { background: #FF5F57; }
+  .traffic span:nth-child(2) { background: #FEBC2E; }
+  .traffic span:nth-child(3) { background: #28C840; }
+  .url-bar { flex: 1; background: rgba(0,105,110,0.05); padding: 6px 14px; border-radius: var(--r-pill); font-size: 12px; color: var(--ink-400); display: flex; align-items: center; gap: 8px; }
+
+  /* Top nav */
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 36px; background: rgba(255,255,255,0.85); backdrop-filter: blur(10px); border-bottom: 0.5px solid rgba(0,105,110,0.10); }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-mark {
+    width: 32px; height: 32px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--teal-700), var(--teal-500));
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,105,110,0.25);
+    color: white; position: relative;
+  }
+  .logo-mark::after {
+    content: ''; position: absolute; top: -2px; right: -2px;
+    width: 8px; height: 8px; border-radius: 50%; background: var(--gold-500);
+    border: 1.5px solid white;
+  }
+  .logo-text { font-family: var(--font-serif); font-size: 18px; font-weight: 600; color: var(--teal-900); letter-spacing: -0.01em; }
+  .logo-text em { color: var(--gold-500); font-style: italic; font-weight: 500; }
+  .nav-links { display: flex; gap: 28px; font-size: 13px; color: var(--ink-500); }
+  .nav-links a { color: inherit; text-decoration: none; position: relative; padding-bottom: 4px; }
+  .nav-links a.active { color: var(--teal-700); font-weight: 500; }
+  .nav-links a.active::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1.5px; background: var(--gold-500); }
+  .nav-actions { display: flex; gap: 10px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: var(--r-pill); font-size: 12.5px; font-weight: 500; border: none; cursor: pointer; text-decoration: none; transition: all 0.2s ease; }
+  .btn-ghost { background: transparent; color: var(--ink-700); }
+  .btn-outline { background: rgba(255,255,255,0.6); color: var(--teal-700); border: 0.5px solid rgba(0,105,110,0.25); }
+  .btn-primary { background: linear-gradient(135deg, var(--teal-700), var(--teal-500)); color: white; box-shadow: 0 2px 8px rgba(0,105,110,0.25); }
+  .btn-gold { background: linear-gradient(135deg, var(--gold-500), var(--gold-700)); color: white; box-shadow: 0 2px 8px rgba(154,124,63,0.25); }
+  .btn-lg { padding: 12px 22px; font-size: 14px; }
+
+  /* ============================================ */
+  /* HERO                                          */
+  /* ============================================ */
+  .hero {
+    position: relative;
+    padding: 72px 48px 56px;
+    background:
+      radial-gradient(50% 70% at 12% 20%, rgba(44,164,171,0.18), transparent 60%),
+      radial-gradient(40% 60% at 88% 30%, rgba(199,127,78,0.12), transparent 65%),
+      radial-gradient(50% 60% at 50% 100%, rgba(197,160,89,0.10), transparent 65%),
+      var(--bg);
+    overflow: hidden;
+  }
+  .hero-deco { position: absolute; border-radius: 50%; border: 0.5px solid rgba(0,105,110,0.12); opacity: 0.5; pointer-events: none; }
+  .hd1 { top: 30px; left: 50px; width: 80px; height: 80px; }
+  .hd2 { top: 10px; left: 30px; width: 120px; height: 120px; opacity: 0.4; }
+  .hd3 { bottom: 40px; right: 60px; width: 50px; height: 50px; transform: rotate(45deg); border-radius: 0; border-color: rgba(199,127,78,0.25); }
+
+  .hero-grid { position: relative; display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; }
+
+  .hero-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; background: rgba(255,255,255,0.7);
+    border: 0.5px solid rgba(0,105,110,0.18);
+    border-radius: var(--r-pill);
+    font-size: 11px; letter-spacing: 0.1em; font-weight: 500;
+    color: var(--teal-700); text-transform: uppercase;
+    margin-bottom: 22px; backdrop-filter: blur(8px);
+  }
+  .hero-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-500); box-shadow: 0 0 0 3px rgba(197,160,89,0.2); }
+  .hero-pill .divider { width: 1px; height: 10px; background: rgba(0,105,110,0.2); }
+
+  h1.hero-title { font-family: var(--font-serif); font-size: 56px; font-weight: 600; line-height: 1.05; letter-spacing: -0.025em; color: var(--ink-900); margin-bottom: 18px; }
+  h1.hero-title .grad {
+    background: linear-gradient(90deg, var(--teal-700) 0%, var(--teal-500) 50%, var(--gold-500) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    font-style: italic; font-weight: 500;
+  }
+  .hero-sub { font-size: 16px; color: var(--ink-500); line-height: 1.65; max-width: 480px; margin-bottom: 24px; }
+
+  /* Search bar — natural language */
+  .search-prompt {
+    display: flex; gap: 6px; padding: 8px;
+    background: rgba(255,255,255,0.95);
+    border: 0.5px solid rgba(0,105,110,0.18);
+    border-radius: var(--r-lg);
+    box-shadow: 0 8px 32px rgba(0,105,110,0.08), inset 0 0 0 1px rgba(255,255,255,0.6);
+    margin-bottom: 18px; align-items: center;
+  }
+  .search-prompt-input {
+    flex: 1; padding: 10px 14px; min-width: 0;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .search-prompt-input .ai-orb {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--teal-700), var(--teal-500), var(--gold-500));
+    display: flex; align-items: center; justify-content: center;
+    color: white; flex-shrink: 0; box-shadow: 0 2px 8px rgba(0,105,110,0.25);
+  }
+  .search-prompt-input .placeholder {
+    font-family: var(--font-serif); font-style: italic; font-size: 15px;
+    color: var(--ink-400); letter-spacing: -0.005em;
+  }
+  .search-prompt-input .placeholder .typed { color: var(--ink-700); font-style: normal; font-family: var(--font-sans); font-size: 13.5px; }
+  .search-prompt-input .cursor {
+    display: inline-block; width: 1.5px; height: 16px; background: var(--teal-700);
+    margin-left: 2px; animation: blink 1s steps(2) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .search-prompt button { padding: 10px 18px; border-radius: var(--r-md); }
+
+  .quick-prompts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 28px; }
+  .quick-prompt {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 11px; border-radius: var(--r-pill);
+    background: rgba(255,255,255,0.6); border: 0.5px solid rgba(0,105,110,0.18);
+    font-size: 11px; color: var(--teal-700); font-weight: 500; cursor: pointer;
+  }
+  .quick-prompt:hover { background: var(--teal-50); }
+  .quick-prompt .emoji { font-size: 12px; }
+
+  .hero-stats { display: flex; gap: 32px; padding-top: 22px; border-top: 0.5px solid rgba(0,105,110,0.12); }
+  .stat-num { font-family: var(--font-serif); font-size: 24px; font-weight: 500; color: var(--teal-700); letter-spacing: -0.01em; }
+  .stat-num.gold { color: var(--gold-500); }
+  .stat-label { font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-400); margin-top: 2px; }
+
+  /* === Hero right: AI chat preview card === */
+  .chat-preview {
+    position: relative;
+    background: rgba(255,255,255,0.65);
+    backdrop-filter: blur(20px);
+    border: 0.5px solid rgba(0,105,110,0.15);
+    border-radius: var(--r-xl);
+    padding: 22px;
+    box-shadow: var(--shadow-lg), inset 0 0 0 1px rgba(255,255,255,0.5);
+  }
+  .chat-preview::before {
+    content: ''; position: absolute; top: -1px; left: 24px; right: 24px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-500), transparent);
+  }
+  .chat-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 0.5px solid rgba(0,105,110,0.10); }
+  .chat-avatar {
+    width: 32px; height: 32px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--teal-700), var(--teal-500), var(--gold-500));
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow-glow);
+    color: white;
+    position: relative;
+  }
+  .chat-avatar::after {
+    content: ''; position: absolute; bottom: -2px; right: -2px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--gold-500); border: 2px solid white;
+  }
+  .chat-meta-row { display: flex; flex-direction: column; flex: 1; }
+  .chat-name { font-family: var(--font-serif); font-size: 15px; font-weight: 600; color: var(--ink-900); }
+  .chat-status { font-size: 10.5px; color: var(--ink-400); display: flex; align-items: center; gap: 5px; }
+  .chat-status::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--teal-500); box-shadow: 0 0 0 2px rgba(44,164,171,0.2); }
+  .chat-trip-tag {
+    padding: 4px 10px; border-radius: var(--r-pill);
+    background: var(--gold-50); color: var(--gold-700);
+    font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em;
+  }
+
+  .chat-bubble {
+    padding: 10px 14px; border-radius: var(--r-md);
+    font-size: 12.5px; line-height: 1.55;
+    margin-bottom: 8px; max-width: 90%;
+  }
+  .bubble-user {
+    background: var(--teal-50); color: var(--teal-900);
+    margin-left: auto; border-bottom-right-radius: 4px;
+  }
+  .bubble-ai {
+    background: rgba(255,255,255,0.85); color: var(--ink-700);
+    border: 0.5px solid rgba(0,105,110,0.10);
+    border-bottom-left-radius: 4px;
+  }
+  .bubble-ai-day {
+    font-family: var(--font-serif); font-size: 13px; font-weight: 600;
+    color: var(--teal-900); margin-bottom: 4px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .bubble-ai-day .day-dot {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-500), var(--gold-700));
+    color: white; font-size: 10px; font-weight: 600; font-family: var(--font-sans);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .bubble-stops { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .bubble-stop {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 8px; background: var(--bg);
+    border-radius: var(--r-sm); font-size: 11.5px;
+  }
+  .bubble-stop .time { font-family: var(--font-mono); font-size: 10px; color: var(--ink-400); flex-shrink: 0; }
+  .bubble-stop .name { color: var(--ink-700); font-weight: 500; flex: 1; }
+  .bubble-stop .price { font-family: var(--font-mono); font-size: 10.5px; color: var(--gold-700); font-weight: 500; flex-shrink: 0; }
+
+  .chat-input-row {
+    display: flex; gap: 6px; align-items: center;
+    margin-top: 14px; padding: 6px 6px 6px 14px;
+    background: rgba(255,255,255,0.85);
+    border: 0.5px solid rgba(0,105,110,0.18);
+    border-radius: var(--r-pill);
+  }
+  .chat-input-row span { flex: 1; font-size: 12px; color: var(--ink-400); }
+  .chat-input-row .send-btn {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal-700), var(--teal-500));
+    color: white; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* === Quick stats strip + smart alert === */
+  .quick-stats {
+    padding: 22px 36px; background: white;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 0.5px solid rgba(0,42,44,0.06);
+    border-bottom: 0.5px solid rgba(0,42,44,0.06);
+  }
+  .qs-item { text-align: center; padding: 0 16px; border-right: 0.5px solid rgba(0,42,44,0.08); }
+  .qs-item:last-child { border-right: none; }
+  .qs-icon { width: 28px; height: 28px; border-radius: 7px; background: var(--teal-50); color: var(--teal-700); display: flex; align-items: center; justify-content: center; margin: 0 auto 6px; }
+  .qs-icon.gold { background: var(--gold-50); color: var(--gold-700); }
+  .qs-num { font-family: var(--font-serif); font-size: 18px; font-weight: 600; color: var(--ink-900); }
+  .qs-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-400); margin-top: 1px; }
+
+  /* === Featured trips strip === */
+  .featured-section { padding: 28px 36px 36px; background: white; }
+  .featured-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 20px; }
+  .featured-head h3 { font-family: var(--font-serif); font-size: 22px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink-900); }
+  .featured-head h3 em { color: var(--gold-500); font-style: italic; font-weight: 500; }
+  .featured-head .sub { font-size: 12.5px; color: var(--ink-400); margin-top: 2px; }
+  .featured-head .see-all { font-size: 12px; color: var(--teal-700); font-weight: 500; text-decoration: none; }
+
+  .trips-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .trip-card {
+    background: white; border-radius: var(--r-lg);
+    border: 0.5px solid rgba(0,42,44,0.08); overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .trip-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .trip-image {
+    height: 140px; position: relative; overflow: hidden;
+  }
+  .trip-image::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(15,42,44,0.55) 100%);
+  }
+  /* Tokyo */
+  .trip-img-tokyo {
+    background:
+      radial-gradient(60% 50% at 30% 70%, rgba(199,127,78,0.4), transparent 70%),
+      linear-gradient(180deg, #2A4548 0%, #4A6062 50%, #C77F4E 100%);
+    position: relative;
+  }
+  .trip-img-tokyo::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 60%;
+    background:
+      linear-gradient(transparent, rgba(15,42,44,0.4)),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200' preserveAspectRatio='none'><g fill='rgba(15,42,44,0.6)'><rect x='10' y='100' width='40' height='100'/><rect x='55' y='80' width='30' height='120'/><rect x='90' y='110' width='35' height='90'/><rect x='130' y='60' width='45' height='140'/><rect x='180' y='90' width='30' height='110'/><rect x='215' y='40' width='50' height='160'/><polygon points='240,40 215,40 240,20'/><rect x='270' y='80' width='35' height='120'/><rect x='310' y='100' width='40' height='100'/><rect x='355' y='70' width='30' height='130'/><rect x='390' y='95' width='35' height='105'/><rect x='430' y='50' width='45' height='150'/><rect x='480' y='85' width='30' height='115'/><rect x='515' y='105' width='40' height='95'/><rect x='560' y='75' width='35' height='125'/></g></svg>") no-repeat bottom;
+    background-size: cover, cover;
+  }
+  /* Bali */
+  .trip-img-bali {
+    background:
+      radial-gradient(70% 60% at 50% 30%, rgba(199,127,78,0.35), transparent 70%),
+      linear-gradient(180deg, #5B8068 0%, #7DA08A 50%, #A8C2A1 100%);
+    position: relative;
+  }
+  .trip-img-bali::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 60%;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200' preserveAspectRatio='none'><path d='M 0 200 L 0 140 Q 100 80 200 110 Q 300 130 400 90 Q 500 60 600 100 L 600 200 Z' fill='rgba(15,42,44,0.4)'/><path d='M 0 200 L 0 170 Q 150 130 300 150 Q 450 170 600 140 L 600 200 Z' fill='rgba(15,42,44,0.6)'/></svg>") no-repeat bottom;
+    background-size: cover;
+  }
+  /* Lisbon */
+  .trip-img-lisbon {
+    background:
+      radial-gradient(60% 50% at 70% 30%, rgba(226,200,150,0.35), transparent 70%),
+      linear-gradient(180deg, #C5A059 0%, #C77F4E 60%, #8B5A3C 100%);
+    position: relative;
+  }
+  .trip-img-lisbon::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 70%;
+    background:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200' preserveAspectRatio='none'><g fill='rgba(15,42,44,0.5)'><polygon points='30,130 60,130 60,90 75,90 75,130 100,130 100,200 30,200'/><polygon points='110,150 140,150 140,110 160,110 160,150 180,150 180,200 110,200'/><polygon points='190,140 220,140 220,100 235,100 235,140 260,140 260,200 190,200'/><polygon points='270,160 300,160 300,120 320,120 320,160 340,160 340,200 270,200'/><polygon points='350,135 380,135 380,95 400,95 400,135 420,135 420,200 350,200'/><polygon points='430,155 460,155 460,115 480,115 480,155 500,155 500,200 430,200'/><polygon points='510,140 540,140 540,100 560,100 560,140 580,140 580,200 510,200'/></g></svg>") no-repeat bottom;
+    background-size: cover;
+  }
+
+  .trip-tag-row {
+    position: absolute; top: 10px; left: 10px; right: 10px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    z-index: 2;
+  }
+  .trip-tag {
+    padding: 3px 9px; border-radius: var(--r-pill);
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(6px);
+    font-size: 9.5px; letter-spacing: 0.08em; font-weight: 600;
+    color: var(--teal-700);
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .trip-tag.gold {
+    background: linear-gradient(135deg, var(--gold-500), var(--gold-700));
+    color: white;
+  }
+  .trip-tag .star { color: var(--gold-500); }
+  .trip-tag.gold .star { color: white; }
+  .trip-fav {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: rgba(255,255,255,0.18); backdrop-filter: blur(6px);
+    border: 0.5px solid rgba(255,255,255,0.3);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .trip-image-title {
+    position: absolute; bottom: 10px; left: 12px; right: 12px;
+    color: white; z-index: 2;
+  }
+  .trip-image-title .place {
+    font-family: var(--font-serif); font-size: 18px; font-weight: 600;
+    letter-spacing: -0.01em; line-height: 1.1;
+  }
+  .trip-image-title .meta {
+    font-size: 10.5px; opacity: 0.85; margin-top: 2px;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .trip-body { padding: 12px 14px 14px; }
+  .trip-byline { font-size: 11px; color: var(--ink-500); display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .trip-byline .author-pic {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal-700), var(--gold-500));
+  }
+  .trip-byline .review-stars { color: var(--gold-500); margin-left: auto; }
+  .trip-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 10px; border-top: 0.5px solid rgba(0,42,44,0.06);
+  }
+  .trip-price { display: flex; flex-direction: column; }
+  .trip-price .label { font-size: 9.5px; letter-spacing: 0.12em; color: var(--ink-400); text-transform: uppercase; }
+  .trip-price .val { font-family: var(--font-serif); font-size: 17px; font-weight: 600; color: var(--teal-700); }
+  .trip-price .val .small { font-size: 11px; color: var(--ink-400); font-weight: 400; }
+  .trip-cta {
+    padding: 6px 12px; border-radius: var(--r-pill);
+    background: var(--teal-700); color: white;
+    font-size: 11px; font-weight: 500; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+
+  /* ============================================ */
+  /* SECTION 2: Trip planner workspace            */
+  /* ============================================ */
+  .workspace-frame {
+    background: var(--bg-card); border-radius: var(--r-xl); overflow: hidden;
+    border: 0.5px solid rgba(0,42,44,0.08); box-shadow: var(--shadow-lg);
+  }
+  .workspace-header {
+    padding: 18px 28px; background: white;
+    border-bottom: 0.5px solid rgba(0,42,44,0.06);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .workspace-back {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--ink-500);
+  }
+  .workspace-trip-info { display: flex; flex-direction: column; align-items: center; }
+  .workspace-trip-info .name { font-family: var(--font-serif); font-size: 18px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink-900); }
+  .workspace-trip-info .meta { font-size: 11px; color: var(--ink-400); display: flex; align-items: center; gap: 8px; margin-top: 1px; }
+  .workspace-trip-info .meta .dot-sep { width: 2px; height: 2px; border-radius: 50%; background: var(--ink-300); }
+  .workspace-actions { display: flex; gap: 8px; }
+  .ws-icon-btn {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--bg); color: var(--ink-700);
+    display: flex; align-items: center; justify-content: center;
+    border: 0.5px solid rgba(0,42,44,0.08);
+  }
+
+  .workspace-body {
+    display: grid;
+    grid-template-columns: 0.8fr 1fr 0.7fr;
+    height: 600px;
+  }
+  /* LEFT: chat panel */
+  .ws-chat {
+    background: var(--bg);
+    border-right: 0.5px solid rgba(0,42,44,0.06);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .ws-chat-header {
+    padding: 14px 18px; background: white;
+    border-bottom: 0.5px solid rgba(0,42,44,0.06);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .ws-chat-header .ai-orb-sm {
+    width: 26px; height: 26px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--teal-700), var(--teal-500), var(--gold-500));
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ws-chat-header .name { font-family: var(--font-serif); font-size: 14px; font-weight: 600; color: var(--ink-900); }
+  .ws-chat-header .status { font-size: 10px; color: var(--ink-400); display: flex; align-items: center; gap: 4px; }
+  .ws-chat-header .status::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--teal-500); }
+
+  .ws-chat-body {
+    flex: 1; overflow: hidden; padding: 14px 16px;
+  }
+  .ws-msg {
+    border-radius: var(--r-md); padding: 10px 12px;
+    font-size: 12px; line-height: 1.55;
+    margin-bottom: 8px; max-width: 88%;
+  }
+  .ws-msg-user { background: var(--teal-700); color: white; margin-left: auto; border-bottom-right-radius: 4px; }
+  .ws-msg-ai {
+    background: white; color: var(--ink-700);
+    border: 0.5px solid rgba(0,42,44,0.06);
+    border-bottom-left-radius: 4px;
+    box-shadow: var(--shadow-sm);
+  }
+  .ws-suggest-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .ws-chip {
+    padding: 4px 9px; border-radius: var(--r-pill);
+    background: white; border: 0.5px solid rgba(0,105,110,0.18);
+    font-size: 10px; color: var(--teal-700); font-weight: 500;
+  }
+
+  .ws-chat-input {
+    background: white; border-top: 0.5px solid rgba(0,42,44,0.06);
+    padding: 10px 14px; display: flex; gap: 6px; align-items: center;
+  }
+  .ws-chat-input-field {
+    flex: 1; padding: 8px 14px;
+    background: var(--bg); border-radius: var(--r-pill);
+    font-size: 11.5px; color: var(--ink-400);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .ws-chat-input-send {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal-700), var(--teal-500));
+    color: white; display: flex; align-items: center; justify-content: center;
+  }
+  .ws-chat-input-mic {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--bg); color: var(--ink-500);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* CENTER: itinerary timeline */
+  .ws-itinerary {
+    overflow: hidden; background: white;
+    display: flex; flex-direction: column;
+  }
+  .ws-itin-day-bar {
+    display: flex; gap: 4px; padding: 12px 18px 10px;
+    border-bottom: 0.5px solid rgba(0,42,44,0.06);
+    overflow-x: auto;
+  }
+  .ws-itin-day-pill {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 6px 12px; border-radius: var(--r-md);
+    font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-400); cursor: pointer;
+    flex-shrink: 0; min-width: 56px;
+    border: 0.5px solid transparent;
+  }
+  .ws-itin-day-pill.active {
+    background: linear-gradient(135deg, var(--teal-700), var(--teal-500));
+    color: white;
+  }
+  .ws-itin-day-pill .num { font-family: var(--font-serif); font-size: 16px; font-weight: 600; color: var(--ink-900); margin-top: 1px; letter-spacing: -0.01em; }
+  .ws-itin-day-pill.active .num { color: white; }
+
+  .ws-itin-body { flex: 1; overflow: hidden; padding: 14px 18px; }
+  .ws-day-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .ws-day-title { font-family: var(--font-serif); font-size: 17px; font-weight: 600; color: var(--ink-900); letter-spacing: -0.015em; }
+  .ws-day-summary { font-size: 11px; color: var(--ink-400); margin-top: 1px; }
+  .ws-day-cost { font-family: var(--font-serif); font-size: 18px; font-weight: 600; color: var(--gold-700); letter-spacing: -0.01em; }
+  .ws-day-cost-sub { font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-400); text-align: right; }
+
+  .ws-timeline { position: relative; padding-left: 22px; }
+  .ws-timeline::before {
+    content: ''; position: absolute; left: 8px; top: 8px; bottom: 20px;
+    width: 1.5px; background: linear-gradient(180deg, var(--teal-500), var(--gold-500));
+    border-radius: 1px;
+  }
+  .ws-stop {
+    position: relative; padding: 0 0 14px 14px;
+    margin-bottom: 4px;
+  }
+  .ws-stop::before {
+    content: ''; position: absolute; left: -22px; top: 4px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: white; border: 2px solid var(--teal-700);
+    box-shadow: 0 0 0 3px rgba(0,105,110,0.1);
+  }
+  .ws-stop.food::before { border-color: var(--terracotta); box-shadow: 0 0 0 3px rgba(199,127,78,0.15); }
+  .ws-stop.hotel::before { border-color: var(--gold-500); box-shadow: 0 0 0 3px rgba(197,160,89,0.15); }
+  .ws-stop-card {
+    background: var(--bg-card);
+    border: 0.5px solid rgba(0,42,44,0.06);
+    border-radius: var(--r-md);
+    padding: 10px 12px;
+  }
+  .ws-stop-row { display: flex; align-items: center; gap: 8px; }
+  .ws-stop-time { font-family: var(--font-mono); font-size: 10.5px; color: var(--teal-700); font-weight: 600; flex-shrink: 0; }
+  .ws-stop-tag {
+    padding: 2px 7px; border-radius: 4px;
+    background: var(--teal-50); color: var(--teal-700);
+    font-size: 9px; letter-spacing: 0.06em; font-weight: 600;
+    text-transform: uppercase;
+  }
+  .ws-stop-tag.food { background: rgba(199,127,78,0.12); color: var(--terracotta); }
+  .ws-stop-tag.hotel { background: var(--gold-50); color: var(--gold-700); }
+  .ws-stop-name { font-family: var(--font-serif); font-size: 14px; font-weight: 600; color: var(--ink-900); margin-top: 4px; line-height: 1.3; }
+  .ws-stop-meta { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--ink-500); margin-top: 3px; }
+  .ws-stop-meta .star { color: var(--gold-500); }
+  .ws-stop-meta .dot-sep { width: 2px; height: 2px; border-radius: 50%; background: var(--ink-300); }
+  .ws-stop-cost { font-family: var(--font-mono); font-size: 11px; color: var(--gold-700); font-weight: 600; margin-left: auto; }
+
+  /* RIGHT: map + budget */
+  .ws-side {
+    display: flex; flex-direction: column;
+    background: var(--bg);
+  }
+  .ws-map {
+    flex: 1; position: relative; background: var(--map-bg);
+    overflow: hidden; min-height: 320px;
+  }
+  .ws-map-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ws-map-pin {
+    position: absolute; transform: translate(-50%, -100%);
+  }
+  .ws-pin-circle {
+    width: 28px; height: 28px; border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    background: linear-gradient(135deg, var(--teal-700), var(--teal-500));
+    box-shadow: 0 3px 8px rgba(0,42,44,0.3), 0 0 0 2.5px white;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-family: var(--font-serif); font-size: 12px; font-weight: 600;
+  }
+  .ws-pin-circle .num { transform: rotate(45deg); }
+  .ws-pin-circle.food { background: linear-gradient(135deg, var(--terracotta), #A66838); }
+  .ws-pin-circle.hotel { background: linear-gradient(135deg, var(--gold-500), var(--gold-700)); }
+
+  .ws-map-controls {
+    position: absolute; top: 12px; right: 12px;
+    background: white; border-radius: var(--r-md);
+    box-shadow: var(--shadow-sm);
+    border: 0.5px solid rgba(0,42,44,0.08);
+    overflow: hidden;
+  }
+  .ws-map-control-btn {
+    width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;
+    border-bottom: 0.5px solid rgba(0,42,44,0.08); color: var(--ink-700);
+  }
+  .ws-map-control-btn:last-child { border-bottom: none; }
+  .ws-map-day-pill {
+    position: absolute; top: 12px; left: 12px;
+    background: white; padding: 5px 12px;
+    border-radius: var(--r-pill);
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;
+    color: var(--teal-700);
+    box-shadow: var(--shadow-sm); border: 0.5px solid rgba(0,42,44,0.06);
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .ws-map-day-pill::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--gold-500); }
+
+  .ws-budget {
+    background: white; padding: 16px 18px;
+    border-top: 0.5px solid rgba(0,42,44,0.06);
+  }
+  .ws-budget-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 10px; }
+  .ws-budget-label { font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-400); font-weight: 600; }
+  .ws-budget-total { font-family: var(--font-serif); font-size: 22px; font-weight: 600; color: var(--ink-900); letter-spacing: -0.015em; line-height: 1; margin-top: 2px; }
+  .ws-budget-total .of { font-size: 11px; color: var(--ink-400); font-weight: 400; }
+  .ws-budget-status {
+    padding: 3px 8px; border-radius: 4px;
+    background: var(--teal-50); color: var(--teal-700);
+    font-size: 9.5px; letter-spacing: 0.06em; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .ws-budget-bar {
+    height: 6px; background: var(--ink-100);
+    border-radius: 3px; overflow: hidden; margin: 8px 0 12px;
+    display: flex;
+  }
+  .ws-budget-bar > div {
+    height: 100%;
+  }
+  .ws-budget-bar .b-flights { background: var(--teal-700); width: 28%; }
+  .ws-budget-bar .b-hotels { background: var(--teal-500); width: 22%; }
+  .ws-budget-bar .b-food { background: var(--terracotta); width: 14%; }
+  .ws-budget-bar .b-acts { background: var(--gold-500); width: 12%; }
+
+  .ws-budget-legend { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 12px; }
+  .ws-budget-legend-row { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--ink-700); }
+  .ws-budget-legend-row .swatch { width: 8px; height: 8px; border-radius: 2px; }
+  .ws-budget-legend-row .val { margin-left: auto; font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-500); }
+
+  /* ============================================ */
+  /* SECTION 3: Smart insights / alerts          */
+  /* ============================================ */
+  .insights-block {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+  }
+  .insight-card {
+    background: white; border-radius: var(--r-lg);
+    padding: 18px 20px; border: 0.5px solid rgba(0,42,44,0.08);
+    position: relative; overflow: hidden;
+  }
+  .insight-card::before {
+    content: ''; position: absolute; top: -10px; right: -10px;
+    width: 80px; height: 80px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,105,110,0.06), transparent 70%);
+  }
+  .insight-card.gold::before { background: radial-gradient(circle, rgba(197,160,89,0.15), transparent 70%); }
+  .insight-card.terra::before { background: radial-gradient(circle, rgba(199,127,78,0.12), transparent 70%); }
+  .insight-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .insight-icon {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: var(--teal-50); color: var(--teal-700);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .insight-icon.gold { background: var(--gold-50); color: var(--gold-700); }
+  .insight-icon.terra { background: rgba(199,127,78,0.12); color: var(--terracotta); }
+  .insight-label { font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-700); font-weight: 600; }
+  .insight-confidence {
+    margin-left: auto; font-family: var(--font-mono); font-size: 9.5px;
+    padding: 2px 6px; background: var(--teal-50); color: var(--teal-700);
+    border-radius: 3px; font-weight: 600;
+  }
+  .insight-title { font-family: var(--font-serif); font-size: 17px; font-weight: 600; color: var(--ink-900); letter-spacing: -0.01em; line-height: 1.25; margin-bottom: 6px; }
+  .insight-desc { font-size: 12.5px; color: var(--ink-500); line-height: 1.55; margin-bottom: 14px; }
+  .insight-actions { display: flex; gap: 6px; }
+  .insight-btn {
+    padding: 6px 12px; border-radius: var(--r-sm);
+    font-size: 11px; font-weight: 500;
+    background: var(--teal-700); color: white; border: none;
+    cursor: pointer;
+  }
+  .insight-btn.ghost { background: transparent; color: var(--teal-700); border: 0.5px solid rgba(0,105,110,0.25); }
+  .insight-btn.gold { background: linear-gradient(135deg, var(--gold-500), var(--gold-700)); }
+
+  .insight-spark {
+    height: 36px; margin: 8px 0 10px;
+    position: relative;
+  }
+
+  /* ============================================ */
+  /* SECTION 4: Mobile screens                   */
+  /* ============================================ */
+  .mobile-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+    padding-top: 12px;
+  }
+  .phone {
+    background: #0F2A2C; border-radius: 38px; padding: 8px;
+    box-shadow: 0 24px 60px rgba(15,42,44,0.18), 0 8px 20px rgba(15,42,44,0.10), inset 0 0 0 1px rgba(255,255,255,0.05);
+    width: 100%; max-width: 340px; margin: 0 auto;
+  }
+  .phone-screen {
+    background: var(--bg); border-radius: 30px; overflow: hidden;
+    aspect-ratio: 9 / 19.5; position: relative;
+    display: flex; flex-direction: column;
+  }
+  .phone-notch { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 100px; height: 26px; background: #0F2A2C; border-radius: 14px; z-index: 50; }
+  .status-bar { display: flex; justify-content: space-between; align-items: center; padding: 14px 22px 4px; font-size: 11px; font-weight: 600; color: var(--ink-900); flex-shrink: 0; }
+  .status-bar.dark { color: white; }
+  .status-icons { display: flex; gap: 5px; align-items: center; }
+  .phone-label { text-align: center; margin-top: 16px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-400); font-weight: 600; }
+  .phone-label .name { display: block; font-family: var(--font-serif); font-size: 16px; text-transform: none; letter-spacing: -0.01em; color: var(--ink-900); font-weight: 600; margin-top: 4px; }
+
+  /* Mobile bottom nav */
+  .m-bottom {
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+    border-top: 0.5px solid rgba(0,42,44,0.08);
+    padding: 10px 14px 18px;
+    display: flex; justify-content: space-around; align-items: center;
+    flex-shrink: 0;
+  }
+  .m-bottom-item { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--ink-400); font-size: 9px; font-weight: 500; flex: 1; }
+  .m-bottom-item.active { color: var(--teal-700); }
+  .m-bottom-item.active .m-bottom-icon-wrap { background: rgba(0,105,110,0.10); }
+  .m-bottom-icon-wrap { width: 36px; height: 28px; border-radius: var(--r-pill); display: flex; align-items: center; justify-content: center; }
+  .m-bottom-fab {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal-700), var(--teal-500), var(--gold-500));
+    color: white; display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow-glow); margin-top: -20px;
+  }
+
+  /* Mobile screen 1: AI chat */
+  .m-chat-header {
+    background: linear-gradient(135deg, var(--teal-800), var(--teal-700));
+    padding: 14px 18px; color: white; flex-shrink: 0;
+    position: relative; overflow: hidden;
+  }
+  .m-chat-header::before {
+    content: ''; position: absolute; top: -30px; right: -30px;
+    width: 120px; height: 120px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(197,160,89,0.22), transparent 70%);
+  }
+  .m-chat-top-row { display: flex; align-items: center; justify-content: space-between; position: relative; }
+  .m-chat-back { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; opacity: 0.8; }
+  .m-chat-meta { text-align: center; flex: 1; }
+  .m-chat-meta .name { font-family: var(--font-serif); font-size: 14px; font-weight: 600; }
+  .m-chat-meta .status { font-size: 9.5px; opacity: 0.7; display: inline-flex; align-items: center; gap: 4px; margin-top: 1px; }
+  .m-chat-meta .status::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--gold-300); }
+  .m-chat-menu { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; opacity: 0.8; }
+
+  .m-chat-trip-banner {
+    position: relative; margin-top: 12px;
+    background: rgba(255,255,255,0.10);
+    backdrop-filter: blur(8px);
+    border: 0.5px solid rgba(255,255,255,0.15);
+    border-radius: var(--r-md);
+    padding: 10px 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .m-chat-trip-banner .emoji-mark {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--gold-500), var(--gold-700));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .m-chat-trip-banner .trip-name { font-family: var(--font-serif); font-size: 13px; font-weight: 600; }
+  .m-chat-trip-banner .trip-meta { font-size: 9.5px; opacity: 0.7; margin-top: 1px; }
+  .m-chat-trip-banner .arrow { margin-left: auto; opacity: 0.6; }
+
+  .m-chat-body { flex: 1; overflow: hidden; padding: 14px; background: var(--bg); }
+
+  .m-msg {
+    border-radius: var(--r-md); padding: 10px 12px;
+    font-size: 12px; line-height: 1.55;
+    margin-bottom: 8px; max-width: 86%;
+  }
+  .m-msg-user { background: var(--teal-700); color: white; margin-left: auto; border-bottom-right-radius: 4px; }
+  .m-msg-ai {
+    background: white; color: var(--ink-700);
+    border: 0.5px solid rgba(0,42,44,0.06);
+    border-bottom-left-radius: 4px;
+    box-shadow: var(--shadow-sm);
+  }
+  .m-msg-day-card {
+    margin-top: 8px; padding: 10px 12px;
+    background: linear-gradient(135deg, rgba(255,255,255,1), rgba(244,247,247,0.95));
+    border-left: 3px solid var(--gold-500);
+    border-radius: 8px;
+  }
+  .m-msg-day-title {
+    font-family: var(--font-serif); font-size: 13px; font-weight: 600;
+    color: var(--teal-900); margin-bottom: 6px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .m-msg-day-title .day-pill {
+    padding: 1px 6px; background: var(--gold-500); color: white;
+    border-radius: 3px; font-size: 9px; letter-spacing: 0.08em; font-weight: 600;
+    font-family: var(--font-sans);
+  }
+  .m-msg-stops { display: flex; flex-direction: column; gap: 5px; }
+  .m-msg-stop {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px; color: var(--ink-700);
+  }
+  .m-msg-stop .t { font-family: var(--font-mono); font-size: 9.5px; color: var(--ink-400); width: 38px; flex-shrink: 0; }
+  .m-msg-stop .n { flex: 1; }
+  .m-msg-stop .p { font-family: var(--font-mono); font-size: 10px; color: var(--gold-700); font-weight: 500; }
+
+  .m-suggest {
+    display: flex; gap: 5px; flex-wrap: wrap;
+    margin: 8px 0;
+  }
+  .m-suggest-chip {
+    padding: 5px 10px; border-radius: var(--r-pill);
+    background: white; border: 0.5px solid rgba(0,105,110,0.18);
+    font-size: 10px; color: var(--teal-700); font-weight: 500;
+  }
+
+  .m-chat-input {
+    background: white; border-top: 0.5px solid rgba(0,42,44,0.06);
+    padding: 8px 12px 14px;
+    display: flex; gap: 6px; align-items: center;
+    flex-shrink: 0;
+  }
+  .m-chat-input-mic {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--bg); color: var(--ink-500);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .m-chat-input-field {
+    flex: 1; padding: 8px 14px;
+    background: var(--bg); border-radius: var(--r-pill);
+    font-size: 11px; color: var(--ink-400);
+  }
+  .m-chat-input-send {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal-700), var(--teal-500));
+    color: white; display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Mobile screen 2: Trip itinerary day view */
+  .m-trip-hero {
+    height: 200px; flex-shrink: 0;
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(60% 50% at 30% 70%, rgba(199,127,78,0.4), transparent 70%),
+      linear-gradient(180deg, #2A4548 0%, #4A6062 50%, #C77F4E 100%);
+  }
+  .m-trip-hero::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 60%;
+    background:
+      linear-gradient(transparent, rgba(15,42,44,0.4)),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200' preserveAspectRatio='none'><g fill='rgba(15,42,44,0.6)'><rect x='10' y='100' width='40' height='100'/><rect x='55' y='80' width='30' height='120'/><rect x='90' y='110' width='35' height='90'/><rect x='130' y='60' width='45' height='140'/><rect x='180' y='90' width='30' height='110'/><rect x='215' y='40' width='50' height='160'/><polygon points='240,40 215,40 240,20'/><rect x='270' y='80' width='35' height='120'/><rect x='310' y='100' width='40' height='100'/><rect x='355' y='70' width='30' height='130'/><rect x='390' y='95' width='35' height='105'/><rect x='430' y='50' width='45' height='150'/><rect x='480' y='85' width='30' height='115'/><rect x='515' y='105' width='40' height='95'/><rect x='560' y='75' width='35' height='125'/></g></svg>") no-repeat bottom;
+    background-size: cover, cover;
+  }
+  .m-trip-hero-back {
+    position: absolute; top: 14px; left: 14px;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: rgba(255,255,255,0.18); backdrop-filter: blur(6px);
+    border: 0.5px solid rgba(255,255,255,0.2);
+    color: white; display: flex; align-items: center; justify-content: center;
+    z-index: 5;
+  }
+  .m-trip-hero-actions {
+    position: absolute; top: 14px; right: 14px; display: flex; gap: 6px;
+    z-index: 5;
+  }
+  .m-trip-hero-actions > div {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: rgba(255,255,255,0.18); backdrop-filter: blur(6px);
+    border: 0.5px solid rgba(255,255,255,0.2);
+    color: white; display: flex; align-items: center; justify-content: center;
+  }
+  .m-trip-hero-title {
+    position: absolute; bottom: 14px; left: 18px; right: 18px; color: white; z-index: 5;
+  }
+  .m-trip-hero-pills { display: flex; gap: 5px; margin-bottom: 6px; }
+  .m-trip-hero-pill {
+    padding: 2px 8px; border-radius: var(--r-pill);
+    background: rgba(255,255,255,0.15); backdrop-filter: blur(4px);
+    border: 0.5px solid rgba(255,255,255,0.2);
+    font-size: 8.5px; letter-spacing: 0.1em; font-weight: 500;
+  }
+  .m-trip-hero-pill.gold { background: rgba(197,160,89,0.3); border-color: rgba(226,200,150,0.4); color: var(--gold-300); }
+  .m-trip-hero-name { font-family: var(--font-serif); font-size: 22px; font-weight: 600; line-height: 1.1; letter-spacing: -0.015em; }
+  .m-trip-hero-meta { font-size: 11px; opacity: 0.85; margin-top: 2px; display: flex; gap: 6px; align-items: center; }
+
+  .m-trip-body { flex: 1; overflow: hidden; padding: 12px 16px 0; }
+
+  .m-day-bar {
+    display: flex; gap: 5px; overflow-x: auto;
+    margin-bottom: 14px; padding-bottom: 2px;
+  }
+  .m-day-pill {
+    flex-shrink: 0; padding: 5px 10px;
+    border-radius: var(--r-pill);
+    font-size: 10px; font-weight: 500;
+    background: white; color: var(--ink-700);
+    border: 0.5px solid rgba(0,42,44,0.08);
+    text-align: center; min-width: 52px;
+    display: flex; flex-direction: column; align-items: center; gap: 1px;
+  }
+  .m-day-pill .lbl { font-size: 8px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; }
+  .m-day-pill.active {
+    background: linear-gradient(135deg, var(--teal-700), var(--teal-500));
+    color: white; border-color: transparent;
+  }
+  .m-day-pill.active .lbl { opacity: 0.9; }
+
+  .m-day-summary {
+    background: linear-gradient(135deg, rgba(255,255,255,1), rgba(244,247,247,0.95));
+    border-radius: var(--r-md);
+    padding: 12px 14px; margin-bottom: 14px;
+    border: 0.5px solid rgba(0,42,44,0.06);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .m-day-summary-emoji {
+    width: 36px; height: 36px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--gold-500), var(--gold-700));
+    color: white; font-size: 16px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .m-day-summary-meta { flex: 1; }
+  .m-day-summary-title { font-family: var(--font-serif); font-size: 14px; font-weight: 600; color: var(--ink-900); }
+  .m-day-summary-cost { font-size: 10.5px; color: var(--ink-400); margin-top: 1px; }
+  .m-day-summary-cost .val { font-family: var(--font-mono); color: var(--gold-700); font-weight: 600; }
+
+  .m-timeline { position: relative; padding-left: 18px; }
+  .m-timeline::before {
+    content: ''; position: absolute; left: 5px; top: 6px; bottom: 12px;
+    width: 1.5px; background: linear-gradient(180deg, var(--teal-500), var(--gold-500));
+    border-radius: 1px;
+  }
+  .m-stop { position: relative; padding-left: 12px; padding-bottom: 10px; }
+  .m-stop::before {
+    content: ''; position: absolute; left: -16px; top: 4px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: white; border: 2px solid var(--teal-700);
+    box-shadow: 0 0 0 2.5px rgba(0,105,110,0.1);
+  }
+  .m-stop.food::before { border-color: var(--terracotta); box-shadow: 0 0 0 2.5px rgba(199,127,78,0.15); }
+  .m-stop.hotel::before { border-color: var(--gold-500); box-shadow: 0 0 0 2.5px rgba(197,160,89,0.15); }
+  .m-stop-card {
+    background: white; border-radius: var(--r-sm);
+    padding: 8px 10px; border: 0.5px solid rgba(0,42,44,0.06);
+  }
+  .m-stop-row { display: flex; align-items: center; gap: 6px; }
+  .m-stop-time { font-family: var(--font-mono); font-size: 9.5px; color: var(--teal-700); font-weight: 600; flex-shrink: 0; }
+  .m-stop-tag {
+    padding: 1px 5px; border-radius: 3px; font-size: 8px; font-weight: 600;
+    background: var(--teal-50); color: var(--teal-700); letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .m-stop-tag.food { background: rgba(199,127,78,0.12); color: var(--terracotta); }
+  .m-stop-tag.hotel { background: var(--gold-50); color: var(--gold-700); }
+  .m-stop-name { font-family: var(--font-serif); font-size: 12.5px; font-weight: 600; color: var(--ink-900); margin-top: 2px; line-height: 1.25; }
+  .m-stop-meta { font-size: 9.5px; color: var(--ink-400); margin-top: 1px; display: flex; align-items: center; gap: 5px; }
+  .m-stop-meta .star { color: var(--gold-500); }
+
+  /* Mobile screen 3: Marketplace / Discover */
+  .m-disc-header {
+    padding: 8px 18px 14px; background: white;
+    border-bottom: 0.5px solid rgba(0,42,44,0.06); flex-shrink: 0;
+  }
+  .m-disc-greet { padding: 8px 0 12px; }
+  .m-disc-greet .lbl { font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-700); font-weight: 600; }
+  .m-disc-greet .h { font-family: var(--font-serif); font-size: 22px; font-weight: 600; color: var(--ink-900); letter-spacing: -0.015em; line-height: 1.2; margin-top: 2px; }
+  .m-disc-greet .h em { color: var(--gold-500); font-style: italic; font-weight: 500; }
+
+  .m-disc-search {
+    display: flex; gap: 8px; padding: 8px 14px;
+    background: var(--bg); border-radius: var(--r-pill);
+    align-items: center; font-size: 11.5px; color: var(--ink-400);
+  }
+  .m-disc-tabs {
+    display: flex; gap: 5px; margin-top: 12px;
+    overflow-x: auto; padding-bottom: 2px;
+  }
+  .m-disc-tab {
+    padding: 5px 10px; border-radius: var(--r-pill);
+    font-size: 10.5px; color: var(--ink-700); white-space: nowrap; font-weight: 500;
+    border: 0.5px solid rgba(0,42,44,0.08);
+    background: white;
+  }
+  .m-disc-tab.active { background: var(--teal-700); color: white; border-color: transparent; }
+
+  .m-disc-body { flex: 1; overflow: hidden; padding: 14px 16px 0; }
+
+  .m-disc-section-h {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin: 6px 0 10px;
+  }
+  .m-disc-section-h h4 { font-family: var(--font-serif); font-size: 14px; font-weight: 600; color: var(--ink-900); letter-spacing: -0.01em; }
+  .m-disc-section-h .more { font-size: 10px; color: var(--teal-700); font-weight: 500; }
+
+  .m-trip-hcard {
+    background: white; border-radius: var(--r-md);
+    margin-bottom: 10px; overflow: hidden;
+    border: 0.5px solid rgba(0,42,44,0.06);
+    display: flex; gap: 10px;
+    box-shadow: var(--shadow-sm);
+  }
+  .m-trip-hcard-img {
+    width: 80px; height: 80px; flex-shrink: 0;
+    position: relative;
+  }
+  .m-trip-hcard-img.bali {
+    background:
+      radial-gradient(70% 60% at 50% 30%, rgba(199,127,78,0.35), transparent 70%),
+      linear-gradient(180deg, #5B8068 0%, #7DA08A 100%);
+  }
+  .m-trip-hcard-img.lisbon {
+    background:
+      radial-gradient(60% 50% at 70% 30%, rgba(226,200,150,0.35), transparent 70%),
+      linear-gradient(180deg, #C5A059 0%, #C77F4E 100%);
+  }
+  .m-trip-hcard-img.tokyo {
+    background:
+      radial-gradient(60% 50% at 30% 70%, rgba(199,127,78,0.4), transparent 70%),
+      linear-gradient(180deg, #2A4548 0%, #4A6062 50%, #C77F4E 100%);
+  }
+  .m-trip-hcard-meta { flex: 1; padding: 8px 10px 8px 0; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .m-trip-hcard-tag {
+    display: inline-block;
+    padding: 1px 6px; border-radius: 3px;
+    background: var(--gold-50); color: var(--gold-700);
+    font-size: 8px; letter-spacing: 0.08em; font-weight: 600;
+    width: fit-content; margin-bottom: 3px;
+  }
+  .m-trip-hcard-tag.terra { background: rgba(199,127,78,0.12); color: var(--terracotta); }
+  .m-trip-hcard-tag.teal { background: var(--teal-50); color: var(--teal-700); }
+  .m-trip-hcard-name { font-family: var(--font-serif); font-size: 13px; font-weight: 600; color: var(--ink-900); line-height: 1.2; }
+  .m-trip-hcard-meta-row { display: flex; align-items: center; gap: 5px; font-size: 9.5px; color: var(--ink-400); margin-top: 2px; }
+  .m-trip-hcard-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 4px;
+  }
+  .m-trip-hcard-price { font-family: var(--font-serif); font-size: 14px; font-weight: 600; color: var(--teal-700); letter-spacing: -0.01em; }
+  .m-trip-hcard-price .small { font-size: 9.5px; color: var(--ink-400); font-weight: 400; }
+  .m-trip-hcard-rating { display: flex; align-items: center; gap: 3px; font-size: 9.5px; color: var(--ink-500); }
+  .m-trip-hcard-rating .star { color: var(--gold-500); }
+
+  /* ============================================ */
+  /* SECTION 5: Palette                          */
+  /* ============================================ */
+  .palette-row {
+    display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px;
+    margin-top: 24px;
+  }
+  .palette-swatch {
+    aspect-ratio: 1.4 / 1; border-radius: var(--r-md);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 10px; color: white;
+    box-shadow: var(--shadow-sm);
+  }
+  .palette-name { font-size: 10px; font-weight: 600; letter-spacing: 0.04em; }
+  .palette-hex { font-family: var(--font-mono); font-size: 9px; opacity: 0.85; margin-top: 1px; }
+  .palette-swatch.light { color: var(--ink-900); border: 0.5px solid rgba(0,42,44,0.08); }
+
+  .footnote { text-align: center; font-size: 11px; color: var(--ink-400); margin-top: 56px; padding-top: 28px; border-top: 0.5px solid rgba(0,42,44,0.08); }
+  .footnote em { font-family: var(--font-serif); color: var(--teal-700); font-style: italic; }
+
+  /* ============================================ */
+  /* HAJJ & UMRAH HUB                              */
+  /* ============================================ */
+  .hajj-frame {
+    background: var(--bg-card);
+    border-radius: var(--r-xl); overflow: hidden;
+    border: 0.5px solid rgba(0,42,44,0.08);
+    box-shadow: 0 12px 40px rgba(0,42,44,0.08), 0 4px 12px rgba(0,42,44,0.05);
+  }
+
+  /* Hajj hero — Kaaba-inspired silhouette */
+  .hajj-hero {
+    height: 280px; position: relative;
+    background:
+      radial-gradient(50% 60% at 50% 50%, rgba(197,160,89,0.20), transparent 70%),
+      linear-gradient(180deg, #0F2A2C 0%, #003F44 50%, #00696e 100%);
+    overflow: hidden;
+  }
+  /* Stars / dots in night sky */
+  .hajj-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 20% 20%, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1px 1px at 60% 30%, rgba(197,160,89,0.5), transparent),
+      radial-gradient(1px 1px at 35% 50%, rgba(255,255,255,0.4), transparent),
+      radial-gradient(1.5px 1.5px at 80% 18%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 90% 35%, rgba(197,160,89,0.4), transparent),
+      radial-gradient(1px 1px at 15% 65%, rgba(255,255,255,0.3), transparent);
+    background-size: 100% 100%;
+    pointer-events: none;
+  }
+  /* Mosque + Kaaba silhouette */
+  .hajj-hero::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 110px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'><g fill='rgba(15,42,44,0.85)'><!-- Left minarets and domes --><rect x='40' y='110' width='8' height='90'/><circle cx='44' cy='106' r='5'/><rect x='80' y='130' width='100' height='70' rx='4'/><path d='M 80 130 Q 130 90 180 130'/><rect x='125' y='100' width='10' height='30'/><circle cx='130' cy='95' r='6'/><rect x='200' y='150' width='8' height='50'/><circle cx='204' cy='146' r='5'/><!-- Center: Kaaba --><rect x='540' y='100' width='120' height='100' fill='%230F2A2C'/><rect x='540' y='100' width='120' height='100' stroke='%23C5A059' stroke-width='1.5' fill='none' opacity='0.5'/><rect x='540' y='130' width='120' height='4' fill='%23C5A059' opacity='0.5'/><!-- Right minarets and domes --><rect x='720' y='150' width='8' height='50'/><circle cx='724' cy='146' r='5'/><rect x='760' y='130' width='100' height='70' rx='4'/><path d='M 760 130 Q 810 90 860 130'/><rect x='805' y='100' width='10' height='30'/><circle cx='810' cy='95' r='6'/><rect x='890' y='110' width='8' height='90'/><circle cx='894' cy='106' r='5'/><rect x='950' y='140' width='80' height='60' rx='3'/><path d='M 950 140 Q 990 110 1030 140'/><!-- Distant city --><rect x='1060' y='160' width='30' height='40' rx='2'/><rect x='1100' y='150' width='25' height='50' rx='2'/><rect x='1140' y='165' width='35' height='35' rx='2'/></g></svg>") no-repeat bottom;
+    background-size: cover;
+  }
+  .hajj-hero-content {
+    position: relative; z-index: 2;
+    padding: 36px 36px 0; height: 100%;
+    display: flex; flex-direction: column; justify-content: flex-start;
+    color: white;
+  }
+  .hajj-pill-row { display: flex; gap: 6px; margin-bottom: 14px; }
+  .hajj-pill {
+    padding: 5px 12px; border-radius: var(--r-pill);
+    background: rgba(255,255,255,0.10); backdrop-filter: blur(8px);
+    border: 0.5px solid rgba(255,255,255,0.15);
+    font-size: 10px; letter-spacing: 0.12em; font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .hajj-pill.gold {
+    background: rgba(197,160,89,0.20);
+    border-color: rgba(226,200,150,0.30);
+    color: var(--gold-300);
+  }
+  .hajj-pill .pulse {
+    width: 5px; height: 5px; border-radius: 50%; background: var(--gold-300);
+    animation: pulse 1.6s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(226,200,150,0.5); }
+    70% { box-shadow: 0 0 0 6px rgba(226,200,150,0); }
+    100% { box-shadow: 0 0 0 0 rgba(226,200,150,0); }
+  }
+  .hajj-hero h2 {
+    font-family: var(--font-serif); font-size: 42px; font-weight: 600;
+    line-height: 1.05; letter-spacing: -0.025em;
+    max-width: 540px;
+  }
+  .hajj-hero h2 .grad {
+    background: linear-gradient(90deg, var(--gold-300), var(--gold-500), var(--gold-300));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-style: italic; font-weight: 500;
+  }
+  .hajj-hero-sub {
+    font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.6;
+    max-width: 480px; margin-top: 10px;
+  }
+
+  /* Stats strip on Hajj hero */
+  .hajj-stats-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    background: white;
+    border-bottom: 0.5px solid rgba(0,42,44,0.06);
+  }
+  .hajj-stat {
+    padding: 18px 22px; text-align: center;
+    border-right: 0.5px solid rgba(0,42,44,0.06);
+  }
+  .hajj-stat:last-child { border-right: none; }
+  .hajj-stat .v {
+    font-family: var(--font-serif); font-size: 22px; font-weight: 600;
+    color: var(--teal-700); letter-spacing: -0.015em;
+  }
+  .hajj-stat .v.gold { color: var(--gold-700); }
+  .hajj-stat .l {
+    font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-400); font-weight: 600; margin-top: 4px;
+  }
+  .hajj-stat .sub {
+    font-size: 10.5px; color: var(--ink-500); margin-top: 4px;
+  }
+
+  /* Hajj body — 3-column layout */
+  .hajj-body {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .hajj-left { padding: 28px 32px; background: white; border-right: 0.5px solid rgba(0,42,44,0.06); }
+  .hajj-right { padding: 28px 32px; background: var(--bg); }
+
+  .hajj-section-h {
+    font-family: var(--font-serif); font-size: 17px; font-weight: 600;
+    color: var(--ink-900); letter-spacing: -0.01em; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hajj-section-h::before { content: ''; width: 18px; height: 1px; background: var(--gold-500); }
+
+  /* Journey timeline (Hajj steps) */
+  .hajj-timeline {
+    position: relative; padding-left: 24px;
+    margin-bottom: 24px;
+  }
+  .hajj-timeline::before {
+    content: ''; position: absolute; left: 9px; top: 8px; bottom: 8px;
+    width: 1.5px; background: linear-gradient(180deg, var(--gold-500), var(--teal-500));
+    border-radius: 1px;
+  }
+  .hajj-step {
+    position: relative; padding-left: 14px; padding-bottom: 16px;
+  }
+  .hajj-step::before {
+    content: ''; position: absolute; left: -19px; top: 4px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: white; border: 2px solid var(--gold-500);
+    box-shadow: 0 0 0 3px rgba(197,160,89,0.12);
+  }
+  .hajj-step.complete::before {
+    background: var(--gold-500); border-color: var(--gold-500);
+  }
+  .hajj-step.current::before {
+    background: linear-gradient(135deg, var(--gold-500), var(--gold-700));
+    border-color: var(--gold-500); border-width: 0;
+    box-shadow: 0 0 0 3px rgba(197,160,89,0.20);
+    animation: pulse-gold 1.8s infinite;
+  }
+  @keyframes pulse-gold {
+    0% { box-shadow: 0 0 0 3px rgba(197,160,89,0.20); }
+    70% { box-shadow: 0 0 0 8px rgba(197,160,89,0); }
+    100% { box-shadow: 0 0 0 3px rgba(197,160,89,0); }
+  }
+  .hajj-step:last-child { padding-bottom: 0; }
+  .hajj-step-card {
+    background: var(--bg-card); border: 0.5px solid rgba(0,42,44,0.06);
+    border-radius: var(--r-md); padding: 12px 14px;
+  }
+  .hajj-step.current .hajj-step-card {
+    background: linear-gradient(135deg, var(--gold-50), rgba(255,255,255,0.95));
+    border-color: rgba(197,160,89,0.30);
+    border-left: 3px solid var(--gold-500);
+  }
+  .hajj-step-row { display: flex; align-items: center; gap: 8px; }
+  .hajj-step-num {
+    font-family: var(--font-mono); font-size: 9.5px;
+    color: var(--gold-700); font-weight: 600; letter-spacing: 0.06em;
+  }
+  .hajj-step-tag {
+    padding: 2px 7px; border-radius: 4px;
+    background: var(--teal-50); color: var(--teal-700);
+    font-size: 8.5px; letter-spacing: 0.08em; font-weight: 600;
+    text-transform: uppercase;
+  }
+  .hajj-step-tag.gold { background: var(--gold-50); color: var(--gold-700); }
+  .hajj-step-tag.terra { background: rgba(199,127,78,0.12); color: var(--terracotta); }
+  .hajj-step-name {
+    font-family: var(--font-serif); font-size: 14px; font-weight: 600;
+    color: var(--ink-900); margin-top: 4px; line-height: 1.25;
+  }
+  .hajj-step-name em { color: var(--gold-700); font-style: italic; }
+  .hajj-step-date {
+    font-size: 10.5px; color: var(--ink-400); margin-top: 1px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .hajj-step-date .arabic-date {
+    font-family: var(--font-serif); color: var(--gold-700); font-style: italic;
+  }
+  .hajj-step-actions { margin-top: 8px; display: flex; gap: 6px; }
+  .hajj-step-action {
+    font-size: 10px; color: var(--teal-700); font-weight: 500;
+    padding: 3px 8px; background: var(--teal-50); border-radius: 4px;
+    text-decoration: none;
+  }
+
+  /* Right column: Things to know cards */
+  .know-card {
+    background: white; border-radius: var(--r-md);
+    border: 0.5px solid rgba(0,42,44,0.06);
+    padding: 14px 16px; margin-bottom: 10px;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .know-card .ki {
+    width: 32px; height: 32px; border-radius: 9px;
+    background: var(--teal-50); color: var(--teal-700);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .know-card .ki.gold { background: var(--gold-50); color: var(--gold-700); }
+  .know-card .ki.terra { background: rgba(199,127,78,0.10); color: var(--terracotta); }
+  .know-card .km { flex: 1; }
+  .know-card .kt {
+    font-family: var(--font-serif); font-size: 13.5px; font-weight: 600;
+    color: var(--ink-900); margin-bottom: 2px; letter-spacing: -0.005em;
+  }
+  .know-card .kd { font-size: 11.5px; color: var(--ink-500); line-height: 1.5; }
+
+  /* Cheap hotels & food teaser cards */
+  .nearby-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .nearby-card {
+    background: white; border-radius: var(--r-md);
+    border: 0.5px solid rgba(0,42,44,0.06);
+    padding: 12px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .nearby-card:hover { border-color: var(--gold-500); transform: translateY(-1px); }
+  .nearby-card-head {
+    display: flex; align-items: center; gap: 6px;
+    margin-bottom: 8px;
+  }
+  .nearby-card-tag {
+    padding: 2px 6px; border-radius: 4px;
+    background: var(--gold-50); color: var(--gold-700);
+    font-size: 8px; letter-spacing: 0.08em; font-weight: 600;
+  }
+  .nearby-card-tag.terra { background: rgba(199,127,78,0.12); color: var(--terracotta); }
+  .nearby-card-name {
+    font-family: var(--font-serif); font-size: 13px; font-weight: 600;
+    color: var(--ink-900); line-height: 1.2;
+  }
+  .nearby-card-meta {
+    font-size: 10px; color: var(--ink-400); margin-top: 3px;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .nearby-card-meta .star { color: var(--gold-500); }
+  .nearby-card-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 8px; margin-top: 8px;
+    border-top: 0.5px solid rgba(0,42,44,0.06);
+  }
+  .nearby-card-price {
+    font-family: var(--font-mono); font-size: 12px;
+    color: var(--gold-700); font-weight: 600;
+  }
+  .nearby-card-distance { font-size: 10px; color: var(--ink-400); }
+
+  /* ============================================ */
+  /* BOOKING COMPARISON                            */
+  /* ============================================ */
+  .compare-wrap {
+    background: var(--bg-card);
+    border-radius: var(--r-xl); overflow: hidden;
+    border: 0.5px solid rgba(0,42,44,0.08);
+    box-shadow: 0 12px 40px rgba(0,42,44,0.08), 0 4px 12px rgba(0,42,44,0.05);
+  }
+
+  .compare-header {
+    padding: 20px 28px; background: white;
+    border-bottom: 0.5px solid rgba(0,42,44,0.06);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .compare-route {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .compare-route .city {
+    font-family: var(--font-serif); font-size: 18px; font-weight: 600;
+    color: var(--ink-900); letter-spacing: -0.015em;
+  }
+  .compare-route .city-code {
+    font-family: var(--font-mono); font-size: 10px;
+    color: var(--ink-400); margin-left: 4px;
+  }
+  .compare-route .arrow {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--teal-50); color: var(--teal-700);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .compare-meta {
+    font-size: 11.5px; color: var(--ink-400);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .compare-meta .dot { width: 2px; height: 2px; border-radius: 50%; background: var(--ink-300); }
+  .compare-tabs {
+    display: flex; gap: 4px;
+    background: var(--bg); padding: 4px;
+    border-radius: var(--r-pill);
+  }
+  .compare-tab {
+    padding: 7px 14px; border-radius: var(--r-pill);
+    font-size: 11.5px; font-weight: 500; color: var(--ink-500); cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .compare-tab.active {
+    background: white; color: var(--teal-700);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Comparison table */
+  .compare-table { background: white; }
+  .compare-row-head {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr 0.9fr 0.7fr 1fr;
+    padding: 12px 28px;
+    background: var(--bg);
+    font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-400); font-weight: 600;
+    border-bottom: 0.5px solid rgba(0,42,44,0.06);
+  }
+  .compare-row {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr 0.9fr 0.7fr 1fr;
+    padding: 14px 28px; align-items: center;
+    border-bottom: 0.5px solid rgba(0,42,44,0.06);
+    transition: background 0.2s;
+  }
+  .compare-row:hover { background: rgba(0,105,110,0.02); }
+  .compare-row:last-child { border-bottom: none; }
+  .compare-row.best {
+    background: linear-gradient(90deg, rgba(197,160,89,0.06), transparent);
+    border-left: 3px solid var(--gold-500);
+    padding-left: 25px;
+  }
+
+  .compare-airline {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .compare-airline-logo {
+    width: 36px; height: 36px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-serif); font-size: 14px; font-weight: 600;
+    color: white;
+    flex-shrink: 0;
+  }
+  .logo-emirates { background: linear-gradient(135deg, #C8102E, #8B0000); }
+  .logo-saudia { background: linear-gradient(135deg, #006C35, #00432A); }
+  .logo-qatar { background: linear-gradient(135deg, #5C0F3C, #3A0826); }
+  .logo-turkish { background: linear-gradient(135deg, #C70A16, #8B0712); }
+  .compare-airline-name {
+    font-family: var(--font-serif); font-size: 14px; font-weight: 600;
+    color: var(--ink-900); letter-spacing: -0.01em;
+  }
+  .compare-airline-class {
+    font-size: 10px; color: var(--ink-400); margin-top: 1px;
+  }
+
+  .compare-time {
+    font-family: var(--font-mono); font-size: 13px;
+    color: var(--ink-900); font-weight: 600;
+  }
+  .compare-duration {
+    font-size: 10px; color: var(--ink-400); margin-top: 2px;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .compare-duration .stops {
+    padding: 1px 5px; background: var(--ink-100);
+    border-radius: 3px; font-size: 8.5px; font-weight: 600;
+    color: var(--ink-500);
+  }
+  .compare-duration .stops.direct {
+    background: var(--teal-50); color: var(--teal-700);
+  }
+
+  .compare-source {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px; color: var(--ink-500);
+  }
+  .compare-source-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .src-booking { background: #003580; }
+  .src-expedia { background: #FFC72C; }
+  .src-kayak { background: #FF690F; }
+  .src-skyscanner { background: #00B0B9; }
+  .src-direct { background: var(--teal-700); }
+
+  .compare-rating {
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .compare-rating .stars { color: var(--gold-500); font-size: 11px; }
+  .compare-rating .reviews {
+    font-size: 9.5px; color: var(--ink-400);
+  }
+
+  .compare-price-block {
+    text-align: right;
+  }
+  .compare-price {
+    font-family: var(--font-serif); font-size: 18px; font-weight: 600;
+    color: var(--ink-900); letter-spacing: -0.01em; line-height: 1;
+  }
+  .compare-row.best .compare-price { color: var(--gold-700); }
+  .compare-price-old {
+    font-size: 10px; color: var(--ink-400); text-decoration: line-through;
+    margin-top: 2px;
+  }
+  .compare-savings {
+    font-size: 9.5px; color: var(--gold-700); font-weight: 600;
+    padding: 1px 5px; background: var(--gold-50); border-radius: 3px;
+    display: inline-block; margin-top: 3px;
+  }
+
+  .compare-cta-btn {
+    padding: 8px 14px; border-radius: var(--r-pill);
+    background: white; color: var(--teal-700);
+    border: 0.5px solid var(--teal-700);
+    font-size: 11px; font-weight: 500;
+    display: inline-flex; align-items: center; gap: 4px;
+    text-decoration: none; cursor: pointer;
+    justify-self: end;
+  }
+  .compare-row.best .compare-cta-btn {
+    background: linear-gradient(135deg, var(--gold-500), var(--gold-700));
+    color: white; border-color: transparent;
+    box-shadow: 0 2px 6px rgba(154,124,63,0.20);
+  }
+
+  .compare-best-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px; border-radius: 999px;
+    background: linear-gradient(135deg, var(--gold-500), var(--gold-700));
+    color: white;
+    font-size: 8.5px; letter-spacing: 0.10em; font-weight: 700;
+    margin-left: 8px;
+  }
+
+  .compare-foot {
+    padding: 14px 28px; background: var(--bg);
+    border-top: 0.5px solid rgba(0,42,44,0.06);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; color: var(--ink-500);
+  }
+  .compare-foot a { color: var(--teal-700); font-weight: 500; text-decoration: none; }
+  .compare-affiliates {
+    display: flex; gap: 14px; align-items: center;
+  }
+  .compare-affiliates .label {
+    font-size: 9.5px; letter-spacing: 0.10em; text-transform: uppercase;
+    color: var(--ink-400); font-weight: 600;
+  }
+  .compare-affiliates .source-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px; background: white; border-radius: var(--r-pill);
+    border: 0.5px solid rgba(0,42,44,0.08);
+    font-size: 10.5px; color: var(--ink-700); font-weight: 500;
+  }
+
+  /* ============================================ */
+  /* ISLAMIC TRAVEL DISCOVER                       */
+  /* ============================================ */
+  .islamic-travel-block {
+    margin-top: 32px;
+  }
+  .islamic-block-head {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 20px;
+  }
+  .islamic-block-head h3 {
+    font-family: var(--font-serif); font-size: 22px; font-weight: 600;
+    color: var(--ink-900); letter-spacing: -0.015em;
+  }
+  .islamic-block-head h3 em { color: var(--gold-500); font-style: italic; font-weight: 500; }
+  .islamic-block-head .sub { font-size: 12.5px; color: var(--ink-400); margin-top: 2px; }
+
+  .islamic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+  .islamic-card {
+    background: white; border-radius: var(--r-lg);
+    border: 0.5px solid rgba(0,42,44,0.08); overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .islamic-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+  .islamic-img {
+    height: 160px; position: relative; overflow: hidden;
+  }
+  .islamic-img::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(15,42,44,0.65) 100%);
+  }
+  /* Istanbul */
+  .img-istanbul {
+    background:
+      radial-gradient(60% 50% at 50% 30%, rgba(197,160,89,0.4), transparent 70%),
+      linear-gradient(180deg, #1a3a4a 0%, #4a5d6e 60%, #C5A059 100%);
+  }
+  .img-istanbul::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 70%;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200' preserveAspectRatio='none'><g fill='rgba(15,42,44,0.65)'><!-- Hagia Sophia / Blue Mosque silhouette --><rect x='180' y='100' width='240' height='100' rx='2'/><circle cx='300' cy='100' r='75'/><rect x='130' y='120' width='12' height='80'/><circle cx='136' cy='115' r='6'/><rect x='460' y='120' width='12' height='80'/><circle cx='466' cy='115' r='6'/><rect x='90' y='140' width='10' height='60'/><circle cx='95' cy='135' r='5'/><rect x='500' y='140' width='10' height='60'/><circle cx='505' cy='135' r='5'/><circle cx='250' cy='110' r='25'/><circle cx='350' cy='110' r='25'/><!-- Other domes --><rect x='30' y='160' width='50' height='40' rx='3'/><circle cx='55' cy='160' r='18'/><rect x='520' y='150' width='60' height='50' rx='3'/><circle cx='550' cy='150' r='22'/></g></svg>") no-repeat bottom;
+    background-size: cover;
+  }
+  /* Cordoba / Andalusia */
+  .img-cordoba {
+    background:
+      radial-gradient(60% 50% at 30% 30%, rgba(226,200,150,0.35), transparent 70%),
+      linear-gradient(180deg, #C77F4E 0%, #A66838 60%, #6B3F1F 100%);
+  }
+  .img-cordoba::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 70%;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200' preserveAspectRatio='none'><g fill='rgba(15,42,44,0.6)'><!-- Mezquita arches --><rect x='40' y='130' width='520' height='70'/><path d='M 60 130 Q 60 100 90 100 Q 120 100 120 130'/><path d='M 140 130 Q 140 100 170 100 Q 200 100 200 130'/><path d='M 220 130 Q 220 100 250 100 Q 280 100 280 130'/><path d='M 300 130 Q 300 95 340 95 Q 380 95 380 130'/><path d='M 400 130 Q 400 100 430 100 Q 460 100 460 130'/><path d='M 480 130 Q 480 100 510 100 Q 540 100 540 130'/><!-- Minaret --><rect x='320' y='40' width='40' height='90' rx='2'/><polygon points='320,40 360,40 340,15'/></g></svg>") no-repeat bottom;
+    background-size: cover;
+  }
+  /* Jerusalem */
+  .img-jerusalem {
+    background:
+      radial-gradient(60% 50% at 50% 30%, rgba(197,160,89,0.45), transparent 70%),
+      linear-gradient(180deg, #2A4548 0%, #5B7B7E 60%, #C5A059 100%);
+  }
+  .img-jerusalem::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 70%;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200' preserveAspectRatio='none'><g><!-- Dome of the Rock --><circle cx='300' cy='95' r='55' fill='%23C5A059' opacity='0.85'/><rect x='240' y='105' width='120' height='95' fill='rgba(15,42,44,0.7)'/><rect x='235' y='95' width='130' height='12' fill='rgba(15,42,44,0.7)'/><rect x='298' y='40' width='4' height='15' fill='%23C5A059'/><circle cx='300' cy='37' r='4' fill='%23C5A059'/><!-- Walls --><g fill='rgba(15,42,44,0.6)'><rect x='30' y='150' width='180' height='50'/><rect x='400' y='140' width='170' height='60'/><rect x='60' y='130' width='15' height='25'/><rect x='100' y='130' width='15' height='25'/><rect x='140' y='130' width='15' height='25'/><rect x='430' y='120' width='15' height='25'/><rect x='470' y='120' width='15' height='25'/><rect x='510' y='120' width='15' height='25'/></g></g></svg>") no-repeat bottom;
+    background-size: cover;
+  }
+
+  .islamic-card-tag-row {
+    position: absolute; top: 10px; left: 10px; right: 10px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    z-index: 2;
+  }
+  .islamic-tag {
+    padding: 3px 10px; border-radius: var(--r-pill);
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(6px);
+    font-size: 9.5px; letter-spacing: 0.08em; font-weight: 600;
+    color: var(--teal-700);
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .islamic-tag.gold {
+    background: linear-gradient(135deg, var(--gold-500), var(--gold-700));
+    color: white;
+  }
+  .islamic-fav {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: rgba(255,255,255,0.18); backdrop-filter: blur(6px);
+    border: 0.5px solid rgba(255,255,255,0.3);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .islamic-img-title {
+    position: absolute; bottom: 12px; left: 14px; right: 14px;
+    color: white; z-index: 2;
+  }
+  .islamic-img-title .place {
+    font-family: var(--font-serif); font-size: 20px; font-weight: 600;
+    letter-spacing: -0.01em; line-height: 1.1;
+  }
+  .islamic-img-title .country {
+    font-size: 11px; opacity: 0.85; margin-top: 2px;
+  }
+
+  .islamic-body { padding: 14px 16px 16px; }
+  .islamic-why {
+    font-size: 12.5px; color: var(--ink-500); line-height: 1.55;
+    margin-bottom: 12px;
+  }
+  .islamic-highlights {
+    display: flex; flex-wrap: wrap; gap: 4px;
+    margin-bottom: 12px;
+  }
+  .islamic-highlight {
+    padding: 3px 8px; border-radius: 4px;
+    background: var(--teal-50); color: var(--teal-700);
+    font-size: 10px; font-weight: 500;
+  }
+  .islamic-highlight.gold { background: var(--gold-50); color: var(--gold-700); }
+  .islamic-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 10px;
+    border-top: 0.5px solid rgba(0,42,44,0.06);
+  }
+  .islamic-meta-info { font-size: 10.5px; color: var(--ink-400); display: flex; align-items: center; gap: 4px; }
+  .islamic-meta-info .star { color: var(--gold-500); }
+  .islamic-cta {
+    padding: 5px 12px; border-radius: var(--r-pill);
+    background: var(--teal-700); color: white;
+    font-size: 10.5px; font-weight: 500; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 3px;
+  }
+
+  
+    .workspace-body { grid-template-columns: 1fr 1fr; }
+    .ws-side { display: none; }
+    .hajj-body { grid-template-columns: 1fr; }
+    .hajj-left { border-right: none; border-bottom: 0.5px solid rgba(0,42,44,0.06); }
+  }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    h1.hero-title { font-size: 38px; }
+    .trips-grid { grid-template-columns: 1fr; }
+    .insights-block { grid-template-columns: 1fr; }
+    .mobile-grid { grid-template-columns: 1fr; }
+    .palette-row { grid-template-columns: repeat(4, 1fr); }
+    .nav-links { display: none; }
+    .quick-stats { grid-template-columns: repeat(2, 1fr); }
+    .qs-item { border-right: none; }
+    .workspace-body { grid-template-columns: 1fr; }
+    .ws-chat { display: none; }
+    .hajj-stats-strip { grid-template-columns: repeat(2, 1fr); }
+    .hajj-stat { border-right: none; }
+    .nearby-row { grid-template-columns: 1fr; }
+    .compare-row-head, .compare-row { grid-template-columns: 1.5fr 0.9fr 1fr; padding: 12px 16px; }
+    .compare-row-head .ch-time, .compare-row .compare-time-block,
+    .compare-row-head .ch-source, .compare-row .compare-source,
+    .compare-row-head .ch-rating, .compare-row .compare-rating { display: none; }
+    .compare-header { flex-direction: column; align-items: flex-start; }
+    .islamic-grid { grid-template-columns: 1fr; }
+    .hajj-hero h2 { font-size: 32px; }
+    .hajj-hero { height: 240px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <!-- ============================================ -->
+  <!-- SECTION 1: WEB HOMEPAGE                     -->
+  <!-- ============================================ -->
+  <section class="section">
+    <div class="section-label">01 · Web App</div>
+    <h2 class="section-title">Landing & AI Trip Planner</h2>
+    <p class="section-sub">Hero leads with conversational input — TravellyAi's signature. Type or speak your dream trip and Claude builds a day-by-day itinerary in seconds. Same teal & gold language as IslamicInfo with a warm terracotta accent for adventure energy.</p>
+
+    <div class="browser-frame">
+      <!-- Browser bar -->
+      <div class="browser-bar">
+        <div class="traffic"><span></span><span></span><span></span></div>
+        <div class="url-bar">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          travellyai.com
+        </div>
+      </div>
+
+      <!-- Top nav -->
+      <div class="nav">
+        <div class="logo">
+          <div class="logo-mark">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8l4 4-4 4M21 12H9M9 21V3"/></svg>
+          </div>
+          <span class="logo-text">Travelly<em>Ai</em></span>
+        </div>
+        <div class="nav-links">
+          <a href="#" class="active">Plan</a>
+          <a href="#">Discover</a>
+          <a href="#">My Trips</a>
+          <a href="#">Marketplace</a>
+          <a href="#">Insights</a>
+          <a href="#">Premium</a>
+        </div>
+        <div class="nav-actions">
+          <a class="btn btn-ghost" href="#">Sign in</a>
+          <a class="btn btn-primary" href="#">Start free</a>
+        </div>
+      </div>
+
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero-deco hd1"></div>
+        <div class="hero-deco hd2"></div>
+        <div class="hero-deco hd3"></div>
+
+        <div class="hero-grid">
+          <!-- LEFT -->
+          <div>
+            <div class="hero-pill">
+              <span class="dot"></span>
+              <span>POWERED BY CLAUDE</span>
+              <span class="divider"></span>
+              <span>10K+ ITINERARIES BUILT</span>
+            </div>
+
+            <h1 class="hero-title">
+              Your dream trip,<br>
+              <span class="grad">planned in 30 seconds.</span>
+            </h1>
+
+            <p class="hero-sub">
+              Just describe what you want — budget, vibe, dates — and Claude builds you a day-by-day itinerary with restaurants, activities, hotels, and bookings. No more 10-hour research spirals.
+            </p>
+
+            <!-- Search prompt -->
+            <div class="search-prompt">
+              <div class="search-prompt-input">
+                <div class="ai-orb">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                </div>
+                <span class="placeholder">
+                  <span class="typed">7 days in Tokyo, mid-budget, foodie + culture, mid-October</span><span class="cursor"></span>
+                </span>
+              </div>
+              <button class="btn btn-primary">
+                Plan trip
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+
+            <div class="quick-prompts">
+              <div class="quick-prompt"><span class="emoji">🏝️</span> Beach getaway under $1500</div>
+              <div class="quick-prompt"><span class="emoji">🥾</span> Solo adventure, 10 days</div>
+              <div class="quick-prompt"><span class="emoji">👨‍👩‍👧</span> Family-friendly Europe</div>
+              <div class="quick-prompt"><span class="emoji">🍣</span> Foodie weekend</div>
+              <div class="quick-prompt">+ surprise me</div>
+            </div>
+
+            <div class="hero-stats">
+              <div>
+                <div class="stat-num">200+</div>
+                <div class="stat-label">Cities</div>
+              </div>
+              <div>
+                <div class="stat-num">30 sec</div>
+                <div class="stat-label">Avg planning</div>
+              </div>
+              <div>
+                <div class="stat-num gold">10K+</div>
+                <div class="stat-label">Itineraries</div>
+              </div>
+              <div>
+                <div class="stat-num">40%</div>
+                <div class="stat-label">Lower booking $</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: AI chat preview -->
+          <div class="chat-preview">
+            <div class="chat-header">
+              <div class="chat-avatar">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              </div>
+              <div class="chat-meta-row">
+                <div class="chat-name">Travel AI</div>
+                <div class="chat-status">Building your itinerary…</div>
+              </div>
+              <div class="chat-trip-tag">TOKYO · 7 DAYS</div>
+            </div>
+
+            <div class="chat-bubble bubble-user">
+              7 days in Tokyo, mid-budget, foodie + culture
+            </div>
+
+            <div class="chat-bubble bubble-ai">
+              Got it! Mid-October is perfect — autumn colors, lower crowds. I've drafted a 7-day plan around food and culture. Total: <strong>~$1,840/person</strong>.
+              <div class="bubble-ai-day">
+                <span class="day-dot">1</span> Day 1 · Asakusa & Old Tokyo
+              </div>
+              <div class="bubble-stops">
+                <div class="bubble-stop">
+                  <span class="time">09:00</span>
+                  <span class="name">Senso-ji Temple</span>
+                  <span class="price">free</span>
+                </div>
+                <div class="bubble-stop">
+                  <span class="time">12:30</span>
+                  <span class="name">Tempura Daikokuya</span>
+                  <span class="price">$22</span>
+                </div>
+                <div class="bubble-stop">
+                  <span class="time">19:00</span>
+                  <span class="name">Tokyo Skytree (sunset)</span>
+                  <span class="price">$25</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="chat-input-row">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6d797a" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+              <span>Refine, swap days, ask questions…</span>
+              <button class="send-btn">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick stats strip -->
+      <div class="quick-stats">
+        <div class="qs-item">
+          <div class="qs-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg></div>
+          <div class="qs-num">AI-First</div>
+          <div class="qs-label">Plan & refine in chat</div>
+        </div>
+        <div class="qs-item">
+          <div class="qs-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/></svg></div>
+          <div class="qs-num">Live Maps</div>
+          <div class="qs-label">Day-by-day routes</div>
+        </div>
+        <div class="qs-item">
+          <div class="qs-icon gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <div class="qs-num">Smart Budget</div>
+          <div class="qs-label">Real-time price tracking</div>
+        </div>
+        <div class="qs-item">
+          <div class="qs-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+          <div class="qs-num">Voice Mode</div>
+          <div class="qs-label">24/7 concierge</div>
+        </div>
+      </div>
+
+      <!-- Featured trips -->
+      <div class="featured-section">
+        <div class="featured-head">
+          <div>
+            <h3>Trips loved by <em>thousands</em></h3>
+            <div class="sub">Curated itineraries from real travelers — copy, customize, go</div>
+          </div>
+          <a class="see-all" href="#">Browse all 10,000+ →</a>
+        </div>
+
+        <div class="trips-grid">
+          <!-- Tokyo -->
+          <div class="trip-card">
+            <div class="trip-image trip-img-tokyo">
+              <div class="trip-tag-row">
+                <div class="trip-tag gold">★ FEATURED</div>
+                <div class="trip-fav">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </div>
+              </div>
+              <div class="trip-image-title">
+                <div class="place">Tokyo, Japan</div>
+                <div class="meta">7 days · Foodie + Culture</div>
+              </div>
+            </div>
+            <div class="trip-body">
+              <div class="trip-byline">
+                <div class="author-pic"></div>
+                by Maya K.
+                <span class="review-stars">★ 4.9 (412)</span>
+              </div>
+              <div class="trip-foot">
+                <div class="trip-price">
+                  <span class="label">From</span>
+                  <span class="val">$1,840 <span class="small">/ person</span></span>
+                </div>
+                <a class="trip-cta" href="#">View →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bali -->
+          <div class="trip-card">
+            <div class="trip-image trip-img-bali">
+              <div class="trip-tag-row">
+                <div class="trip-tag"><span class="star">★</span> POPULAR</div>
+                <div class="trip-fav">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </div>
+              </div>
+              <div class="trip-image-title">
+                <div class="place">Bali, Indonesia</div>
+                <div class="meta">10 days · Wellness Retreat</div>
+              </div>
+            </div>
+            <div class="trip-body">
+              <div class="trip-byline">
+                <div class="author-pic"></div>
+                by Sofia R.
+                <span class="review-stars">★ 4.8 (287)</span>
+              </div>
+              <div class="trip-foot">
+                <div class="trip-price">
+                  <span class="label">From</span>
+                  <span class="val">$1,290 <span class="small">/ person</span></span>
+                </div>
+                <a class="trip-cta" href="#">View →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lisbon -->
+          <div class="trip-card">
+            <div class="trip-image trip-img-lisbon">
+              <div class="trip-tag-row">
+                <div class="trip-tag">BUDGET-FRIENDLY</div>
+                <div class="trip-fav">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </div>
+              </div>
+              <div class="trip-image-title">
+                <div class="place">Lisbon, Portugal</div>
+                <div class="meta">5 days · City + Coast</div>
+              </div>
+            </div>
+            <div class="trip-body">
+              <div class="trip-byline">
+                <div class="author-pic"></div>
+                by Diego M.
+                <span class="review-stars">★ 4.7 (193)</span>
+              </div>
+              <div class="trip-foot">
+                <div class="trip-price">
+                  <span class="label">From</span>
+                  <span class="val">$890 <span class="small">/ person</span></span>
+                </div>
+                <a class="trip-cta" href="#">View →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- SECTION 2: TRIP PLANNER WORKSPACE           -->
+  <!-- ============================================ -->
+  <section class="section">
+    <div class="section-label">02 · Web App — Workspace</div>
+    <h2 class="section-title">Trip Planning Workspace</h2>
+    <p class="section-sub">Three-pane workspace: AI chat (left) keeps the conversation alive while you tweak. Itinerary timeline (center) shows the day's stops with timing, costs, and color-coded types. Live map + budget tracker (right) keeps everything in view.</p>
+
+    <div class="workspace-frame">
+      <!-- Workspace top -->
+      <div class="workspace-header">
+        <div class="workspace-back">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          My trips
+        </div>
+        <div class="workspace-trip-info">
+          <div class="name">Tokyo, Japan · Autumn '26</div>
+          <div class="meta">
+            <span>Oct 14 – Oct 21</span>
+            <span class="dot-sep"></span>
+            <span>2 travelers</span>
+            <span class="dot-sep"></span>
+            <span style="color: var(--gold-700); font-weight: 500;">$3,680 / $4,200 budget</span>
+          </div>
+        </div>
+        <div class="workspace-actions">
+          <div class="ws-icon-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </div>
+          <div class="ws-icon-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          </div>
+          <button class="btn btn-primary" style="padding: 6px 14px; font-size: 12px;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Book trip
+          </button>
+        </div>
+      </div>
+
+      <!-- Workspace body -->
+      <div class="workspace-body">
+        <!-- LEFT: chat -->
+        <div class="ws-chat">
+          <div class="ws-chat-header">
+            <div class="ai-orb-sm">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg>
+            </div>
+            <div>
+              <div class="name">Travel AI</div>
+              <div class="status">Active · Powered by Claude</div>
+            </div>
+          </div>
+
+          <div class="ws-chat-body">
+            <div class="ws-msg ws-msg-ai">
+              I've optimized Day 3 to start later — Senso-ji is 80% less crowded after 2pm based on historical data.
+            </div>
+            <div class="ws-msg ws-msg-user">
+              Swap the ramen lunch for something vegetarian
+            </div>
+            <div class="ws-msg ws-msg-ai">
+              Done. Replaced Ichiran with <strong>T's Tantan</strong> — vegan ramen inside Tokyo Station. Same time, $2 cheaper.
+              <div class="ws-suggest-chips">
+                <div class="ws-chip">+ Add nearby café</div>
+                <div class="ws-chip">Show alternatives</div>
+                <div class="ws-chip">Save change</div>
+              </div>
+            </div>
+            <div class="ws-msg ws-msg-ai" style="background: linear-gradient(135deg, var(--gold-50), rgba(255,255,255,1)); border-color: rgba(197,160,89,0.3);">
+              💡 <strong>Smart tip:</strong> I noticed Day 5 has 4 hours of free time after Meiji Shrine. Want me to add an Omotesando architecture walk?
+            </div>
+          </div>
+
+          <div class="ws-chat-input">
+            <div class="ws-chat-input-mic">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+            </div>
+            <div class="ws-chat-input-field">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#6d797a" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Ask anything…
+            </div>
+            <div class="ws-chat-input-send">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- CENTER: itinerary timeline -->
+        <div class="ws-itinerary">
+          <div class="ws-itin-day-bar">
+            <div class="ws-itin-day-pill">
+              <span>Mon</span>
+              <span class="num">14</span>
+            </div>
+            <div class="ws-itin-day-pill">
+              <span>Tue</span>
+              <span class="num">15</span>
+            </div>
+            <div class="ws-itin-day-pill active">
+              <span>Wed</span>
+              <span class="num">16</span>
+            </div>
+            <div class="ws-itin-day-pill">
+              <span>Thu</span>
+              <span class="num">17</span>
+            </div>
+            <div class="ws-itin-day-pill">
+              <span>Fri</span>
+              <span class="num">18</span>
+            </div>
+            <div class="ws-itin-day-pill">
+              <span>Sat</span>
+              <span class="num">19</span>
+            </div>
+            <div class="ws-itin-day-pill">
+              <span>Sun</span>
+              <span class="num">20</span>
+            </div>
+          </div>
+
+          <div class="ws-itin-body">
+            <div class="ws-day-header">
+              <div>
+                <div class="ws-day-title">Day 3 · Asakusa & Old Tokyo</div>
+                <div class="ws-day-summary">5 stops · ~6 hours walking · Sunny 22°C</div>
+              </div>
+              <div>
+                <div class="ws-day-cost">$284</div>
+                <div class="ws-day-cost-sub">Day total</div>
+              </div>
+            </div>
+
+            <div class="ws-timeline">
+              <div class="ws-stop">
+                <div class="ws-stop-card">
+                  <div class="ws-stop-row">
+                    <span class="ws-stop-time">09:00</span>
+                    <span class="ws-stop-tag">CULTURE</span>
+                    <span class="ws-stop-cost">FREE</span>
+                  </div>
+                  <div class="ws-stop-name">Senso-ji Temple</div>
+                  <div class="ws-stop-meta">
+                    <span>Tokyo's oldest temple · 1.5 hr</span>
+                    <span class="dot-sep"></span>
+                    <span class="star">★ 4.7</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ws-stop food">
+                <div class="ws-stop-card">
+                  <div class="ws-stop-row">
+                    <span class="ws-stop-time">12:30</span>
+                    <span class="ws-stop-tag food">FOOD</span>
+                    <span class="ws-stop-cost">$22</span>
+                  </div>
+                  <div class="ws-stop-name">T's Tantan Ramen <span style="font-size:10px; color:var(--terracotta); margin-left:4px;">just swapped</span></div>
+                  <div class="ws-stop-meta">
+                    <span>Vegan ramen · Tokyo Station · 45 min</span>
+                    <span class="dot-sep"></span>
+                    <span class="star">★ 4.5</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ws-stop">
+                <div class="ws-stop-card">
+                  <div class="ws-stop-row">
+                    <span class="ws-stop-time">14:30</span>
+                    <span class="ws-stop-tag">CULTURE</span>
+                    <span class="ws-stop-cost">$8</span>
+                  </div>
+                  <div class="ws-stop-name">Edo-Tokyo Museum</div>
+                  <div class="ws-stop-meta">
+                    <span>2 hr · 15 min by metro from station</span>
+                    <span class="dot-sep"></span>
+                    <span class="star">★ 4.6</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ws-stop food">
+                <div class="ws-stop-card">
+                  <div class="ws-stop-row">
+                    <span class="ws-stop-time">19:00</span>
+                    <span class="ws-stop-tag food">FOOD</span>
+                    <span class="ws-stop-cost">$45</span>
+                  </div>
+                  <div class="ws-stop-name">Omoide Yokocho izakaya crawl</div>
+                  <div class="ws-stop-meta">
+                    <span>Shinjuku alley · 2 hr · ~5 stops</span>
+                    <span class="dot-sep"></span>
+                    <span class="star">★ 4.8</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ws-stop hotel">
+                <div class="ws-stop-card">
+                  <div class="ws-stop-row">
+                    <span class="ws-stop-time">22:00</span>
+                    <span class="ws-stop-tag hotel">HOTEL</span>
+                    <span class="ws-stop-cost">$209/nt</span>
+                  </div>
+                  <div class="ws-stop-name">Hoshinoya Tokyo</div>
+                  <div class="ws-stop-meta">
+                    <span>Ryokan-style · Otemachi</span>
+                    <span class="dot-sep"></span>
+                    <span class="star">★ 4.9</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: map + budget -->
+        <div class="ws-side">
+          <div class="ws-map">
+            <svg class="ws-map-svg" viewBox="0 0 380 340" preserveAspectRatio="xMidYMid slice">
+              <path d="M 0 180 Q 80 150 140 170 L 180 200 L 150 240 Q 60 260 0 230 Z" fill="#DCE5DD" />
+              <path d="M 0 290 Q 200 270 380 300 L 380 340 L 0 340 Z" fill="#D4E0E2" />
+              <g stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round">
+                <path d="M 0 200 L 380 195" />
+                <path d="M 190 0 L 185 340" />
+                <path d="M 90 0 L 90 340" opacity="0.7" />
+                <path d="M 290 0 L 295 340" opacity="0.7" />
+                <path d="M 0 80 L 380 75" opacity="0.7" />
+              </g>
+              <g fill="rgba(0,42,44,0.04)">
+                <rect x="20" y="100" width="35" height="40" rx="3"/>
+                <rect x="200" y="120" width="30" height="35" rx="2"/>
+                <rect x="280" y="140" width="25" height="35" rx="2"/>
+                <rect x="320" y="50" width="35" height="50" rx="3"/>
+              </g>
+              <!-- Route line -->
+              <path d="M 70 110 L 220 90 L 280 170 L 100 240 L 200 260" stroke="#00696e" stroke-width="2" stroke-dasharray="4 4" fill="none" opacity="0.6"/>
+            </svg>
+
+            <div class="ws-map-day-pill"><span>Day 3 · 5 stops</span></div>
+
+            <div class="ws-map-controls">
+              <div class="ws-map-control-btn">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </div>
+              <div class="ws-map-control-btn">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </div>
+              <div class="ws-map-control-btn">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
+              </div>
+            </div>
+
+            <div class="ws-map-pin" style="left: 18%; top: 32%;">
+              <div class="ws-pin-circle"><span class="num">1</span></div>
+            </div>
+            <div class="ws-map-pin" style="left: 58%; top: 27%;">
+              <div class="ws-pin-circle food"><span class="num">2</span></div>
+            </div>
+            <div class="ws-map-pin" style="left: 74%; top: 50%;">
+              <div class="ws-pin-circle"><span class="num">3</span></div>
+            </div>
+            <div class="ws-map-pin" style="left: 26%; top: 70%;">
+              <div class="ws-pin-circle food"><span class="num">4</span></div>
+            </div>
+            <div class="ws-map-pin" style="left: 53%; top: 76%;">
+              <div class="ws-pin-circle hotel"><span class="num">5</span></div>
+            </div>
+          </div>
+
+          <div class="ws-budget">
+            <div class="ws-budget-head">
+              <div>
+                <div class="ws-budget-label">Trip budget</div>
+                <div class="ws-budget-total">$3,680<span class="of"> / $4,200</span></div>
+              </div>
+              <div class="ws-budget-status">
+                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                ON TRACK
+              </div>
+            </div>
+            <div class="ws-budget-bar">
+              <div class="b-flights"></div>
+              <div class="b-hotels"></div>
+              <div class="b-food"></div>
+              <div class="b-acts"></div>
+            </div>
+            <div class="ws-budget-legend">
+              <div class="ws-budget-legend-row"><span class="swatch" style="background:var(--teal-700);"></span> Flights <span class="val">$1,030</span></div>
+              <div class="ws-budget-legend-row"><span class="swatch" style="background:var(--teal-500);"></span> Hotels <span class="val">$810</span></div>
+              <div class="ws-budget-legend-row"><span class="swatch" style="background:var(--terracotta);"></span> Food <span class="val">$520</span></div>
+              <div class="ws-budget-legend-row"><span class="swatch" style="background:var(--gold-500);"></span> Activities <span class="val">$440</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- SECTION 3: SMART INSIGHTS                   -->
+  <!-- ============================================ -->
+  <section class="section">
+    <div class="section-label">03 · Web App — Intelligence</div>
+    <h2 class="section-title">Predictive Travel Insights</h2>
+    <p class="section-sub">AI watches your trip 24/7 and surfaces opportunities — flight price drops, crowd predictions, weather-aware swaps. Never miss a deal or a sunny day.</p>
+
+    <div class="insights-block">
+      <!-- Price drop -->
+      <div class="insight-card gold">
+        <div class="insight-head">
+          <div class="insight-icon gold">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <span class="insight-label">PRICE DROP ALERT</span>
+          <span class="insight-confidence">92% conf.</span>
+        </div>
+        <div class="insight-title">Flight to Tokyo drops <span style="color:var(--gold-700);">$230</span> in next 3 days</div>
+        <div class="insight-desc">Based on 2 years of historical pricing data, ANA flights typically dip mid-week. Lock in now or wait for the predicted low on Thursday.</div>
+
+        <!-- Sparkline -->
+        <div class="insight-spark">
+          <svg viewBox="0 0 280 36" width="100%" height="100%" preserveAspectRatio="none">
+            <path d="M 0 18 L 30 12 L 60 16 L 90 8 L 120 20 L 150 14 L 180 28 L 210 22 L 240 30 L 270 24" stroke="#9A7C3F" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M 0 18 L 30 12 L 60 16 L 90 8 L 120 20 L 150 14 L 180 28 L 210 22 L 240 30 L 270 24 L 270 36 L 0 36 Z" fill="rgba(197,160,89,0.15)"/>
+            <circle cx="240" cy="30" r="3" fill="#C5A059"/>
+            <circle cx="240" cy="30" r="6" fill="rgba(197,160,89,0.3)"/>
+          </svg>
+        </div>
+
+        <div class="insight-actions">
+          <button class="insight-btn gold">Set price alert</button>
+          <button class="insight-btn ghost">Book now $1,030</button>
+        </div>
+      </div>
+
+      <!-- Crowd predictor -->
+      <div class="insight-card">
+        <div class="insight-head">
+          <div class="insight-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <span class="insight-label">CROWD PREDICTOR</span>
+          <span class="insight-confidence">88% conf.</span>
+        </div>
+        <div class="insight-title">Senso-ji is <span style="color:var(--teal-700);">80% less crowded</span> at 2 PM</div>
+        <div class="insight-desc">Right now: very busy. Move your visit to 2:00 PM for a calm experience and better photos. The whole afternoon shifts in your itinerary.</div>
+
+        <!-- Hour bars -->
+        <div class="insight-spark" style="display: flex; align-items: flex-end; gap: 3px;">
+          <div style="flex:1; background: var(--ink-200); height: 30%; border-radius: 2px 2px 0 0;"></div>
+          <div style="flex:1; background: var(--ink-200); height: 50%; border-radius: 2px 2px 0 0;"></div>
+          <div style="flex:1; background: var(--ink-300); height: 70%; border-radius: 2px 2px 0 0;"></div>
+          <div style="flex:1; background: var(--terracotta); height: 95%; border-radius: 2px 2px 0 0;"></div>
+          <div style="flex:1; background: var(--terracotta); height: 100%; border-radius: 2px 2px 0 0;"></div>
+          <div style="flex:1; background: var(--ink-300); height: 75%; border-radius: 2px 2px 0 0;"></div>
+          <div style="flex:1; background: var(--gold-500); height: 25%; border-radius: 2px 2px 0 0; outline: 1.5px solid var(--gold-700); outline-offset: 1px;"></div>
+          <div style="flex:1; background: var(--ink-200); height: 35%; border-radius: 2px 2px 0 0;"></div>
+          <div style="flex:1; background: var(--ink-200); height: 45%; border-radius: 2px 2px 0 0;"></div>
+          <div style="flex:1; background: var(--ink-200); height: 30%; border-radius: 2px 2px 0 0;"></div>
+        </div>
+
+        <div class="insight-actions">
+          <button class="insight-btn">Reschedule to 2 PM</button>
+          <button class="insight-btn ghost">Keep as is</button>
+        </div>
+      </div>
+
+      <!-- Weather swap -->
+      <div class="insight-card terra">
+        <div class="insight-head">
+          <div class="insight-icon terra">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 13a4 4 0 0 1-8 0"/><path d="M12 2v4M4.93 10.93l2.83 2.83M2 18h4M18 18h4M16.24 13.76l2.83-2.83"/></svg>
+          </div>
+          <span class="insight-label">WEATHER ALERT</span>
+          <span class="insight-confidence" style="background: rgba(199,127,78,0.12); color: var(--terracotta);">RAIN DAY 5</span>
+        </div>
+        <div class="insight-title">Day 5 forecast shifted: <span style="color:var(--terracotta);">heavy rain</span></div>
+        <div class="insight-desc">Mt. Takao hike won't be enjoyable. I can swap with Day 6's TeamLab Planets (indoor) — same energy, no compromise. Want me to do it?</div>
+
+        <div class="insight-spark" style="display: flex; align-items: center; gap: 12px; padding: 4px 0;">
+          <div style="text-align: center;">
+            <div style="font-size:9.5px; color:var(--ink-400); letter-spacing:0.1em;">DAY 5</div>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="2"><path d="M16 13a4 4 0 0 1-8 0"/><path d="M3 13h18"/><line x1="8" y1="19" x2="8" y2="22"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="16" y1="19" x2="16" y2="22"/></svg>
+            <div style="font-family:var(--font-mono); font-size:11px; color:var(--terracotta); font-weight:600;">14°/RAIN</div>
+          </div>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--ink-300)" stroke-width="2"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          <div style="text-align: center;">
+            <div style="font-size:9.5px; color:var(--ink-400); letter-spacing:0.1em;">DAY 6</div>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold-500)" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+            <div style="font-family:var(--font-mono); font-size:11px; color:var(--gold-700); font-weight:600;">22°/SUN</div>
+          </div>
+        </div>
+
+        <div class="insight-actions">
+          <button class="insight-btn" style="background: var(--terracotta);">Swap days</button>
+          <button class="insight-btn ghost">Show alternatives</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- SECTION 4: HAJJ & UMRAH HUB                   -->
+  <!-- ============================================ -->
+  <section class="section">
+    <div class="section-label">04 · Web App — Hajj & Umrah</div>
+    <h2 class="section-title">Hajj & Umrah, planned with care</h2>
+    <p class="section-sub">A guided AI companion for the most important journey of a Muslim's life. Step-by-step rituals, budget-friendly hotels and food near the Haramain, what to know before you go, and seamless visa/flight bookings.</p>
+
+    <div class="hajj-frame">
+      <!-- Hero -->
+      <div class="hajj-hero">
+        <div class="hajj-hero-content">
+          <div class="hajj-pill-row">
+            <div class="hajj-pill gold"><span class="pulse"></span> 41 DAYS TO HAJJ 1446</div>
+            <div class="hajj-pill">FAMILY OF 4 · UMRAH PLAN</div>
+            <div class="hajj-pill">12 NIGHTS</div>
+          </div>
+          <h2>
+            Your Umrah journey,<br>
+            <span class="grad">guided by AI.</span>
+          </h2>
+          <div class="hajj-hero-sub">
+            From visa to ihram, hotel to taxi, AI walks you through every step — with budget-friendly stays steps from the Haram and food halal-checked by locals.
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats strip -->
+      <div class="hajj-stats-strip">
+        <div class="hajj-stat">
+          <div class="v gold">$1,840</div>
+          <div class="l">Per person</div>
+          <div class="sub">12-night Umrah · 3★ near Haram</div>
+        </div>
+        <div class="hajj-stat">
+          <div class="v">200m</div>
+          <div class="l">From Masjid al-Haram</div>
+          <div class="sub">Walking distance to Tawaf</div>
+        </div>
+        <div class="hajj-stat">
+          <div class="v">14</div>
+          <div class="l">Ritual steps</div>
+          <div class="sub">Tracked end-to-end</div>
+        </div>
+        <div class="hajj-stat">
+          <div class="v gold">156</div>
+          <div class="l">Verified hotels</div>
+          <div class="sub">Makkah · Madinah · Jeddah</div>
+        </div>
+      </div>
+
+      <!-- Body: 2-column -->
+      <div class="hajj-body">
+        <!-- LEFT: Journey timeline -->
+        <div class="hajj-left">
+          <div class="hajj-section-h">Your journey · day by day</div>
+
+          <div class="hajj-timeline">
+            <div class="hajj-step complete">
+              <div class="hajj-step-card">
+                <div class="hajj-step-row">
+                  <span class="hajj-step-num">STEP 01</span>
+                  <span class="hajj-step-tag">VISA</span>
+                </div>
+                <div class="hajj-step-name">Saudi e-Visa applied & approved</div>
+                <div class="hajj-step-date">
+                  <span>Apr 28</span>
+                  <span>·</span>
+                  <span class="arabic-date">11 Shawwal</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hajj-step complete">
+              <div class="hajj-step-card">
+                <div class="hajj-step-row">
+                  <span class="hajj-step-num">STEP 02</span>
+                  <span class="hajj-step-tag">FLIGHTS</span>
+                </div>
+                <div class="hajj-step-name">YYZ → JED · Saudia direct</div>
+                <div class="hajj-step-date">
+                  <span>May 14, 22:30</span>
+                  <span>·</span>
+                  <span style="color: var(--gold-700);">$1,180/pp</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hajj-step current">
+              <div class="hajj-step-card">
+                <div class="hajj-step-row">
+                  <span class="hajj-step-num" style="color:var(--gold-700);">▸ STEP 03</span>
+                  <span class="hajj-step-tag gold">IHRAM &amp; UMRAH</span>
+                </div>
+                <div class="hajj-step-name">Don <em>Ihram</em> at Miqat · Tan'im</div>
+                <div class="hajj-step-date">
+                  <span>May 15, Fajr</span>
+                  <span>·</span>
+                  <span class="arabic-date">28 Shawwal</span>
+                </div>
+                <div class="hajj-step-actions">
+                  <a class="hajj-step-action" href="#">▸ Pre-Ihram checklist</a>
+                  <a class="hajj-step-action" href="#">▸ Talbiyah audio</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="hajj-step">
+              <div class="hajj-step-card">
+                <div class="hajj-step-row">
+                  <span class="hajj-step-num">STEP 04</span>
+                  <span class="hajj-step-tag">RITUAL</span>
+                </div>
+                <div class="hajj-step-name">Tawaf al-Qudum · 7 circuits</div>
+                <div class="hajj-step-date">
+                  <span>May 15, after Fajr</span>
+                  <span>·</span>
+                  <span>~90 min</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hajj-step">
+              <div class="hajj-step-card">
+                <div class="hajj-step-row">
+                  <span class="hajj-step-num">STEP 05</span>
+                  <span class="hajj-step-tag">RITUAL</span>
+                </div>
+                <div class="hajj-step-name">Sa'i between <em>Safa</em> & <em>Marwa</em></div>
+                <div class="hajj-step-date">
+                  <span>May 15, mid-morning</span>
+                  <span>·</span>
+                  <span>~60 min</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hajj-step">
+              <div class="hajj-step-card">
+                <div class="hajj-step-row">
+                  <span class="hajj-step-num">STEP 06</span>
+                  <span class="hajj-step-tag terra">TRAVEL</span>
+                </div>
+                <div class="hajj-step-name">Bus to <em>Madinah al-Munawwarah</em></div>
+                <div class="hajj-step-date">
+                  <span>May 19 · 5h drive</span>
+                  <span>·</span>
+                  <span>$24/pp</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hajj-step">
+              <div class="hajj-step-card" style="opacity: 0.7;">
+                <div class="hajj-step-row">
+                  <span class="hajj-step-num">…</span>
+                  <span class="hajj-step-tag">+ 8 MORE</span>
+                </div>
+                <div class="hajj-step-name" style="color: var(--ink-400); font-style: italic;">Visit to Masjid al-Nabawi, Quba, Uhud, return…</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Things to know + nearby -->
+        <div class="hajj-right">
+          <div class="hajj-section-h">Before you go · essentials</div>
+
+          <div class="know-card">
+            <div class="ki gold">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div class="km">
+              <div class="kt">Saudi mobile SIM at Jeddah airport</div>
+              <div class="kd">Buy STC tourist SIM on arrival — 30 GB for ~$15. You'll need it for Tawakkalna, Nusuk, and ride-hailing.</div>
+            </div>
+          </div>
+
+          <div class="know-card">
+            <div class="ki">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <div class="km">
+              <div class="kt">Nusuk app is mandatory for Rawdah</div>
+              <div class="kt" style="display:none"></div>
+              <div class="kd">Book your Rawdah visit 3 weeks in advance — slots fill within hours of release.</div>
+            </div>
+          </div>
+
+          <div class="know-card">
+            <div class="ki terra">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 13a4 4 0 0 1-8 0"/><path d="M12 2v4M4.93 10.93l2.83 2.83M2 18h4M18 18h4M16.24 13.76l2.83-2.83"/></svg>
+            </div>
+            <div class="km">
+              <div class="kt">May heat: 38–42°C in Makkah</div>
+              <div class="kd">Hydrate constantly. Carry an unscented sunscreen for ihram. Tawaf is coolest after Isha or before Fajr.</div>
+            </div>
+          </div>
+
+          <div class="know-card">
+            <div class="ki">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div class="km">
+              <div class="kt">Riyal cash for souk + tips</div>
+              <div class="kd">Bring ~$200 in SAR cash. Most shops take card, but small tips for hotel staff are customary.</div>
+            </div>
+          </div>
+
+          <!-- Cheap hotels & food teaser -->
+          <div class="hajj-section-h" style="margin-top: 22px;">Budget-friendly · steps from Haram</div>
+
+          <div class="nearby-row">
+            <div class="nearby-card">
+              <div class="nearby-card-head">
+                <span class="nearby-card-tag">HOTEL · 3★</span>
+              </div>
+              <div class="nearby-card-name">Anjum Makkah</div>
+              <div class="nearby-card-meta">
+                <span class="star">★ 4.6</span>
+                <span>·</span>
+                <span>1,840 reviews</span>
+              </div>
+              <div class="nearby-card-foot">
+                <span class="nearby-card-price">$92 /nt</span>
+                <span class="nearby-card-distance">200m walk</span>
+              </div>
+            </div>
+
+            <div class="nearby-card">
+              <div class="nearby-card-head">
+                <span class="nearby-card-tag">HOTEL · 4★</span>
+              </div>
+              <div class="nearby-card-name">Pullman ZamZam</div>
+              <div class="nearby-card-meta">
+                <span class="star">★ 4.7</span>
+                <span>·</span>
+                <span>2,140 reviews</span>
+              </div>
+              <div class="nearby-card-foot">
+                <span class="nearby-card-price">$148 /nt</span>
+                <span class="nearby-card-distance">100m walk</span>
+              </div>
+            </div>
+
+            <div class="nearby-card">
+              <div class="nearby-card-head">
+                <span class="nearby-card-tag terra">HALAL FOOD</span>
+              </div>
+              <div class="nearby-card-name">Al-Tazaj BBQ</div>
+              <div class="nearby-card-meta">
+                <span class="star">★ 4.5</span>
+                <span>·</span>
+                <span>Saudi grills</span>
+              </div>
+              <div class="nearby-card-foot">
+                <span class="nearby-card-price">~$8 /meal</span>
+                <span class="nearby-card-distance">150m walk</span>
+              </div>
+            </div>
+
+            <div class="nearby-card">
+              <div class="nearby-card-head">
+                <span class="nearby-card-tag terra">HALAL FOOD</span>
+              </div>
+              <div class="nearby-card-name">Hashi Basha</div>
+              <div class="nearby-card-meta">
+                <span class="star">★ 4.4</span>
+                <span>·</span>
+                <span>Mandi · biryani</span>
+              </div>
+              <div class="nearby-card-foot">
+                <span class="nearby-card-price">~$11 /meal</span>
+                <span class="nearby-card-distance">280m walk</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- SECTION 5: BOOKING COMPARISON + ISLAMIC TRAVEL -->
+  <!-- ============================================ -->
+  <section class="section">
+    <div class="section-label">05 · Web App — Compare & Discover</div>
+    <h2 class="section-title">Compare every option · Discover sacred destinations</h2>
+    <p class="section-sub">One search across Booking.com, Expedia, Kayak, Skyscanner, and direct airline portals — sorted by total value (price + duration + reviews). Then explore the world's great Muslim heritage cities.</p>
+
+    <!-- Comparison widget -->
+    <div class="compare-wrap">
+      <div class="compare-header">
+        <div class="compare-route">
+          <div>
+            <span class="city">Toronto</span>
+            <span class="city-code">YYZ</span>
+          </div>
+          <div class="arrow">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </div>
+          <div>
+            <span class="city">Jeddah</span>
+            <span class="city-code">JED</span>
+          </div>
+        </div>
+        <div class="compare-meta">
+          <span>May 14 · Round-trip</span>
+          <span class="dot"></span>
+          <span>2 adults</span>
+          <span class="dot"></span>
+          <span>Economy</span>
+        </div>
+        <div class="compare-tabs">
+          <div class="compare-tab active">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+            Flights
+          </div>
+          <div class="compare-tab">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg>
+            Hotels
+          </div>
+          <div class="compare-tab">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M3 7l3-3h12l3 3M5 17v3M19 17v3M5 7v10h14V7"/><circle cx="8" cy="14" r="1.5"/><circle cx="16" cy="14" r="1.5"/></svg>
+            Cars
+          </div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="compare-table">
+        <div class="compare-row-head">
+          <div>Airline</div>
+          <div class="ch-time">Depart</div>
+          <div class="ch-time">Duration</div>
+          <div class="ch-source">Source</div>
+          <div class="ch-rating">Rating</div>
+          <div style="text-align: right;">Total · 2 pax</div>
+        </div>
+
+        <!-- Best deal row -->
+        <div class="compare-row best">
+          <div class="compare-airline">
+            <div class="compare-airline-logo logo-saudia">SV</div>
+            <div>
+              <div class="compare-airline-name">Saudia <span class="compare-best-badge">★ BEST VALUE</span></div>
+              <div class="compare-airline-class">Direct · Wide-body 787</div>
+            </div>
+          </div>
+          <div class="compare-time-block">
+            <div class="compare-time">22:30</div>
+            <div class="compare-duration">YYZ · May 14</div>
+          </div>
+          <div class="compare-time-block">
+            <div class="compare-time">12h 45m</div>
+            <div class="compare-duration"><span class="stops direct">DIRECT</span></div>
+          </div>
+          <div class="compare-source">
+            <span class="compare-source-dot src-direct"></span>
+            <span>Saudia direct</span>
+          </div>
+          <div class="compare-rating">
+            <span class="stars">★ 4.6</span>
+            <span class="reviews">12,840 reviews</span>
+          </div>
+          <div class="compare-price-block">
+            <div class="compare-price">$2,360</div>
+            <div class="compare-price-old">$2,840</div>
+            <div class="compare-savings">SAVE $480</div>
+          </div>
+        </div>
+
+        <div class="compare-row">
+          <div class="compare-airline">
+            <div class="compare-airline-logo logo-emirates">EK</div>
+            <div>
+              <div class="compare-airline-name">Emirates</div>
+              <div class="compare-airline-class">1 stop · Dubai · A380</div>
+            </div>
+          </div>
+          <div class="compare-time-block">
+            <div class="compare-time">21:15</div>
+            <div class="compare-duration">YYZ · May 14</div>
+          </div>
+          <div class="compare-time-block">
+            <div class="compare-time">17h 20m</div>
+            <div class="compare-duration"><span class="stops">1 STOP</span> · DXB 2h</div>
+          </div>
+          <div class="compare-source">
+            <span class="compare-source-dot src-booking"></span>
+            <span>Booking.com</span>
+          </div>
+          <div class="compare-rating">
+            <span class="stars">★ 4.7</span>
+            <span class="reviews">28,140 reviews</span>
+          </div>
+          <div class="compare-price-block">
+            <div class="compare-price">$2,580</div>
+          </div>
+        </div>
+
+        <div class="compare-row">
+          <div class="compare-airline">
+            <div class="compare-airline-logo logo-qatar">QR</div>
+            <div>
+              <div class="compare-airline-name">Qatar Airways</div>
+              <div class="compare-airline-class">1 stop · Doha · A350</div>
+            </div>
+          </div>
+          <div class="compare-time-block">
+            <div class="compare-time">23:00</div>
+            <div class="compare-duration">YYZ · May 14</div>
+          </div>
+          <div class="compare-time-block">
+            <div class="compare-time">18h 05m</div>
+            <div class="compare-duration"><span class="stops">1 STOP</span> · DOH 1h 30m</div>
+          </div>
+          <div class="compare-source">
+            <span class="compare-source-dot src-expedia"></span>
+            <span>Expedia</span>
+          </div>
+          <div class="compare-rating">
+            <span class="stars">★ 4.8</span>
+            <span class="reviews">31,520 reviews</span>
+          </div>
+          <div class="compare-price-block">
+            <div class="compare-price">$2,640</div>
+          </div>
+        </div>
+
+        <div class="compare-row">
+          <div class="compare-airline">
+            <div class="compare-airline-logo logo-turkish">TK</div>
+            <div>
+              <div class="compare-airline-name">Turkish Airlines</div>
+              <div class="compare-airline-class">1 stop · Istanbul · 777</div>
+            </div>
+          </div>
+          <div class="compare-time-block">
+            <div class="compare-time">19:50</div>
+            <div class="compare-duration">YYZ · May 14</div>
+          </div>
+          <div class="compare-time-block">
+            <div class="compare-time">19h 30m</div>
+            <div class="compare-duration"><span class="stops">1 STOP</span> · IST 3h 15m</div>
+          </div>
+          <div class="compare-source">
+            <span class="compare-source-dot src-skyscanner"></span>
+            <span>Skyscanner</span>
+          </div>
+          <div class="compare-rating">
+            <span class="stars">★ 4.5</span>
+            <span class="reviews">18,420 reviews</span>
+          </div>
+          <div class="compare-price-block">
+            <div class="compare-price">$2,210</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="compare-foot">
+        <div class="compare-affiliates">
+          <span class="label">Comparing</span>
+          <span class="source-pill"><span class="compare-source-dot src-booking"></span> Booking.com</span>
+          <span class="source-pill"><span class="compare-source-dot src-expedia"></span> Expedia</span>
+          <span class="source-pill"><span class="compare-source-dot src-skyscanner"></span> Skyscanner</span>
+          <span class="source-pill"><span class="compare-source-dot src-kayak"></span> Kayak</span>
+          <span class="source-pill"><span class="compare-source-dot src-direct"></span> + 8 airlines</span>
+        </div>
+        <a href="#">View all 24 results →</a>
+      </div>
+    </div>
+
+    <!-- Islamic Travel Discover -->
+    <div class="islamic-travel-block">
+      <div class="islamic-block-head">
+        <div>
+          <h3>Cities of <em>great heritage</em></h3>
+          <div class="sub">Walk where the scholars walked. AI-curated visits to the world's most significant Islamic heritage destinations.</div>
+        </div>
+        <a class="see-all" href="#" style="font-size:12px; color:var(--teal-700); font-weight:500; text-decoration:none;">Explore all 28 cities →</a>
+      </div>
+
+      <div class="islamic-grid">
+        <!-- Istanbul -->
+        <div class="islamic-card">
+          <div class="islamic-img img-istanbul">
+            <div class="islamic-card-tag-row">
+              <div class="islamic-tag gold">★ MUST-VISIT</div>
+              <div class="islamic-fav">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </div>
+            </div>
+            <div class="islamic-img-title">
+              <div class="place">Istanbul</div>
+              <div class="country">Türkiye · The bridge of two continents</div>
+            </div>
+          </div>
+          <div class="islamic-body">
+            <div class="islamic-why">
+              Capital of the Ottoman Caliphate for 469 years. Stand inside <em>Hagia Sophia</em>, pray at the <em>Blue Mosque</em>, and visit <em>Eyüp Sultan</em> — companion of the Prophet ﷺ.
+            </div>
+            <div class="islamic-highlights">
+              <span class="islamic-highlight">Hagia Sophia</span>
+              <span class="islamic-highlight">Topkapi Palace</span>
+              <span class="islamic-highlight gold">Sacred relics</span>
+              <span class="islamic-highlight">Bosphorus</span>
+            </div>
+            <div class="islamic-foot">
+              <span class="islamic-meta-info">
+                <span class="star">★ 4.9</span>
+                <span>·</span>
+                <span>5–7 days · From $890</span>
+              </span>
+              <a class="islamic-cta" href="#">Plan trip →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cordoba / Andalusia -->
+        <div class="islamic-card">
+          <div class="islamic-img img-cordoba">
+            <div class="islamic-card-tag-row">
+              <div class="islamic-tag">HIDDEN GEM</div>
+              <div class="islamic-fav">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </div>
+            </div>
+            <div class="islamic-img-title">
+              <div class="place">Cordoba & Granada</div>
+              <div class="country">Spain · Al-Andalus, the lost golden age</div>
+            </div>
+          </div>
+          <div class="islamic-body">
+            <div class="islamic-why">
+              The <em>Mezquita</em> — once the largest mosque in the West — and <em>Alhambra</em> in Granada stand as monuments to 800 years of Muslim civilization in Iberia.
+            </div>
+            <div class="islamic-highlights">
+              <span class="islamic-highlight">Mezquita</span>
+              <span class="islamic-highlight">Alhambra</span>
+              <span class="islamic-highlight gold">Madinat al-Zahra</span>
+              <span class="islamic-highlight">Albaicín</span>
+            </div>
+            <div class="islamic-foot">
+              <span class="islamic-meta-info">
+                <span class="star">★ 4.8</span>
+                <span>·</span>
+                <span>4–6 days · From $1,140</span>
+              </span>
+              <a class="islamic-cta" href="#">Plan trip →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jerusalem -->
+        <div class="islamic-card">
+          <div class="islamic-img img-jerusalem">
+            <div class="islamic-card-tag-row">
+              <div class="islamic-tag gold">SACRED · 3rd HARAM</div>
+              <div class="islamic-fav">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </div>
+            </div>
+            <div class="islamic-img-title">
+              <div class="place">Al-Quds</div>
+              <div class="country">Palestine · The first Qibla</div>
+            </div>
+          </div>
+          <div class="islamic-body">
+            <div class="islamic-why">
+              <em>Masjid al-Aqsa</em> — the third holiest site in Islam — and <em>Qubbat al-Sakhra</em>, where the Prophet ﷺ ascended on Isra & Mi'raj. A prayer here equals 500 elsewhere.
+            </div>
+            <div class="islamic-highlights">
+              <span class="islamic-highlight">Al-Aqsa</span>
+              <span class="islamic-highlight gold">Dome of the Rock</span>
+              <span class="islamic-highlight">Old City</span>
+              <span class="islamic-highlight">Hebron</span>
+            </div>
+            <div class="islamic-foot">
+              <span class="islamic-meta-info">
+                <span class="star">★ 4.9</span>
+                <span>·</span>
+                <span>3–5 days · From $1,280</span>
+              </span>
+              <a class="islamic-cta" href="#">Plan trip →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- SECTION 6: MOBILE                            -->
+  <!-- ============================================ -->
+  <section class="section">
+    <div class="section-label">06 · Mobile App</div>
+    <h2 class="section-title">iOS & Android Companion</h2>
+    <p class="section-sub">Three core flows: AI chat (build & refine), trip itinerary day view (during travel), and the discover/marketplace feed (inspiration). Voice mode via mic icon for hands-free planning.</p>
+
+    <div class="mobile-grid">
+
+      <!-- ===== Phone 1: AI CHAT ===== -->
+      <div>
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="status-bar dark">
+              <span>9:41</span>
+              <div class="status-icons">
+                <svg width="12" height="9" viewBox="0 0 16 12" fill="currentColor"><path d="M0 9h2v3H0zM4 6h2v6H4zM8 3h2v9H8zM12 0h2v12h-2z"/></svg>
+                <svg width="11" height="9" viewBox="0 0 16 12" fill="currentColor"><path d="M8 0C4.7 0 1.7 1.2 0 3.2L8 12l8-8.8C14.3 1.2 11.3 0 8 0z"/></svg>
+                <svg width="18" height="9" viewBox="0 0 26 12" fill="none"><rect x="0.5" y="0.5" width="22" height="11" rx="2.5" stroke="currentColor" opacity="0.5"/><rect x="2" y="2" width="17" height="8" rx="1.5" fill="currentColor"/><rect x="23" y="4" width="2" height="4" rx="0.5" fill="currentColor" opacity="0.5"/></svg>
+              </div>
+            </div>
+
+            <div class="m-chat-header">
+              <div class="m-chat-top-row">
+                <div class="m-chat-back">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                </div>
+                <div class="m-chat-meta">
+                  <div class="name">Travel AI</div>
+                  <div class="status">Powered by Claude</div>
+                </div>
+                <div class="m-chat-menu">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                </div>
+              </div>
+              <div class="m-chat-trip-banner">
+                <div class="emoji-mark">🗼</div>
+                <div>
+                  <div class="trip-name">Tokyo · Autumn '26</div>
+                  <div class="trip-meta">7 days · Oct 14–21 · 2 travelers</div>
+                </div>
+                <div class="arrow">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="m-chat-body">
+              <div class="m-msg m-msg-user">
+                7 days in Tokyo, foodie + culture, mid-budget
+              </div>
+              <div class="m-msg m-msg-ai">
+                Got it! Mid-Oct is perfect — autumn colors, lower crowds. I built a 7-day plan: total <strong>~$1,840/person</strong>.
+                <div class="m-msg-day-card">
+                  <div class="m-msg-day-title">
+                    <span class="day-pill">DAY 1</span> Asakusa & Old Tokyo
+                  </div>
+                  <div class="m-msg-stops">
+                    <div class="m-msg-stop">
+                      <span class="t">09:00</span>
+                      <span class="n">Senso-ji Temple</span>
+                      <span class="p">free</span>
+                    </div>
+                    <div class="m-msg-stop">
+                      <span class="t">12:30</span>
+                      <span class="n">Tempura Daikokuya</span>
+                      <span class="p">$22</span>
+                    </div>
+                    <div class="m-msg-stop">
+                      <span class="t">19:00</span>
+                      <span class="n">Tokyo Skytree (sunset)</span>
+                      <span class="p">$25</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="m-suggest">
+                <div class="m-suggest-chip">Show full plan</div>
+                <div class="m-suggest-chip">Make it cheaper</div>
+                <div class="m-suggest-chip">Add a day trip</div>
+              </div>
+            </div>
+
+            <div class="m-chat-input">
+              <div class="m-chat-input-mic">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+              </div>
+              <div class="m-chat-input-field">Ask anything…</div>
+              <div class="m-chat-input-send">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-label">Screen 01<span class="name">AI Trip Chat</span></div>
+      </div>
+
+      <!-- ===== Phone 2: ITINERARY DAY VIEW ===== -->
+      <div>
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="status-bar dark">
+              <span>9:41</span>
+              <div class="status-icons">
+                <svg width="12" height="9" viewBox="0 0 16 12" fill="currentColor"><path d="M0 9h2v3H0zM4 6h2v6H4zM8 3h2v9H8zM12 0h2v12h-2z"/></svg>
+                <svg width="11" height="9" viewBox="0 0 16 12" fill="currentColor"><path d="M8 0C4.7 0 1.7 1.2 0 3.2L8 12l8-8.8C14.3 1.2 11.3 0 8 0z"/></svg>
+                <svg width="18" height="9" viewBox="0 0 26 12" fill="none"><rect x="0.5" y="0.5" width="22" height="11" rx="2.5" stroke="currentColor" opacity="0.5"/><rect x="2" y="2" width="17" height="8" rx="1.5" fill="currentColor"/><rect x="23" y="4" width="2" height="4" rx="0.5" fill="currentColor" opacity="0.5"/></svg>
+              </div>
+            </div>
+
+            <div class="m-trip-hero">
+              <div class="m-trip-hero-back">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              </div>
+              <div class="m-trip-hero-actions">
+                <div>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                </div>
+                <div>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </div>
+              </div>
+              <div class="m-trip-hero-title">
+                <div class="m-trip-hero-pills">
+                  <div class="m-trip-hero-pill gold">★ FEATURED</div>
+                  <div class="m-trip-hero-pill">7 DAYS</div>
+                </div>
+                <div class="m-trip-hero-name">Tokyo, Japan</div>
+                <div class="m-trip-hero-meta">
+                  <span>Oct 14 – 21</span>
+                  <span>·</span>
+                  <span>Foodie + Culture</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="m-trip-body">
+              <div class="m-day-bar">
+                <div class="m-day-pill"><span class="lbl">Mon</span><span>14</span></div>
+                <div class="m-day-pill"><span class="lbl">Tue</span><span>15</span></div>
+                <div class="m-day-pill active"><span class="lbl">Wed</span><span>16</span></div>
+                <div class="m-day-pill"><span class="lbl">Thu</span><span>17</span></div>
+                <div class="m-day-pill"><span class="lbl">Fri</span><span>18</span></div>
+                <div class="m-day-pill"><span class="lbl">Sat</span><span>19</span></div>
+                <div class="m-day-pill"><span class="lbl">Sun</span><span>20</span></div>
+              </div>
+
+              <div class="m-day-summary">
+                <div class="m-day-summary-emoji">🏯</div>
+                <div class="m-day-summary-meta">
+                  <div class="m-day-summary-title">Day 3 · Asakusa</div>
+                  <div class="m-day-summary-cost">5 stops · <span class="val">$284</span> · 22°C ☀</div>
+                </div>
+              </div>
+
+              <div class="m-timeline">
+                <div class="m-stop">
+                  <div class="m-stop-card">
+                    <div class="m-stop-row">
+                      <span class="m-stop-time">09:00</span>
+                      <span class="m-stop-tag">CULTURE</span>
+                    </div>
+                    <div class="m-stop-name">Senso-ji Temple</div>
+                    <div class="m-stop-meta"><span>1.5 hr</span> <span class="star">★ 4.7</span></div>
+                  </div>
+                </div>
+                <div class="m-stop food">
+                  <div class="m-stop-card">
+                    <div class="m-stop-row">
+                      <span class="m-stop-time">12:30</span>
+                      <span class="m-stop-tag food">FOOD · $22</span>
+                    </div>
+                    <div class="m-stop-name">T's Tantan Ramen</div>
+                    <div class="m-stop-meta"><span>Vegan · 45 min</span> <span class="star">★ 4.5</span></div>
+                  </div>
+                </div>
+                <div class="m-stop">
+                  <div class="m-stop-card">
+                    <div class="m-stop-row">
+                      <span class="m-stop-time">14:30</span>
+                      <span class="m-stop-tag">CULTURE · $8</span>
+                    </div>
+                    <div class="m-stop-name">Edo-Tokyo Museum</div>
+                    <div class="m-stop-meta"><span>2 hr</span> <span class="star">★ 4.6</span></div>
+                  </div>
+                </div>
+                <div class="m-stop hotel">
+                  <div class="m-stop-card">
+                    <div class="m-stop-row">
+                      <span class="m-stop-time">22:00</span>
+                      <span class="m-stop-tag hotel">HOTEL</span>
+                    </div>
+                    <div class="m-stop-name">Hoshinoya Tokyo</div>
+                    <div class="m-stop-meta"><span>$209/nt</span> <span class="star">★ 4.9</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="m-bottom">
+              <div class="m-bottom-item">
+                <div class="m-bottom-icon-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></div>
+                Discover
+              </div>
+              <div class="m-bottom-item active">
+                <div class="m-bottom-icon-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11H5a2 2 0 0 0-2 2v7h6v-9zM21 8h-4V4a2 2 0 0 0-2-2h-2v18h8v-9a2 2 0 0 0-2-2zM15 11h-4v9h4z"/></svg></div>
+                Trips
+              </div>
+              <div class="m-bottom-fab">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div class="m-bottom-item">
+                <div class="m-bottom-icon-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                Map
+              </div>
+              <div class="m-bottom-item">
+                <div class="m-bottom-icon-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+                Profile
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-label">Screen 02<span class="name">Trip Itinerary</span></div>
+      </div>
+
+      <!-- ===== Phone 3: DISCOVER / MARKETPLACE ===== -->
+      <div>
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="status-bar">
+              <span>9:41</span>
+              <div class="status-icons">
+                <svg width="12" height="9" viewBox="0 0 16 12" fill="currentColor"><path d="M0 9h2v3H0zM4 6h2v6H4zM8 3h2v9H8zM12 0h2v12h-2z"/></svg>
+                <svg width="11" height="9" viewBox="0 0 16 12" fill="currentColor"><path d="M8 0C4.7 0 1.7 1.2 0 3.2L8 12l8-8.8C14.3 1.2 11.3 0 8 0z"/></svg>
+                <svg width="18" height="9" viewBox="0 0 26 12" fill="none"><rect x="0.5" y="0.5" width="22" height="11" rx="2.5" stroke="currentColor" opacity="0.5"/><rect x="2" y="2" width="17" height="8" rx="1.5" fill="currentColor"/><rect x="23" y="4" width="2" height="4" rx="0.5" fill="currentColor" opacity="0.5"/></svg>
+              </div>
+            </div>
+
+            <div class="m-disc-header">
+              <div class="m-disc-greet">
+                <div class="lbl">DISCOVER</div>
+                <div class="h">Where to <em>next?</em></div>
+              </div>
+              <div class="m-disc-search">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+                Search destinations, vibes…
+              </div>
+              <div class="m-disc-tabs">
+                <div class="m-disc-tab active">For you</div>
+                <div class="m-disc-tab">Beach</div>
+                <div class="m-disc-tab">Adventure</div>
+                <div class="m-disc-tab">Foodie</div>
+                <div class="m-disc-tab">Budget</div>
+              </div>
+            </div>
+
+            <div class="m-disc-body">
+              <div class="m-disc-section-h">
+                <h4>Trending now</h4>
+                <a class="more">All →</a>
+              </div>
+
+              <div class="m-trip-hcard">
+                <div class="m-trip-hcard-img tokyo"></div>
+                <div class="m-trip-hcard-meta">
+                  <div>
+                    <div class="m-trip-hcard-tag">★ FEATURED</div>
+                    <div class="m-trip-hcard-name">Tokyo · Autumn Foodie</div>
+                    <div class="m-trip-hcard-meta-row">7 days · by Maya K.</div>
+                  </div>
+                  <div class="m-trip-hcard-foot">
+                    <div class="m-trip-hcard-price">$1,840 <span class="small">/pp</span></div>
+                    <div class="m-trip-hcard-rating"><span class="star">★</span> 4.9</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="m-trip-hcard">
+                <div class="m-trip-hcard-img bali"></div>
+                <div class="m-trip-hcard-meta">
+                  <div>
+                    <div class="m-trip-hcard-tag teal">POPULAR</div>
+                    <div class="m-trip-hcard-name">Bali Wellness Reset</div>
+                    <div class="m-trip-hcard-meta-row">10 days · by Sofia R.</div>
+                  </div>
+                  <div class="m-trip-hcard-foot">
+                    <div class="m-trip-hcard-price">$1,290 <span class="small">/pp</span></div>
+                    <div class="m-trip-hcard-rating"><span class="star">★</span> 4.8</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="m-trip-hcard">
+                <div class="m-trip-hcard-img lisbon"></div>
+                <div class="m-trip-hcard-meta">
+                  <div>
+                    <div class="m-trip-hcard-tag terra">BUDGET</div>
+                    <div class="m-trip-hcard-name">Lisbon City + Coast</div>
+                    <div class="m-trip-hcard-meta-row">5 days · by Diego M.</div>
+                  </div>
+                  <div class="m-trip-hcard-foot">
+                    <div class="m-trip-hcard-price">$890 <span class="small">/pp</span></div>
+                    <div class="m-trip-hcard-rating"><span class="star">★</span> 4.7</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="m-bottom">
+              <div class="m-bottom-item active">
+                <div class="m-bottom-icon-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></div>
+                Discover
+              </div>
+              <div class="m-bottom-item">
+                <div class="m-bottom-icon-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11H5a2 2 0 0 0-2 2v7h6v-9zM21 8h-4V4a2 2 0 0 0-2-2h-2v18h8v-9a2 2 0 0 0-2-2zM15 11h-4v9h4z"/></svg></div>
+                Trips
+              </div>
+              <div class="m-bottom-fab">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div class="m-bottom-item">
+                <div class="m-bottom-icon-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                Map
+              </div>
+              <div class="m-bottom-item">
+                <div class="m-bottom-icon-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+                Profile
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-label">Screen 03<span class="name">Discover Feed</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- SECTION 5: PALETTE                          -->
+  <!-- ============================================ -->
+  <section class="section">
+    <div class="section-label">05 · Foundation</div>
+    <h2 class="section-title">Color & Type System</h2>
+    <p class="section-sub">Same teal & gold core as IslamicInfo, QuranlyAi, and MosqueFinder for brand-family consistency. Travel-specific terracotta accent for adventure energy and food markers. Cormorant Garamond for serifs, Inter for UI, JetBrains Mono for prices and times.</p>
+
+    <div class="palette-row">
+      <div class="palette-swatch" style="background:var(--teal-900);"><div class="palette-name">Teal 900</div><div class="palette-hex">#0F2A2C</div></div>
+      <div class="palette-swatch" style="background:var(--teal-700);"><div class="palette-name">Teal 700</div><div class="palette-hex">#00696E</div></div>
+      <div class="palette-swatch" style="background:var(--teal-500);"><div class="palette-name">Teal 500</div><div class="palette-hex">#2CA4AB</div></div>
+      <div class="palette-swatch" style="background:var(--gold-700);"><div class="palette-name">Gold 700</div><div class="palette-hex">#9A7C3F</div></div>
+      <div class="palette-swatch" style="background:var(--gold-500);"><div class="palette-name">Gold 500</div><div class="palette-hex">#C5A059</div></div>
+      <div class="palette-swatch" style="background:var(--terracotta);"><div class="palette-name">Terracotta</div><div class="palette-hex">#C77F4E</div></div>
+      <div class="palette-swatch light" style="background:var(--bg);"><div class="palette-name">Bg</div><div class="palette-hex">#F4F7F7</div></div>
+      <div class="palette-swatch light" style="background:var(--white);"><div class="palette-name">Surface</div><div class="palette-hex">#FFFFFF</div></div>
+    </div>
+  </section>
+
+  <div class="footnote">
+    <em>TravellyAi.com</em> · Premium design system · Web + Mobile mockup · Built on the IslamicInfo design language
+  </div>
+
+</div>
+
+</body>
+</html>

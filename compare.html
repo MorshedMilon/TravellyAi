@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Compare · Istanbul · TravellyAi</title>
+<meta name="description" content="Compare flights, hotels and activities for your Istanbul trip — ranked by true total cost, with transparent affiliate labelling and halal scores when you need them. Example rates, not live.">
+
+<!-- First-paint theme (no flash) — shared ecosystem key -->
+<script>
+(function(){try{var t=localStorage.getItem('islamicinfo-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   TravellyAi — Live Compare (compare1.html · T05) · flagship
+   Visual DNA from TRAVELLYAI_DESIGN.md · 3 fonts only.
+   Teal #00696E + gold #C5A059 · 0.5px hairlines · no shimmer.
+   Mono for all prices, times, scores · teal-ink shadows.
+   T05 boundary: compares only — reads totals from T04, never
+   normalises (T04), predicts (T06) or scores (T08).
+   ============================================================ */
+:root{
+  --teal-50:#F0FAFB;--teal-100:#C8EEF1;--teal-200:#8DD8DE;--teal-300:#6AD7DE;--teal-400:#3FBFC7;--teal-500:#2CA4AB;--teal-600:#0297A1;--teal-700:#00696E;--teal-800:#004E55;--teal-900:#0A3A3D;--teal-950:#062628;
+  --gold-200:#EFD48A;--gold-300:#E5C570;--gold-400:#D9B358;--gold-500:#C5A059;--gold-700:#9A7C3F;
+  --terra-400:#D89A6E;--terra-500:#C77F4E;--terra-700:#9A5D34;
+  --sage-400:#9BBBA9;--sage-500:#7DA08A;--sage-700:#557060;
+  --ink-primary:#0F2A2C;--ink-body:#243738;--ink-muted:#6D797A;--ink-subtle:#9DA8A9;--ink-faint:#BCC9C9;
+  --surface:#F4F7F7;--surface-card:#FAFBFB;--pos:#22C55E;--warn:#F59E0B;
+  --font-display:'Cormorant Garamond',Georgia,serif;
+  --font-body:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --ease-reverent:cubic-bezier(.22,1,.36,1);--ease-premium:cubic-bezier(.25,.46,.45,.94);
+  --r-sm:10px;--r-md:14px;--r-lg:18px;--r-xl:24px;--r-full:9999px;
+}
+[data-theme="dark"]{
+  --bg-base:#04090A;--glass-bg:rgba(8,22,24,.82);--glass-border:rgba(0,150,160,.22);--glass-hi:rgba(255,255,255,.06);
+  --surface:#04090A;--surface-card:#0C1A1C;
+  --ink-primary:#EDF6F6;--ink-body:#B8D0D0;--ink-muted:#7A9E9F;--ink-subtle:#5E8082;--ink-faint:#162022;
+  --teal-700:#1A9AA1;--teal-500:#5BC1C7;--teal-300:#88E0E5;--gold-300:#E5C570;--gold-400:#D9B358;--gold-500:#C5A059;
+  --line:rgba(0,105,110,.20);
+  --best-bg:linear-gradient(135deg,rgba(197,160,89,.14),rgba(197,160,89,.05));
+  --best-border:rgba(197,160,89,.42);
+}
+[data-theme="light"]{
+  --bg-base:#EBF4F4;--glass-bg:rgba(255,255,255,.86);--glass-border:rgba(0,105,110,.20);--glass-hi:rgba(255,255,255,.95);
+  --surface:#EBF4F4;--surface-card:#FFFFFF;
+  --ink-primary:#071A1B;--ink-body:#173032;--ink-muted:#3A5C5E;--ink-subtle:#5E8082;--ink-faint:#B0CED0;
+  --line:rgba(0,105,110,.16);
+  --best-bg:linear-gradient(135deg,rgba(197,160,89,.16),rgba(251,246,234,.5));
+  --best-border:rgba(197,160,89,.5);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:var(--bg-base);color:var(--ink-body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;}
+a{color:inherit;text-decoration:none;}
+.mono{font-family:var(--font-mono);font-feature-settings:"tnum" 1;}
+
+/* Atmosphere */
+.bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.bg-canvas::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 75% 60% at 5% 5%,rgba(0,105,110,.26),transparent 52%),radial-gradient(ellipse 60% 55% at 95% 5%,rgba(197,160,89,.15),transparent 48%),radial-gradient(ellipse 70% 60% at 50% 100%,rgba(0,105,110,.18),transparent 52%);}
+[data-theme="light"] .bg-canvas::before{background:radial-gradient(ellipse 75% 60% at 5% 5%,rgba(0,105,110,.13),transparent 52%),radial-gradient(ellipse 60% 55% at 95% 5%,rgba(155,124,63,.1),transparent 48%);}
+.bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,105,110,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,105,110,.05) 1px,transparent 1px);background-size:48px 48px;animation:gridDrift 60s linear infinite;}
+[data-theme="light"] .bg-grid{background-image:linear-gradient(rgba(0,105,110,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,105,110,.07) 1px,transparent 1px);}
+@keyframes gridDrift{0%{transform:translate(0,0);}100%{transform:translate(48px,48px);}}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);animation:orbFloat var(--dur,18s) ease-in-out infinite var(--del,0s);}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(var(--tx,20px),var(--ty,-30px)) scale(1.05);}66%{transform:translate(calc(var(--tx,20px)*-.6),var(--ty,-30px)) scale(.95);}}
+.orb-1{width:520px;height:520px;top:-12%;left:-8%;background:radial-gradient(circle,rgba(0,105,110,.16),transparent 70%);--dur:22s;--tx:30px;--ty:-40px;}
+.orb-2{width:420px;height:420px;top:12%;right:-6%;background:radial-gradient(circle,rgba(197,160,89,.12),transparent 70%);--dur:28s;--del:-8s;--tx:-20px;--ty:30px;}
+.orb-3{width:360px;height:360px;bottom:6%;left:34%;background:radial-gradient(circle,rgba(26,154,161,.1),transparent 70%);--dur:20s;--del:-14s;--tx:40px;--ty:-20px;}
+
+/* Layout */
+.shell{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;}
+.container{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,56px);width:100%;}
+
+/* Header */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:500;background:rgba(4,9,10,.88);backdrop-filter:blur(28px) saturate(1.8);border-bottom:.5px solid rgba(0,150,160,.18);transition:background .4s,box-shadow .4s;}
+[data-theme="light"] .site-header{background:rgba(235,244,244,.92);border-bottom-color:rgba(0,105,110,.12);}
+.site-header.scrolled{box-shadow:0 2px 24px rgba(0,42,44,.28);}
+.header-inner{display:flex;align-items:center;height:64px;gap:18px;}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--font-display);font-size:21px;font-weight:600;flex-shrink:0;}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#00696E,#1A9AA1);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 2px 8px rgba(0,105,110,.4);}
+.logo-mark::after{content:'';position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--gold-400);border:1.5px solid var(--bg-base);}
+.brand-name{color:var(--teal-300);}[data-theme="light"] .brand-name{color:var(--teal-700);}
+.brand-ai{color:var(--gold-400);font-style:italic;}
+.main-nav{display:flex;align-items:center;gap:26px;margin-left:14px;}
+.nav-link{position:relative;font-size:13px;font-weight:500;color:var(--ink-muted);transition:color .25s var(--ease-premium);padding:6px 0;}
+.nav-link:hover{color:var(--ink-primary);}
+.nav-link.active{color:var(--teal-300);font-weight:600;}
+[data-theme="light"] .nav-link.active{color:var(--teal-700);}
+.nav-link.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1.5px;background:var(--gold-500);border-radius:2px;}
+.nav-link.has-badge::after{content:'New';position:absolute;top:-8px;right:-26px;font-size:7.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-300);background:rgba(197,160,89,.15);border:.5px solid rgba(197,160,89,.3);padding:1px 5px;border-radius:var(--r-full);}
+.nav-actions{display:flex;align-items:center;gap:10px;margin-left:auto;}
+.theme-toggle{width:34px;height:34px;border-radius:var(--r-full);display:flex;align-items:center;justify-content:center;background:rgba(0,105,110,.1);border:.5px solid var(--line);color:var(--teal-300);cursor:pointer;transition:transform .25s var(--ease-premium),background .25s;}
+[data-theme="light"] .theme-toggle{color:var(--teal-700);}
+.theme-toggle:hover{transform:translateY(-1px) rotate(-8deg);background:rgba(0,105,110,.18);}
+.hamburger{display:none;width:38px;height:38px;border-radius:var(--r-sm);background:rgba(0,105,110,.1);border:.5px solid var(--line);color:var(--teal-300);cursor:pointer;align-items:center;justify-content:center;}
+[data-theme="light"] .hamburger{color:var(--teal-700);}
+
+/* Buttons */
+.btn-primary{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:var(--r-md);background:linear-gradient(135deg,#1A9AA1,#006E74);color:#fff;font-family:var(--font-body);font-size:14px;font-weight:600;border:none;cursor:pointer;box-shadow:0 4px 20px rgba(0,105,110,.45),0 1px 0 rgba(255,255,255,.15) inset;transition:all .3s var(--ease-reverent);position:relative;overflow:hidden;}
+.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.16),transparent);opacity:0;transition:opacity .25s;}
+.btn-primary:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 12px 36px rgba(0,105,110,.62),0 0 0 1px rgba(88,193,199,.3);}
+.btn-primary:hover::before{opacity:1;}
+.btn-ghost{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:var(--r-md);background:transparent;color:var(--teal-300);font-family:var(--font-body);font-size:14px;font-weight:600;border:.5px solid rgba(88,193,199,.35);cursor:pointer;transition:all .3s var(--ease-reverent);}
+.btn-ghost:hover{background:rgba(0,105,110,.12);border-color:rgba(88,193,199,.6);transform:translateY(-1px);}
+[data-theme="light"] .btn-ghost{color:var(--teal-700);border-color:rgba(0,105,110,.3);}
+.btn-sm{padding:9px 18px;font-size:12.5px;border-radius:var(--r-sm);}
+.btn-block{justify-content:center;width:100%;}
+
+/* Eyebrow + headings */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--teal-300);background:rgba(26,154,161,.12);border:.5px solid rgba(26,154,161,.28);padding:6px 16px;border-radius:var(--r-full);}
+[data-theme="light"] .eyebrow{color:var(--teal-700);background:rgba(0,105,110,.08);border-color:rgba(0,105,110,.2);}
+.eyebrow-dot{width:5px;height:5px;border-radius:50%;background:currentColor;animation:blink 2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+.h-section{font-family:var(--font-display);font-weight:500;font-size:clamp(28px,4vw,46px);line-height:1.06;letter-spacing:-.025em;color:var(--ink-primary);}
+.grad{font-style:italic;background:linear-gradient(125deg,var(--teal-300) 0%,var(--teal-500) 40%,var(--gold-400) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+[data-theme="light"] .grad{background:linear-gradient(125deg,var(--teal-700) 0%,var(--teal-500) 40%,var(--gold-700) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.glass{background:var(--glass-bg);backdrop-filter:blur(24px) saturate(1.5);border:.5px solid var(--glass-border);box-shadow:inset 0 1px 0 var(--glass-hi),0 8px 32px rgba(0,42,44,.3);}
+
+/* HCS / halal chip */
+.hcs{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:600;padding:3px 9px;border-radius:var(--r-full);background:rgba(34,197,94,.1);border:.5px solid rgba(34,197,94,.28);color:#4ADE80;}
+[data-theme="light"] .hcs{color:#15803D;}
+.hcs .score{font-family:var(--font-mono);font-weight:600;}
+.hcs.mid{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.28);color:var(--warn);}
+.hcs.neutral{background:rgba(0,105,110,.07);border-color:var(--line);color:var(--ink-muted);}
+
+/* AI badge */
+.ai-badge{display:inline-flex;align-items:flex-start;gap:11px;padding:11px 15px;border-radius:var(--r-md);background:linear-gradient(145deg,rgba(0,105,110,.16),rgba(0,105,110,.05));border:.5px solid rgba(26,154,161,.25);}
+.ai-orb{width:26px;height:26px;border-radius:7px;flex-shrink:0;background:linear-gradient(135deg,var(--teal-700),var(--teal-500) 55%,var(--gold-500));display:flex;align-items:center;justify-content:center;box-shadow:0 3px 12px rgba(0,105,110,.45);}
+.ai-text{font-size:11.5px;line-height:1.5;color:var(--ink-body);}
+.ai-text b{color:var(--ink-primary);}
+.ai-conf{font-family:var(--font-mono);font-weight:600;color:var(--teal-300);}
+[data-theme="light"] .ai-conf{color:var(--teal-700);}
+
+/* Halal toggle (nav) */
+.halal-toggle{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:var(--r-full);border:.5px solid var(--line);background:rgba(0,105,110,.1);color:var(--ink-muted);font:600 11.5px/1 var(--font-body);cursor:pointer;white-space:nowrap;transition:color .25s,border-color .25s,background .25s;}
+.halal-toggle:hover{color:var(--ink-primary);border-color:rgba(197,160,89,.5);}
+.htg-track{position:relative;width:28px;height:16px;border-radius:999px;background:rgba(0,105,110,.2);border:.5px solid var(--line);transition:background .3s;}
+.htg-knob{position:absolute;top:1.5px;left:1.5px;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4);transition:transform .3s var(--ease-reverent);}
+.halal-toggle[aria-pressed="true"]{color:var(--gold-300);border-color:rgba(197,160,89,.5);background:rgba(197,160,89,.14);}
+[data-theme="light"] .halal-toggle[aria-pressed="true"]{color:var(--gold-700);}
+.halal-toggle[aria-pressed="true"] .htg-track{background:var(--gold-500);}
+.halal-toggle[aria-pressed="true"] .htg-knob{transform:translateX(12px);}
+.halal-toggle:focus-visible{outline:2px solid var(--gold-500);outline-offset:2px;}
+@media(max-width:600px){.halal-toggle .htg-label{display:none;}.halal-toggle{padding:0 9px;}}
+
+/* Footer */
+.footer{margin-top:auto;border-top:.5px solid var(--line);background:rgba(4,9,10,.5);padding:clamp(40px,5vw,60px) 0 26px;position:relative;z-index:1;}
+[data-theme="light"] .footer{background:rgba(235,244,244,.5);}
+.ft-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ft-copy{font-size:11.5px;color:var(--ink-subtle);}
+.ft-family{font-size:11px;color:var(--ink-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.ft-family a{color:var(--teal-300);}[data-theme="light"] .ft-family a{color:var(--teal-700);}
+.ft-links-row{display:flex;gap:18px;flex-wrap:wrap;}
+.ft-links-row a{font-size:12px;color:var(--ink-muted);transition:color .2s;}
+.ft-links-row a:hover{color:var(--teal-300);}
+[data-theme="light"] .ft-links-row a:hover{color:var(--teal-700);}
+
+/* Mobile bottom nav */
+.m-bottom{display:none;position:fixed;bottom:0;left:0;right:0;z-index:480;background:rgba(4,9,10,.92);backdrop-filter:blur(28px) saturate(1.6);border-top:.5px solid rgba(0,150,160,.18);padding:8px 10px calc(8px + env(safe-area-inset-bottom));}
+[data-theme="light"] .m-bottom{background:rgba(235,244,244,.94);border-top-color:rgba(0,105,110,.14);}
+.m-bottom-inner{display:flex;align-items:flex-end;justify-content:space-around;max-width:520px;margin:0 auto;}
+.m-item{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink-muted);font-size:9.5px;font-weight:600;min-width:48px;min-height:44px;justify-content:center;transition:color .2s;}
+.m-item svg{stroke-width:2;}
+.m-item.active{color:var(--teal-300);}[data-theme="light"] .m-item.active{color:var(--teal-700);}
+.m-fab{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--teal-700),var(--teal-500) 55%,var(--gold-500));display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 22px rgba(0,105,110,.55);margin-top:-22px;border:3px solid var(--bg-base);position:relative;}
+
+/* Mobile menu */
+.mobile-menu{position:fixed;inset:0;z-index:600;background:var(--bg-base);transform:translateX(100%);transition:transform .4s var(--ease-premium);display:flex;flex-direction:column;padding:24px;}
+.mobile-menu.open{transform:translateX(0);}
+.mm-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;}
+.mm-close{width:40px;height:40px;border-radius:var(--r-sm);background:rgba(0,105,110,.1);border:.5px solid var(--line);color:var(--teal-300);cursor:pointer;font-size:22px;display:flex;align-items:center;justify-content:center;}
+.mm-links{display:flex;flex-direction:column;gap:4px;}
+.mm-links a{font-family:var(--font-display);font-size:26px;font-weight:500;color:var(--ink-primary);padding:12px 0;border-bottom:.5px solid var(--line);}
+.mm-links a.active{color:var(--teal-300);}[data-theme="light"] .mm-links a.active{color:var(--teal-700);}
+.mm-actions{margin-top:auto;display:flex;flex-direction:column;gap:12px;}
+
+/* Reveal */
+.reveal{transition:opacity .65s var(--ease-reverent),transform .65s var(--ease-reverent);will-change:opacity,transform;}
+.js-ready .reveal{opacity:0;transform:translateY(20px);}
+.reveal.in{opacity:1!important;transform:none!important;}
+.reveal-d1{transition-delay:.08s;}.reveal-d2{transition-delay:.16s;}.reveal-d3{transition-delay:.24s;}
+
+:focus-visible{outline:2px solid var(--teal-500);outline-offset:2px;border-radius:4px;}
+
+@media(max-width:900px){
+  .main-nav{display:none;}
+  .nav-actions .btn-ghost,.nav-actions .btn-primary{display:none;}
+  .hamburger{display:flex;}
+  .m-bottom{display:block;}
+  .shell{padding-bottom:74px;}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important;}
+  .bg-grid,.orb{animation:none!important;}
+}
+
+/* ============================================================
+   LIVE COMPARE — T05 page-specific (flagship)
+   ============================================================ */
+.compare-page{padding-top:90px;padding-bottom:clamp(56px,7vw,96px);}
+.cmp-inner{max-width:1000px;margin:0 auto;}
+
+/* Hero */
+.cmp-hero{margin-bottom:18px;}
+.cmp-hero .eyebrow{margin-bottom:14px;}
+.cmp-hero h1{margin-bottom:6px;}
+.cmp-sub{font-size:14.5px;color:var(--ink-muted);max-width:60ch;line-height:1.6;}
+.cmp-sub a{color:var(--teal-300);font-weight:600;}[data-theme="light"] .cmp-sub a{color:var(--teal-700);}
+.cmp-ai-badge{margin:18px 0 22px;max-width:760px;}
+
+/* Trip route summary bar */
+.cmp-route{display:flex;align-items:center;gap:clamp(14px,3vw,30px);flex-wrap:wrap;border-radius:var(--r-xl);padding:18px 22px;margin-bottom:18px;}
+.route-leg{display:flex;align-items:center;gap:12px;}
+.route-place{line-height:1.1;}
+.route-city{font-family:var(--font-display);font-size:clamp(22px,3vw,30px);font-weight:600;color:var(--ink-primary);letter-spacing:-.01em;}
+.route-iata{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--gold-400);display:block;margin-top:1px;}
+[data-theme="light"] .route-iata{color:var(--gold-700);}
+.route-arrow{width:36px;height:36px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:rgba(0,105,110,.12);border:.5px solid var(--line);color:var(--teal-300);}
+[data-theme="light"] .route-arrow{color:var(--teal-700);}
+.route-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-muted);margin-left:auto;}
+.route-meta .mono{color:var(--ink-body);}
+.route-meta .sep{width:3px;height:3px;border-radius:50%;background:var(--ink-faint);flex-shrink:0;}
+.route-edit{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--teal-300);padding:6px 12px;border-radius:var(--r-full);border:.5px solid var(--line);background:rgba(0,105,110,.06);white-space:nowrap;transition:border-color .25s,background .25s;}
+.route-edit:hover{border-color:rgba(88,193,199,.5);background:rgba(0,105,110,.12);}
+[data-theme="light"] .route-edit{color:var(--teal-700);}
+@media(max-width:680px){.route-meta{margin-left:0;width:100%;}}
+
+/* Category tabs */
+.cmp-tabs{display:flex;gap:5px;background:rgba(0,105,110,.06);border:.5px solid var(--line);border-radius:var(--r-xl);padding:5px;margin-bottom:16px;}
+.cmp-tab{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;padding:12px 14px;border-radius:var(--r-lg);border:none;background:transparent;color:var(--ink-muted);font-family:var(--font-body);font-size:13.5px;font-weight:600;cursor:pointer;transition:all .3s var(--ease-reverent);min-height:46px;}
+.cmp-tab:hover{color:var(--ink-primary);}
+.cmp-tab.on{background:var(--glass-bg);backdrop-filter:blur(24px);border:.5px solid var(--glass-border);color:var(--ink-primary);box-shadow:inset 0 1px 0 var(--glass-hi),0 4px 16px rgba(0,42,44,.2);}
+.cmp-tab svg{stroke-width:2;}
+.cmp-tab.on svg{color:var(--teal-300);}[data-theme="light"] .cmp-tab.on svg{color:var(--teal-700);}
+.cmp-tab-count{font-size:10px;font-weight:700;padding:2px 8px;border-radius:var(--r-full);background:rgba(0,105,110,.12);color:var(--teal-300);border:.5px solid var(--line);font-family:var(--font-mono);}
+[data-theme="light"] .cmp-tab-count{color:var(--teal-700);}
+.cmp-tab.on .cmp-tab-count{background:rgba(26,154,161,.18);border-color:rgba(26,154,161,.3);}
+@media(max-width:560px){.cmp-tab{padding:11px 8px;font-size:12.5px;gap:6px;}.cmp-tab-count{display:none;}}
+
+/* Toolbar */
+.cmp-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:10px;}
+.cmp-sort{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink-muted);}
+.sort-select{position:relative;}
+.sort-trigger{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border-radius:var(--r-md);border:.5px solid var(--line);background:var(--glass-bg);backdrop-filter:blur(20px);color:var(--ink-primary);font:600 12.5px/1 var(--font-body);cursor:pointer;min-height:38px;transition:border-color .25s;}
+.sort-trigger:hover{border-color:rgba(88,193,199,.5);}
+.sort-trigger svg{color:var(--ink-muted);transition:transform .3s var(--ease-reverent);}
+.sort-select.open .sort-trigger svg{transform:rotate(180deg);}
+.sort-menu{position:absolute;top:calc(100% + 6px);right:0;min-width:200px;z-index:60;border-radius:var(--r-md);padding:6px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .25s var(--ease-reverent),visibility .2s;}
+.sort-select.open .sort-menu{opacity:1;visibility:visible;transform:none;}
+.sort-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:9px 12px;border-radius:var(--r-sm);border:none;background:transparent;color:var(--ink-body);font:500 12.5px/1.3 var(--font-body);text-align:left;cursor:pointer;transition:background .2s;}
+.sort-opt:hover{background:rgba(0,105,110,.1);}
+.sort-opt.on{color:var(--teal-300);font-weight:600;}[data-theme="light"] .sort-opt.on{color:var(--teal-700);}
+.sort-opt .chk{opacity:0;}.sort-opt.on .chk{opacity:1;}
+.aff-filter{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:500;color:var(--ink-body);cursor:pointer;}
+.aff-track{position:relative;width:34px;height:20px;border-radius:999px;background:#1A9AA1;border:.5px solid rgba(26,154,161,.4);flex-shrink:0;cursor:pointer;transition:background .3s;}
+.aff-track.off{background:rgba(0,105,110,.18);border-color:var(--line);}
+.aff-knob{position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .3s var(--ease-reverent);}
+.aff-track.off .aff-knob{transform:translateX(-14px);}
+
+/* Currency + honesty meta line */
+.cmp-meta-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-muted);margin-bottom:18px;}
+.cmp-meta-line svg{color:var(--teal-300);flex-shrink:0;}[data-theme="light"] .cmp-meta-line svg{color:var(--teal-700);}
+.cmp-meta-line .sep{width:3px;height:3px;border-radius:50%;background:var(--ink-faint);}
+.cur-chip{font-family:var(--font-mono);font-weight:600;color:var(--ink-body);}
+.notlive-chip{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:var(--r-full);background:rgba(197,160,89,.13);border:.5px solid rgba(197,160,89,.32);color:var(--gold-300);}
+[data-theme="light"] .notlive-chip{color:var(--gold-700);}
+.cmp-meta-line strong{color:var(--ink-body);}
+
+/* ---------- Results list ---------- */
+.cmp-list{display:flex;flex-direction:column;gap:12px;}
+
+/* ============ FLIGHTS TABLE ============ */
+.flt-table{border-radius:var(--r-xl);overflow:hidden;}
+.flt-head{display:grid;grid-template-columns:2.4fr 1fr 1.3fr 1.2fr 1fr 1fr;gap:14px;padding:13px 22px;font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted);border-bottom:.5px solid var(--line);}
+.flt-head .ta-r{text-align:right;}
+.flt-row{display:block;border-bottom:.5px solid var(--line);transition:background .3s;}
+.flt-row:last-child{border-bottom:none;}
+.flt-grid{display:grid;grid-template-columns:2.4fr 1fr 1.3fr 1.2fr 1fr 1fr;gap:14px;align-items:center;padding:16px 22px;cursor:pointer;}
+.flt-row.best{background:var(--best-bg);}
+.flt-row.best .flt-grid{box-shadow:inset 3px 0 0 var(--gold-500);}
+.flt-row:hover:not(.best){background:rgba(0,105,110,.05);}
+.flt-row.best:hover{background:var(--best-bg);filter:brightness(1.04);}
+/* airline cell */
+.flt-air{display:flex;align-items:center;gap:12px;min-width:0;}
+.flt-logo{width:42px;height:42px;border-radius:var(--r-sm);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:13px;font-weight:600;color:#fff;}
+.flt-air-info{min-width:0;}
+.flt-air-name{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.flt-air-name b{font-family:var(--font-display);font-size:17px;font-weight:600;color:var(--ink-primary);letter-spacing:-.01em;line-height:1.15;}
+.flt-air-sub{font-size:11px;color:var(--ink-muted);margin-top:2px;}
+.best-value{display:inline-flex;align-items:center;gap:4px;font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:var(--r-full);background:rgba(197,160,89,.15);border:.5px solid rgba(197,160,89,.4);color:var(--gold-300);white-space:nowrap;}
+[data-theme="light"] .best-value{color:var(--gold-700);}
+/* depart */
+.flt-depart .t{font-family:var(--font-mono);font-size:16px;font-weight:600;color:var(--ink-primary);}
+.flt-depart .s{font-size:10.5px;color:var(--ink-muted);margin-top:1px;}
+/* duration */
+.flt-dur .t{font-family:var(--font-mono);font-size:15px;font-weight:600;color:var(--ink-primary);}
+.flt-stop-chip{display:inline-block;margin-top:4px;font-size:9px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:var(--r-full);background:rgba(0,105,110,.08);border:.5px solid var(--line);color:var(--ink-muted);}
+.flt-stop-chip.direct{background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.26);color:#4ADE80;}
+[data-theme="light"] .flt-stop-chip.direct{color:#15803D;}
+/* source */
+.flt-src{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-body);min-width:0;}
+.src-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.flt-src .aff-tag,.flt-src .non-aff-tag{margin-top:0;}
+/* rating */
+.flt-rate .t{display:flex;align-items:center;gap:4px;font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--ink-primary);}
+.flt-rate .t svg{color:var(--gold-400);}
+.flt-rate .s{font-size:10px;color:var(--ink-muted);margin-top:1px;}
+/* total */
+.flt-price{text-align:right;}
+.flt-total{font-family:var(--font-mono);font-size:22px;font-weight:600;color:var(--ink-primary);line-height:1;}
+.flt-row.best .flt-total{color:var(--gold-300);}
+[data-theme="light"] .flt-row.best .flt-total{color:var(--gold-700);}
+.flt-was{font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);text-decoration:line-through;margin-top:3px;}
+.flt-save{font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--pos);margin-top:2px;}
+
+/* shared affiliate tags */
+.aff-tag{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:var(--r-full);background:rgba(197,160,89,.12);border:.5px solid rgba(197,160,89,.3);color:var(--gold-300);white-space:nowrap;}
+[data-theme="light"] .aff-tag{color:var(--gold-700);}
+.non-aff-tag{display:inline-flex;align-items:center;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:var(--r-full);background:rgba(0,105,110,.06);border:.5px solid var(--line);color:var(--ink-muted);white-space:nowrap;}
+
+/* expanded X-ray inside flight row */
+.flt-xray{overflow:hidden;max-height:0;transition:max-height .45s var(--ease-reverent);}
+.flt-row.expanded .flt-xray{max-height:420px;}
+.flt-xray-inner{padding:4px 22px 20px;}
+.flt-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;}
+
+/* ============ HOTEL / ACTIVITY CARDS ============ */
+.prov-card{border-radius:var(--r-xl);overflow:hidden;position:relative;transition:border-color .3s var(--ease-reverent),box-shadow .3s,transform .3s;}
+.prov-card:not(.unavailable):hover{border-color:rgba(26,154,161,.4);box-shadow:0 14px 40px rgba(0,105,110,.2);transform:translateY(-2px);}
+.prov-card.best{border-color:var(--best-border)!important;}
+.prov-card.best::after{content:'';position:absolute;inset:0;border-radius:var(--r-xl);pointer-events:none;box-shadow:inset 0 0 0 1px rgba(197,160,89,.25);}
+.prov-card.selected{border-color:rgba(88,193,199,.55)!important;box-shadow:0 0 0 2px rgba(88,193,199,.18),0 12px 36px rgba(0,105,110,.22)!important;}
+.prov-card.unavailable{opacity:.7;}
+.best-total-flag{position:absolute;top:0;right:24px;display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px 6px;border-radius:0 0 var(--r-sm) var(--r-sm);background:linear-gradient(135deg,var(--gold-500),var(--gold-700));color:#fff;box-shadow:0 4px 12px rgba(154,124,63,.4);z-index:2;}
+
+.prov-body{display:flex;align-items:flex-start;gap:16px;padding:20px 22px;flex-wrap:wrap;}
+@media(max-width:640px){.prov-body{gap:12px;}}
+.prov-logo{width:48px;height:48px;border-radius:var(--r-md);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:20px;font-weight:600;color:#fff;background:linear-gradient(135deg,#1A9AA1,#006E74);}
+.prov-logo.lg{background:linear-gradient(135deg,var(--gold-500),var(--gold-700));}
+.prov-logo.lt{background:linear-gradient(135deg,var(--terra-400),var(--terra-700));}
+.prov-logo.ls{background:linear-gradient(135deg,var(--sage-400),var(--sage-700));}
+.prov-logo.ln{background:rgba(0,105,110,.12);color:var(--teal-300);border:.5px solid var(--line);}
+[data-theme="light"] .prov-logo.ln{color:var(--teal-700);}
+.prov-info{flex:1;min-width:200px;}
+.prov-src{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);display:flex;align-items:center;gap:6px;margin-bottom:3px;}
+.prov-name-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;}
+.prov-name{font-family:var(--font-display);font-size:21px;font-weight:600;color:var(--ink-primary);letter-spacing:-.01em;line-height:1.15;}
+.prov-meta{font-size:12px;color:var(--ink-muted);display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.prov-meta svg{color:var(--gold-400);}
+.prov-meta .mono{color:var(--ink-body);}
+.prov-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;}
+.prov-tag{font-size:10.5px;padding:4px 11px;border-radius:var(--r-full);background:rgba(0,105,110,.06);border:.5px solid var(--line);color:var(--ink-muted);}
+
+/* price block (cards) */
+.prov-price{text-align:right;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;min-width:128px;}
+.prov-total{font-family:var(--font-mono);font-size:30px;font-weight:600;color:var(--ink-primary);line-height:1;}
+.prov-card.best .prov-total{color:var(--gold-300);}
+[data-theme="light"] .prov-card.best .prov-total{color:var(--gold-700);}
+.prov-total-lbl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);margin-top:5px;}
+.prov-headline{font-size:11px;color:var(--ink-muted);margin-top:6px;font-family:var(--font-mono);}
+.prov-headline .fee{color:var(--gold-400);font-weight:600;}[data-theme="light"] .prov-headline .fee{color:var(--gold-700);}
+.prov-cta-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-top:12px;}
+.prov-view{display:inline-flex;align-items:center;gap:7px;padding:11px 20px;border-radius:var(--r-md);background:linear-gradient(135deg,#1A9AA1,#006E74);color:#fff;font-size:13px;font-weight:600;border:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,105,110,.4);transition:all .3s var(--ease-reverent);white-space:nowrap;}
+.prov-view:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,105,110,.55);}
+.prov-view.outline{background:transparent;color:var(--teal-300);border:.5px solid rgba(88,193,199,.35);box-shadow:none;}
+[data-theme="light"] .prov-view.outline{color:var(--teal-700);border-color:rgba(0,105,110,.3);}
+.prov-view.outline:hover{background:rgba(0,105,110,.1);box-shadow:none;}
+
+@media(max-width:640px){
+  .prov-price{align-items:flex-start;text-align:left;width:100%;}
+  .prov-cta-wrap{align-items:stretch;width:100%;}
+  .prov-view{justify-content:center;}
+}
+
+/* ---------- Cost X-ray (segmented bar) ---------- */
+.xray-toggle{display:flex;align-items:center;gap:7px;padding:11px 22px 13px;font-size:11.5px;font-weight:600;color:var(--teal-300);cursor:pointer;border:none;background:none;transition:color .2s;width:100%;text-align:left;border-top:.5px solid var(--line);}
+[data-theme="light"] .xray-toggle{color:var(--teal-700);}
+.xray-toggle:hover{filter:brightness(1.15);}
+.xray-toggle svg.eye{flex-shrink:0;}
+.xray-chevron{margin-left:auto;transition:transform .35s var(--ease-reverent);color:var(--ink-muted);}
+.expanded .xray-chevron{transform:rotate(180deg);}
+.xray-panel{overflow:hidden;max-height:0;transition:max-height .5s var(--ease-reverent);}
+.expanded .xray-panel{max-height:520px;}
+.xray-inner{margin:0 22px 20px;padding:18px;border-radius:var(--r-lg);background:rgba(0,105,110,.05);border:.5px solid var(--line);}
+.xray-bar{height:12px;border-radius:var(--r-full);overflow:hidden;display:flex;background:rgba(0,105,110,.08);margin-bottom:16px;}
+.xray-seg{height:100%;transition:width .6s var(--ease-reverent);}
+.xray-seg.s-teal{background:linear-gradient(90deg,var(--teal-700),var(--teal-500));}
+.xray-seg.s-gold{background:linear-gradient(90deg,var(--gold-400),var(--gold-500));}
+.xray-seg.s-terra{background:linear-gradient(90deg,var(--terra-400),var(--terra-500));}
+.xray-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:12.5px;}
+.xray-row+.xray-row{border-top:.5px solid var(--line);}
+.xray-k{color:var(--ink-body);display:flex;align-items:center;gap:9px;}
+.xray-swatch{width:9px;height:9px;border-radius:3px;flex-shrink:0;}
+.xray-swatch.s-teal{background:var(--teal-500);}
+.xray-swatch.s-gold{background:var(--gold-500);}
+.xray-swatch.s-terra{background:var(--terra-500);}
+.xray-v{font-family:var(--font-mono);font-weight:600;color:var(--ink-primary);font-size:12.5px;}
+.xray-v.zero{color:var(--ink-muted);}
+.xray-total{display:flex;justify-content:space-between;align-items:center;padding:11px 0 0;margin-top:5px;border-top:.5px solid var(--glass-border);font-size:13px;font-weight:700;}
+.xray-total .xray-k{color:var(--ink-primary);}
+.xray-total .xray-v{font-size:16px;color:var(--teal-300);}
+[data-theme="light"] .xray-total .xray-v{color:var(--teal-700);}
+.xray-note{font-size:10.5px;color:var(--ink-muted);margin-top:12px;display:flex;align-items:flex-start;gap:6px;line-height:1.5;}
+.xray-note svg{flex-shrink:0;margin-top:1px;}
+.xray-note .fee{color:var(--gold-400);font-weight:600;}[data-theme="light"] .xray-note .fee{color:var(--gold-700);}
+
+/* select-to-compare button */
+.cmp-sel-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:var(--r-md);border:.5px solid var(--line);background:rgba(0,105,110,.06);color:var(--ink-muted);font-size:11.5px;font-weight:500;cursor:pointer;transition:all .25s;white-space:nowrap;min-height:36px;}
+.cmp-sel-btn:hover{border-color:rgba(88,193,199,.4);color:var(--ink-primary);}
+.cmp-sel-btn.sel{background:rgba(88,193,199,.1);border-color:rgba(88,193,199,.45);color:var(--teal-300);}
+[data-theme="light"] .cmp-sel-btn.sel{color:var(--teal-700);}
+.sel-box{width:15px;height:15px;border-radius:4px;border:.5px solid var(--line);display:flex;align-items:center;justify-content:center;transition:all .25s;background:rgba(0,105,110,.06);}
+.cmp-sel-btn.sel .sel-box{background:var(--teal-500);border-color:transparent;}
+
+/* unavailable row */
+.unavail-body{display:flex;align-items:center;gap:14px;padding:18px 22px;}
+.unavail-ico{width:38px;height:38px;border-radius:var(--r-sm);background:rgba(245,158,11,.08);border:.5px solid rgba(245,158,11,.2);display:flex;align-items:center;justify-content:center;color:var(--warn);flex-shrink:0;}
+.unavail-text{flex:1;min-width:0;}
+.unavail-name{font-family:var(--font-display);font-size:17px;font-weight:600;color:var(--ink-primary);}
+.unavail-note{font-size:11.5px;color:var(--ink-muted);margin-top:2px;}
+
+/* ---------- Comparing-across-sources strip ---------- */
+.cmp-sources{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-radius:var(--r-xl);padding:16px 22px;margin-top:18px;}
+.cmp-sources-lbl{font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted);}
+.cmp-src-chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.src-chip{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:500;color:var(--ink-body);padding:6px 13px;border-radius:var(--r-full);background:rgba(0,105,110,.06);border:.5px solid var(--line);}
+.src-chip.more{color:var(--ink-muted);}
+.cmp-viewall{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--teal-300);transition:gap .25s;}
+.cmp-viewall:hover{gap:11px;}
+[data-theme="light"] .cmp-viewall{color:var(--teal-700);}
+@media(max-width:680px){.cmp-viewall{margin-left:0;}}
+.cmp-viewall{cursor:pointer;background:none;border:none;font-family:var(--font-body);}
+
+/* ---------- Dual currency (USD + CAD) ---------- */
+.cad{font-family:var(--font-mono);font-size:10px;color:var(--ink-muted);font-weight:500;margin-left:5px;}
+.flt-total-cad{font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);font-weight:500;margin-top:3px;}
+.prov-total-cad{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-muted);font-weight:500;margin-top:3px;}
+
+/* ---------- View all / expand control ---------- */
+.cmp-expand-wrap{display:flex;justify-content:center;margin-top:20px;}
+.cmp-expand-wrap:empty{display:none;}
+.cmp-expand{display:inline-flex;align-items:center;gap:9px;padding:13px 30px;border-radius:var(--r-full);background:var(--glass-bg);backdrop-filter:blur(24px) saturate(1.5);border:.5px solid var(--glass-border);box-shadow:inset 0 1px 0 var(--glass-hi),0 8px 28px rgba(0,42,44,.22);color:var(--ink-primary);font:600 13.5px var(--font-body);cursor:pointer;transition:transform .3s var(--ease-reverent),border-color .3s,box-shadow .3s;min-height:46px;}
+.cmp-expand:hover{transform:translateY(-2px);border-color:rgba(88,193,199,.5);box-shadow:0 14px 36px rgba(0,105,110,.24);}
+.cmp-expand svg{color:var(--teal-300);}
+[data-theme="light"] .cmp-expand svg{color:var(--teal-700);}
+
+/* ---------- Compare tray ---------- */
+.cmp-tray{position:fixed;bottom:0;left:0;right:0;z-index:440;transform:translateY(110%);transition:transform .42s var(--ease-reverent);background:rgba(4,9,10,.96);backdrop-filter:blur(32px) saturate(1.8);border-top:.5px solid rgba(0,150,160,.28);padding:16px clamp(16px,4vw,48px) calc(18px + env(safe-area-inset-bottom));}
+[data-theme="light"] .cmp-tray{background:rgba(235,244,244,.97);}
+.cmp-tray.visible{transform:translateY(0);}
+@media(max-width:900px){.cmp-tray{bottom:66px;padding-bottom:16px;}}
+.cmp-tray-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;}
+.cmp-tray-title{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-300);display:flex;align-items:center;gap:8px;}
+[data-theme="light"] .cmp-tray-title{color:var(--teal-700);}
+.cmp-tray-clear{background:none;border:none;color:var(--ink-muted);font:500 11.5px var(--font-body);cursor:pointer;padding:4px 8px;border-radius:var(--r-sm);transition:color .2s;}
+.cmp-tray-clear:hover{color:var(--ink-primary);}
+.cmp-matrix{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:1000px;margin:0 auto;}
+.cmp-matrix::-webkit-scrollbar{display:none;}
+.cmp-col{flex:1;min-width:170px;max-width:280px;border-radius:var(--r-md);border:.5px solid var(--line);background:rgba(0,105,110,.07);padding:13px 15px;position:relative;}
+.cmp-col.win{border-color:var(--best-border);background:var(--best-bg);}
+.cmp-col-name{font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--ink-primary);margin-bottom:9px;line-height:1.2;padding-right:18px;}
+.cmp-col-x{position:absolute;top:11px;right:11px;width:18px;height:18px;border-radius:5px;border:none;background:rgba(0,105,110,.1);color:var(--ink-muted);font-size:13px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.cmp-col-x:hover{color:var(--ink-primary);}
+.cmp-mrow{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:5px 0;font-size:11px;}
+.cmp-mrow+.cmp-mrow{border-top:.5px solid var(--line);}
+.cmp-mlbl{color:var(--ink-muted);}
+.cmp-mval{font-family:var(--font-mono);font-weight:600;color:var(--ink-primary);font-size:11.5px;text-align:right;}
+.cmp-mval.txt{font-family:var(--font-body);font-size:10.5px;font-weight:500;}
+.cmp-mval.winner{color:var(--pos);}
+.cmp-col-cta{margin-top:11px;}
+.cmp-col-cta a{display:flex;justify-content:center;align-items:center;gap:6px;padding:9px 12px;border-radius:var(--r-sm);background:linear-gradient(135deg,#1A9AA1,#006E74);color:#fff;font-size:11.5px;font-weight:600;box-shadow:0 3px 10px rgba(0,105,110,.35);transition:all .25s;}
+.cmp-col-cta a:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,105,110,.5);}
+
+/* ---------- Flights table → cards on mobile ---------- */
+@media(max-width:860px){
+  .flt-head{display:none;}
+  .flt-grid{grid-template-columns:1fr auto;grid-template-areas:"air price" "depart price" "dur src" "rate src";gap:10px 14px;padding:16px 18px;}
+  .flt-air{grid-area:air;}
+  .flt-depart{grid-area:depart;}
+  .flt-dur{grid-area:dur;}
+  .flt-src{grid-area:src;align-self:start;justify-self:end;flex-direction:column;align-items:flex-end;gap:5px;text-align:right;}
+  .flt-rate{grid-area:rate;}
+  .flt-price{grid-area:price;align-self:start;}
+  .flt-xray-inner{padding:4px 18px 18px;}
+}
+@media(max-width:680px){.cmp-toolbar{flex-direction:column;align-items:flex-start;}.sort-menu{right:auto;left:0;}}
+</style>
+</head>
+<body>
+
+<div class="bg-canvas" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- Header -->
+<header class="site-header" id="siteHeader">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="TravellyAi — home">
+        <span class="logo-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span><span class="brand-name">Travelly</span><span class="brand-ai">Ai</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a class="nav-link" href="planner.html">Plan</a>
+        <a class="nav-link" href="discover.html">Discover</a>
+        <a class="nav-link active" href="workspace.html">My Trips</a>
+        <a class="nav-link" href="marketplace.html">Marketplace</a>
+        <a class="nav-link" href="insights.html">Insights</a>
+        <a class="nav-link has-badge" href="settings.html#plans">Premium</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="halal-toggle" id="halalToggle" type="button" aria-pressed="false" aria-label="Halal Mode" title="Halal Mode — off by default"><span class="htg-track" aria-hidden="true"><span class="htg-knob"></span></span><span class="htg-label">Halal Mode</span></button>
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch colour theme"></button>
+        <a class="btn-ghost btn-sm" href="onboarding.html">Sign in</a>
+        <a class="btn-primary btn-sm" href="workspace.html">My trips
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mm-head">
+    <span class="brand"><span class="logo-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span><span class="brand-name">Travelly</span><span class="brand-ai">Ai</span></span></span>
+    <button class="mm-close" id="mmClose" aria-label="Close menu">&times;</button>
+  </div>
+  <nav class="mm-links" aria-label="Mobile">
+    <a href="planner.html">Plan</a>
+    <a class="active" href="workspace.html">My Trips</a>
+    <a href="discover.html">Discover</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="insights.html">Insights</a>
+    <a href="settings.html#plans">Premium</a>
+  </nav>
+  <div class="mm-actions">
+    <a class="btn-ghost btn-block" href="onboarding.html">Sign in</a>
+    <a class="btn-primary btn-block" href="workspace.html">My trips</a>
+  </div>
+</div>
+
+<div class="shell">
+<main class="compare-page">
+  <div class="container">
+    <div class="cmp-inner">
+
+      <!-- Hero -->
+      <div class="cmp-hero reveal">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>Live Compare · T05</div>
+        <h1 class="h-section">Every option to <span class="grad">Istanbul</span>, side by side</h1>
+        <p class="cmp-sub">Flights, stays and things to do — ranked by the <strong>true total you actually pay</strong>, fees surfaced before checkout. <a href="planner.html">← Back to plan</a></p>
+      </div>
+
+      <!-- Trip route summary -->
+      <div class="cmp-route glass reveal reveal-d1">
+        <div class="route-leg">
+          <div class="route-place">
+            <span class="route-city">London</span>
+            <span class="route-iata mono">LHR</span>
+          </div>
+          <span class="route-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="route-place">
+            <span class="route-city">Istanbul</span>
+            <span class="route-iata mono">IST</span>
+          </div>
+        </div>
+        <div class="route-meta">
+          <span class="mono">Sep 1–7, 2026</span><span class="sep"></span>
+          <span>Round-trip</span><span class="sep"></span>
+          <span class="mono">6 nights</span><span class="sep"></span>
+          <span>2 guests · Economy</span>
+        </div>
+        <a class="route-edit" href="planner.html"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4z"/></svg>Edit search</a>
+      </div>
+
+      <!-- AI badge -->
+      <div class="ai-badge cmp-ai-badge reveal reveal-d1">
+        <span class="ai-orb" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#04140F" stroke-width="1.8"><path d="M12 3a4 4 0 0 0-4 4v1a4 4 0 0 0 0 8v1a4 4 0 0 0 8 0v-1a4 4 0 0 0 0-8V7a4 4 0 0 0-4-4z"/><path d="M12 8v8M8.5 10.5h7"/></svg></span>
+        <span class="ai-text"><b>AI-ranked by true total cost.</b> <span class="ai-conf">~91% price confidence</span> · 24 sources scanned · 2 yrs of fare history. True total = base + bags/room + taxes + fees. Example rates shown — live pricing arrives with Deals (v1.x).</span>
+      </div>
+
+      <!-- Category tabs -->
+      <div class="cmp-tabs reveal reveal-d2" role="tablist" aria-label="Compare category">
+        <button class="cmp-tab on" id="tabFlights" role="tab" aria-selected="true" aria-controls="cmpList" data-tab="flights">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+          Flights <span class="cmp-tab-count" id="flightCount">24</span>
+        </button>
+        <button class="cmp-tab" id="tabHotels" role="tab" aria-selected="false" aria-controls="cmpList" data-tab="hotels">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
+          Hotels <span class="cmp-tab-count" id="hotelCount">24</span>
+        </button>
+        <button class="cmp-tab" id="tabActs" role="tab" aria-selected="false" aria-controls="cmpList" data-tab="acts">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>
+          Activities <span class="cmp-tab-count" id="actCount">24</span>
+        </button>
+        <button class="cmp-tab" id="tabCars" role="tab" aria-selected="false" aria-controls="cmpList" data-tab="cars">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0zM15 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0z"/><path d="M5 17H3v-5l2-5h11l3 5v5h-2M7 17h8"/></svg>
+          Cars <span class="cmp-tab-count" id="carCount">24</span>
+        </button>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="cmp-toolbar reveal reveal-d2">
+        <div class="cmp-sort">
+          <span>Sort</span>
+          <div class="sort-select" id="sortSelect">
+            <button class="sort-trigger glass" id="sortTrigger" aria-haspopup="listbox" aria-expanded="false">
+              <span id="sortLabel">True total cost</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="sort-menu glass" id="sortMenu" role="listbox" aria-label="Sort options">
+              <button class="sort-opt on" role="option" data-sort="total">True total cost <svg class="chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg></button>
+              <button class="sort-opt" role="option" data-sort="meta" id="sortMetaOpt">Fastest <svg class="chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg></button>
+              <button class="sort-opt" role="option" data-sort="rating">Top rated <svg class="chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg></button>
+              <button class="sort-opt halal-only" role="option" data-sort="hcs" id="sortHcsOpt" style="display:none">Halal score <svg class="chk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <label class="aff-filter" aria-label="Show all options including non-affiliate">
+          <span id="affFilterLabel">Show all incl. non-affiliate</span>
+          <span class="aff-track" id="affTrack" role="switch" aria-checked="true" tabindex="0">
+            <span class="aff-knob"></span>
+          </span>
+        </label>
+      </div>
+
+      <!-- Currency + honesty meta -->
+      <div class="cmp-meta-line reveal reveal-d3">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <span class="cur-chip">USD $ + CAD C$</span> · rates as of Jun 2026
+        <span class="sep"></span>
+        <span class="notlive-chip"><span class="eyebrow-dot" style="width:4px;height:4px;animation:none"></span>Example rates · not live</span>
+        <span class="sep"></span>
+        Ranked by <strong>true total cost</strong> — never by commission.
+      </div>
+
+      <!-- Results (JS-rendered) -->
+      <div class="cmp-list" id="cmpList" role="tabpanel" aria-label="Compare results" aria-live="polite"></div>
+
+      <!-- View all / expand (JS-rendered) -->
+      <div class="cmp-expand-wrap" id="expandWrap"></div>
+
+      <!-- Comparing-across-sources strip -->
+      <div class="cmp-sources glass reveal" id="cmpSources">
+        <span class="cmp-sources-lbl">Comparing across</span>
+        <div class="cmp-src-chips">
+          <span class="src-chip"><span class="src-dot" style="background:#003580"></span>Booking.com</span>
+          <span class="src-chip"><span class="src-dot" style="background:#FBBC05"></span>Expedia</span>
+          <span class="src-chip"><span class="src-dot" style="background:#0770CD"></span>Skyscanner</span>
+          <span class="src-chip"><span class="src-dot" style="background:#FF690F"></span>Kayak</span>
+          <span class="src-chip more">+ 20 more</span>
+        </div>
+        <a class="cmp-viewall" href="#" id="viewAll">View all 24 results
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="ft-links-row" style="margin-bottom:22px;">
+      <a href="planner.html">Plan</a><a href="discover.html">Discover</a><a href="workspace.html">My Trips</a>
+      <a href="umrah.html">Hajj &amp; Umrah</a><a href="trust-center.html">Trust &amp; safety</a><a href="trust/privacy.html">Privacy</a>
+    </div>
+    <div class="ft-bottom">
+      <span class="ft-copy">© 2026 TravellyAi · All rights reserved. · Example rates for preview — not live quotes.</span>
+      <span class="ft-family">Part of the IslamicInfo Family →
+        <a href="https://islamicinfo.org" target="_blank" rel="noopener">IslamicInfo.org</a>·
+        <a href="https://quranlyai.com" target="_blank" rel="noopener">QuranlyAI</a>·
+        <a href="https://mosquefinder.net" target="_blank" rel="noopener">MosqueFinder</a>
+      </span>
+    </div>
+  </div>
+</footer>
+</div><!-- /shell -->
+
+<!-- Mobile bottom nav -->
+<nav class="m-bottom" aria-label="Mobile primary">
+  <div class="m-bottom-inner">
+    <a class="m-item" href="discover.html" aria-label="Discover"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6 6-2z"/></svg>Discover</a>
+    <a class="m-item active" href="workspace.html" aria-label="Trips"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Trips</a>
+    <a class="m-fab" href="planner.html" aria-label="Plan a new trip"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></a>
+    <a class="m-item" href="near-me.html" aria-label="Map"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 3 4 5v16l5-2 6 2 5-2V3l-5 2-6-2z"/><path d="M9 3v16M15 5v16"/></svg>Map</a>
+    <a class="m-item" href="settings.html" aria-label="Profile"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</a>
+  </div>
+</nav>
+
+<!-- Compare tray -->
+<div class="cmp-tray" id="cmpTray" aria-hidden="true" aria-label="Selected for comparison">
+  <div class="cmp-tray-head">
+    <span class="cmp-tray-title" id="cmpTrayTitle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Comparing 2 options</span>
+    <button class="cmp-tray-clear" id="cmpTrayClear">Clear selection</button>
+  </div>
+  <div class="cmp-matrix" id="cmpMatrix"></div>
+</div>
+
+<script>
+/* ============================================================
+   T05 Live Compare — flagship v0
+   Vanilla JS. Sample data (London↔Istanbul, Sep 1-7, 2 pax).
+   Example rates only — live affiliate feed is v1.x.
+   T05 compares; it does not normalise (T04), predict (T06),
+   or score (T08). Totals/scores are read, never recomputed.
+   ============================================================ */
+
+/* ---------- Theme ---------- */
+function themeIcon(t){return t==='dark'?'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>':'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';}
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);var b=document.getElementById('themeToggle');if(b)b.innerHTML=themeIcon(t);}
+document.getElementById('themeToggle').addEventListener('click',function(){var c=document.documentElement.getAttribute('data-theme')||'dark';var n=c==='dark'?'light':'dark';try{localStorage.setItem('islamicinfo-theme',n);}catch(e){}applyTheme(n);});
+applyTheme(document.documentElement.getAttribute('data-theme')||'dark');
+
+/* ---------- Header scroll ---------- */
+var hdr=document.getElementById('siteHeader');
+window.addEventListener('scroll',function(){hdr.classList.toggle('scrolled',window.scrollY>10);},{passive:true});
+
+/* ---------- Mobile menu ---------- */
+var mm=document.getElementById('mobileMenu');
+document.getElementById('hamburger').addEventListener('click',function(){mm.classList.add('open');mm.setAttribute('aria-hidden','false');this.setAttribute('aria-expanded','true');});
+document.getElementById('mmClose').addEventListener('click',function(){mm.classList.remove('open');mm.setAttribute('aria-hidden','true');document.getElementById('hamburger').setAttribute('aria-expanded','false');});
+mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open');});});
+
+/* ---------- Currency (example rates · USD + CAD) ---------- */
+var CAD_RATE=1.37;   /* cached USD→CAD · "rates as of Jun 2026" */
+function usd(n){return '$'+Math.round(n).toLocaleString();}
+function cad(n){return 'C$'+Math.round(n*CAD_RATE).toLocaleString();}
+
+/* ---------- Data (example rates · not live) ----------
+   Tuples kept compact; normalizers derive totals, breakdowns,
+   CAD amounts, dot colour + affiliate status. 24 rows / category. */
+var PROV={
+  'Travelpayouts':['#1A9AA1',1],'Skyscanner':['#0770CD',1],'Kiwi.com':['#E4002B',1],
+  'Expedia':['#FBBC05',1],'Kayak':['#FF690F',1],'Trip.com':['#2577E3',1],'Booking.com':['#003580',1],
+  'Hotels.com':['#D32F2F',1],'Agoda':['#A21C8B',1],'GetYourGuide':['#FF5533',1],'Viator':['#1DA1A1',1],
+  'Rentalcars':['#003B95',1],'Discover Cars':['#00A8E8',1],'Sixt':['#FF5F00',1],'Europcar':['#0A7D34',1],
+  'BA.com':['#003049',0],'Saudia.com':['#1B7340',0],'Kempinski.com':['#1B7340',0],'Direct':['#1A9AA1',0],
+  'Hertz':['#E8A200',0],'Avis':['#E4002B',0]
+};
+function prov(n){return PROV[n]||['#1A9AA1',0];}
+function durMins(s){var m=s.match(/(\d+)h\s*(\d+)?/);return m?(+m[1])*60+(+(m[2]||0)):999;}
+
+/* Flights: [id,name,sub,logo,depart,dur,stops,provider,rating,reviews,fare,bags,tax,was] */
+function normFlight(t){
+  var p=prov(t[7]),total=t[10]+t[11]+t[12],direct=t[6]==='Direct';
+  return {id:t[0],name:t[1],sub:t[2],logoChar:t[2].slice(0,2),logoClass:t[3],
+    depart:t[4],departSub:'LHR · Sep 1',dur:t[5],durMin:durMins(t[5]),stops:t[6],direct:direct,
+    provider:t[7],src:p[0],affiliate:!!p[1],rating:t[8],reviews:t[9],
+    total:total,was:t[13]||0,headline:'fare '+usd(t[10])+' · '+cad(t[10]),
+    breakdown:[{k:'Return fare · 2 pax',v:t[10],seg:'teal'},{k:t[11]>0?'Checked bags ×2':'Checked bags (included)',v:t[11],seg:'gold'},{k:'Taxes & airport fees',v:t[12],seg:'terra'}],
+    tags:[direct?'Direct · LHR→IST':t[6],t[11]>0?'Bags extra':'Bags included'],hcsScore:null,available:true};
+}
+/* Hotels: [id,name,area,logo,provider,rating,nightly,citytax,fee,hcs,hcsLabel,tags] */
+function normHotel(t){
+  var p=prov(t[4]),room=t[6]*5,total=room+t[7]+t[8];
+  return {id:t[0],name:t[1],sub:t[2],logoChar:t[1].charAt(0),logoClass:t[3],
+    provider:t[4],src:p[0],affiliate:!!p[1],rating:t[5],
+    total:total,headline:usd(t[6])+' · '+cad(t[6])+' /night',fees:t[7]+t[8],
+    breakdown:[{k:'Room · '+usd(t[6])+' × 5 nights',v:room,seg:'teal'},{k:'City tax & VAT',v:t[7],seg:'gold'},{k:'Resort / facility fee',v:t[8],seg:'terra'}],
+    tags:t[11].split('|'),hcsScore:(t[9]||null),hcsLabel:t[10]||null,available:true,unit:'5 nights'};
+}
+/* Activities: [id,name,sub,logo,provider,rating,ticket,fee,hcs,hcsLabel,tags] */
+function normAct(t){
+  var p=prov(t[4]),total=t[6]+t[7];
+  return {id:t[0],name:t[1],sub:t[2],logoChar:t[1].charAt(0),logoClass:t[3],
+    provider:t[4],src:p[0],affiliate:!!p[1],rating:t[5],
+    total:total,headline:'ticket '+usd(t[6])+' · '+cad(t[6]),fees:t[7],
+    breakdown:[{k:'Ticket',v:t[6],seg:'teal'},{k:'Booking fee'+(t[7]===0?' (none)':''),v:t[7],seg:'gold'}],
+    tags:t[10].split('|'),hcsScore:(t[8]||null),hcsLabel:t[9]||null,available:true,unit:'per person'};
+}
+/* Cars: [id,name,carClass,logo,provider,rating,daily,insurance,fees,tags] */
+function normCar(t){
+  var p=prov(t[4]),base=t[6]*6,total=base+t[7]+t[8];
+  return {id:t[0],name:t[1],sub:t[2],logoChar:t[1].charAt(0),logoClass:t[3],
+    provider:t[4],src:p[0],affiliate:!!p[1],rating:t[5],
+    total:total,headline:usd(t[6])+' · '+cad(t[6])+' /day',fees:t[7]+t[8],
+    breakdown:[{k:'Rental · '+usd(t[6])+' × 6 days',v:base,seg:'teal'},{k:'Insurance / CDW',v:t[7],seg:'gold'},{k:'Taxes & airport fee',v:t[8],seg:'terra'}],
+    tags:t[9].split('|'),hcsScore:null,hcsLabel:null,available:true,unit:'6 days'};
+}
+
+var FLIGHTS=[
+ ['f1','Pegasus Airlines','PC1042 · A320neo','lt','06:40','7h 15m','1 stop · SAW 1h 50m','Kiwi.com',4.3,'9,180',252,34,12,362],
+ ['f2','Turkish Airlines','TK1980 · A330','lg','10:25','3h 55m','Direct','Travelpayouts',4.8,'31,520',408,0,64,0],
+ ['f3','British Airways','BA676 · A320','','08:15','3h 50m','Direct','BA.com',4.5,'18,420',402,0,84,0],
+ ['f4','Emirates','EK2 · B777','lt','21:30','14h 05m','1 stop · DXB 2h','Expedia',4.7,'28,140',536,0,88,0],
+ ['f5','Qatar Airways','QR8 · A350','lg','09:00','12h 30m','1 stop · DOH 1h 30m','Skyscanner',4.8,'31,520',498,0,72,0],
+ ['f6','Pegasus Airlines','PC1428 · A321','lt','15:10','6h 40m','1 stop · SAW 1h 20m','Kayak',4.2,'9,180',286,40,14,0],
+ ['f7','Aegean Airlines','A3 600 · A320','ls','07:20','5h 20m','1 stop · ATH 1h 10m','Trip.com',4.6,'7,640',344,28,40,0],
+ ['f8','Lufthansa','LH1330 · A320','','06:05','5h 45m','1 stop · FRA 1h 10m','Expedia',4.4,'22,310',452,0,78,0],
+ ['f9','KLM','KL1613 · 737','lt','12:40','6h 10m','1 stop · AMS 1h 25m','Skyscanner',4.3,'19,870',438,0,74,0],
+ ['f10','ITA Airways','AZ204 · A320','ls','14:25','6h 25m','1 stop · FCO 1h 35m','Kiwi.com',4.1,'5,210',396,32,46,0],
+ ['f11','Wizz Air','W6 1803 · A321','lt','05:50','4h 05m','Direct','Kiwi.com',4.0,'12,540',268,52,18,402],
+ ['f12','SunExpress','XQ 661 · 737','lt','22:15','4h 00m','Direct','Travelpayouts',4.2,'6,120',312,44,20,0],
+ ['f13','Swiss','LX1949 · A220','','09:35','6h 00m','1 stop · ZRH 1h 15m','Expedia',4.6,'14,330',474,0,80,0],
+ ['f14','Austrian Airlines','OS790 · A320','ls','11:10','6h 20m','1 stop · VIE 1h 20m','Skyscanner',4.4,'8,910',446,0,70,0],
+ ['f15','Air France','AF1390 · A320','','16:00','6h 35m','1 stop · CDG 1h 40m','Kayak',4.3,'17,250',428,0,82,0],
+ ['f16','Etihad Airways','EY12 · A350','lg','20:45','13h 40m','1 stop · AUH 2h 10m','Expedia',4.6,'15,680',552,0,86,0],
+ ['f17','Gulf Air','GF6 · A321','ls','19:30','11h 55m','1 stop · BAH 1h 50m','Trip.com',4.2,'4,470',486,30,64,0],
+ ['f18','EgyptAir','MS778 · 737','lt','13:05','9h 10m','1 stop · CAI 1h 45m','Kiwi.com',4.0,'6,330',418,36,52,0],
+ ['f19','Royal Jordanian','RJ112 · 787','lg','08:50','8h 25m','1 stop · AMM 1h 30m','Skyscanner',4.3,'3,980',462,0,68,0],
+ ['f20','LOT Polish Airlines','LO281 · 737','','15:40','6h 15m','1 stop · WAW 1h 05m','Expedia',4.2,'9,540',408,28,58,0],
+ ['f21','Turkish Airlines','TK1984 · A321','lg','18:20','3h 50m','Direct','Expedia',4.8,'31,520',516,0,70,0],
+ ['f22','British Airways','BA678 · A321','','19:05','3h 55m','Direct','Skyscanner',4.5,'18,420',498,0,84,0],
+ ['f23','easyJet','U2 8043 · A320','lt','06:25','4h 00m','Direct','Kayak',4.1,'13,760',298,56,22,0]
+].map(normFlight);
+FLIGHTS.push({id:'f24',name:'Saudia',sub:'SV116 · B787',logoChar:'SV',logoClass:'ls',provider:'Saudia.com',src:prov('Saudia.com')[0],affiliate:false,total:null,was:0,headline:null,breakdown:[],tags:[],hcsScore:null,available:false,unavailNote:'Live rate unavailable — check the airline directly'});
+
+var HOTELS=[
+ ['h1','Neorion Hotel','Sirkeci','','Booking.com',4.6,128,38,22,null,null,'Breakfast included|Pool|Central'],
+ ['h2','Sirkeci Mansion','Sultanahmet','lg','Booking.com',4.7,142,34,14,88,'Halal-friendly','Free cancellation|Breakfast included|Family rooms'],
+ ['h3','DoubleTree Taksim','Beyoğlu','lt','Hotels.com',4.4,158,43,32,null,null,'Central|Spa & gym|Late check-out'],
+ ['h4','Çırağan Palace Kempinski','Beşiktaş','ln','Kempinski.com',4.9,278,64,36,null,null,'Bosphorus frontage|Historic palace|Spa'],
+ ['h5','The Marmara Taksim','Taksim','','Agoda',4.5,164,40,20,null,null,'City view|Rooftop pool|Gym'],
+ ['h6','Pera Palace Hotel','Tepebaşı','lg','Booking.com',4.7,232,52,28,null,null,'Historic|Breakfast included|Bar'],
+ ['h7','Hotel Amira Istanbul','Sultanahmet','ls','Booking.com',4.8,150,38,12,92,'Halal-friendly','Free cancellation|Halal breakfast|Rooftop terrace'],
+ ['h8','Vault Karaköy','Karaköy','lt','Agoda',4.6,198,46,24,null,null,'Design hotel|Breakfast included|Bar'],
+ ['h9','Sura Hagia Sophia','Sultanahmet','','Hotels.com',4.4,134,36,26,null,null,'Spa|Pool|Old city'],
+ ['h10','Georges Hotel Galata','Galata','lg','Booking.com',4.6,176,42,18,null,null,'Boutique|Rooftop|Breakfast included'],
+ ['h11','Levni Hotel & Spa','Sirkeci','ls','Expedia',4.5,146,38,22,null,null,'Spa|Hammam|Breakfast included'],
+ ['h12','Romance Istanbul','Sultanahmet','','Agoda',4.5,156,40,20,null,null,'Rooftop|Sea view|Central'],
+ ['h13','White House Hotel','Sultanahmet','lt','Booking.com',4.7,168,42,16,null,null,'Free cancellation|Breakfast included|Concierge'],
+ ['h14','Ajwa Sultanahmet','Sultanahmet','lg','Hotels.com',4.8,256,56,30,90,'Halal-friendly','Alcohol-free|Halal kitchen|Spa'],
+ ['h15','Raffles Istanbul','Beşiktaş','ln','Agoda',4.9,312,62,40,null,null,'Luxury|Spa|Bosphorus view'],
+ ['h16','Shangri-La Bosphorus','Beşiktaş','ln','Booking.com',4.8,298,60,36,null,null,'Bosphorus view|Pool|Spa'],
+ ['h17','CVK Park Bosphorus','Taksim','','Expedia',4.5,206,48,24,null,null,'Pool|Spa|City view'],
+ ['h18','Wyndham Grand Old City','Eminönü','lt','Hotels.com',4.4,138,36,22,null,null,'Pool|Breakfast included|Family rooms'],
+ ['h19','Mövenpick Golden Horn','Haliç','','Booking.com',4.4,128,34,20,null,null,'Pool|Gym|Breakfast included'],
+ ['h20','Hampton by Hilton Old City','Fatih','ls','Agoda',4.3,96,28,12,null,null,'Free breakfast|Free Wi-Fi|Family rooms'],
+ ['h21','Ibis Istanbul City','Şişli','lt','Expedia',4.1,84,24,10,null,null,'Budget|Free Wi-Fi|24h desk'],
+ ['h22','Four Seasons Sultanahmet','Sultanahmet','ln','Hotels.com',4.9,360,68,44,null,null,'Luxury|Garden|Fine dining'],
+ ['h23','Swissôtel The Bosphorus','Maçka','','Booking.com',4.7,272,58,34,null,null,'Pool|Spa|Park'],
+ ['h24','Hilton Istanbul Bosphorus','Harbiye','lg','Agoda',4.6,224,50,28,null,null,'Pool|Spa|Garden']
+].map(normHotel);
+
+var ACTS=[
+ ['a1','Bosphorus sunset cruise','Boat tour','','GetYourGuide',4.8,34,4,90,'Alcohol-free option','2 hr · small group|Free cancellation|Hotel pickup'],
+ ['a2','Hagia Sophia guided tour','Guided tour','lg','GetYourGuide',4.7,42,5,null,null,'1.5 hr · skip-the-line|Licensed guide'],
+ ['a3','Turkish cooking class','Workshop','lt','Direct',4.9,48,0,95,'Halal ingredients','3 hr · hands-on|Small group|Recipes included'],
+ ['a4','Topkapı Palace skip-the-line','Guided tour','','Viator',4.6,46,5,null,null,'2 hr · skip-the-line|Harem option'],
+ ['a5','Basilica Cistern entry','Attraction','ls','GetYourGuide',4.5,28,3,null,null,'Timed entry|Audio guide'],
+ ['a6','Grand Bazaar walking tour','Walking tour','lt','Viator',4.6,32,4,null,null,'2 hr · small group|Local guide'],
+ ['a7','Dolmabahçe Palace tour','Guided tour','lg','GetYourGuide',4.5,44,5,null,null,'Skip-the-line|Licensed guide'],
+ ['a8','Whirling Dervishes show','Show','','Viator',4.7,40,4,null,null,'1 hr · reserved seat|Mevlevi ceremony'],
+ ['a9','Bosphorus dinner cruise','Boat tour','lt','GetYourGuide',4.6,72,6,86,'Alcohol-free option','3 hr · dinner|Live music|Hotel pickup'],
+ ['a10','Princes’ Islands day trip','Day trip','ls','Viator',4.5,58,6,null,null,'Full day|Ferry included|Guide'],
+ ['a11','Turkish bath (hammam)','Experience','lg','GetYourGuide',4.7,65,5,null,null,'90 min|Scrub & foam|Towel included'],
+ ['a12','Blue Mosque & Hippodrome','Walking tour','','Direct',4.6,30,0,88,'Modest-dress guidance','2 hr · small group|Local guide'],
+ ['a13','Spice Bazaar food tour','Food tour','lt','GetYourGuide',4.8,54,6,82,'Halal tastings','3 hr · tastings|Small group'],
+ ['a14','Galata Tower skip-the-line','Attraction','lg','Viator',4.4,36,4,null,null,'Timed entry|Panorama deck'],
+ ['a15','Süleymaniye Mosque tour','Walking tour','','GetYourGuide',4.7,26,3,null,null,'1.5 hr|Local guide|Modest-dress guidance'],
+ ['a16','Asian-side street-food tour','Food tour','lt','Viator',4.8,62,6,84,'Halal tastings','4 hr · Kadıköy|Tastings|Guide'],
+ ['a17','Istanbul photography tour','Walking tour','ls','GetYourGuide',4.6,70,6,null,null,'3 hr|Pro photographer|Old city'],
+ ['a18','Ottoman calligraphy workshop','Workshop','','Direct',4.7,55,0,null,null,'2 hr · hands-on|Materials included'],
+ ['a19','Bosphorus kayak experience','Outdoor','ls','Viator',4.5,68,6,null,null,'2.5 hr|Gear included|Guide'],
+ ['a20','Maiden’s Tower visit','Attraction','lg','GetYourGuide',4.4,38,4,null,null,'Ferry + entry|Sea views'],
+ ['a21','Çamlıca Hill panorama tour','Sightseeing','lt','Viator',4.5,44,5,null,null,'Half day|Hotel pickup|Guide'],
+ ['a22','Theodosian Walls bike tour','Outdoor','','GetYourGuide',4.6,58,5,null,null,'3 hr|Bike included|Guide'],
+ ['a23','Sunset rooftop tea','Experience','ls','Direct',4.7,24,0,90,'Alcohol-free','1 hr|Old-city view|Turkish tea'],
+ ['a24','Ottoman dinner & folklore','Show','lt','Viator',4.5,78,6,80,'Alcohol-free option','3 hr · dinner|Folk dance|Hotel pickup']
+].map(normAct);
+
+var CARS=[
+ ['c1','Fiat Egea','Economy · 5-seat','','Rentalcars',4.4,29,42,28,'Free cancellation|A/C|Unlimited km'],
+ ['c2','Renault Clio','Economy · 5-seat','lt','Discover Cars',4.3,32,40,24,'Free cancellation|A/C|Manual'],
+ ['c3','Volkswagen Golf','Compact · 5-seat','','Sixt',4.6,41,48,30,'Free cancellation|A/C|Automatic'],
+ ['c4','Toyota Corolla','Compact · 5-seat','ls','Hertz',4.5,44,46,34,'A/C|Automatic|Unlimited km'],
+ ['c5','Hyundai Tucson','SUV · 5-seat','lg','Avis',4.5,58,54,38,'A/C|Automatic|Roof rails'],
+ ['c6','Peugeot 308','Compact · 5-seat','lt','Europcar',4.4,39,44,28,'Free cancellation|A/C|Diesel'],
+ ['c7','Škoda Octavia','Standard · 5-seat','','Rentalcars',4.5,46,48,30,'A/C|Automatic|Large boot'],
+ ['c8','Nissan Qashqai','SUV · 5-seat','ls','Discover Cars',4.5,55,52,36,'A/C|Automatic|Unlimited km'],
+ ['c9','Kia Sportage','SUV · 5-seat','lg','Sixt',4.6,57,54,38,'Free cancellation|A/C|Automatic'],
+ ['c10','Ford Focus','Compact · 5-seat','','Hertz',4.3,37,44,28,'A/C|Manual|Unlimited km'],
+ ['c11','Citroën C3','Economy · 5-seat','lt','Europcar',4.2,30,40,24,'A/C|Manual|Free cancellation'],
+ ['c12','Opel Astra','Compact · 5-seat','','Rentalcars',4.4,38,44,28,'A/C|Automatic|Unlimited km'],
+ ['c13','Renault Mégane','Standard · 5-seat','ls','Discover Cars',4.4,42,46,30,'A/C|Automatic|Large boot'],
+ ['c14','Dacia Duster','SUV · 5-seat','lt','Avis',4.3,45,50,32,'A/C|Manual|Unlimited km'],
+ ['c15','Volkswagen Passat','Standard · 5-seat','','Sixt',4.6,52,50,34,'A/C|Automatic|Comfort'],
+ ['c16','Mercedes C-Class','Premium · 5-seat','ln','Sixt',4.7,86,64,46,'Free cancellation|A/C|Automatic'],
+ ['c17','BMW 3 Series','Premium · 5-seat','ln','Avis',4.7,89,66,48,'A/C|Automatic|Leather'],
+ ['c18','Audi A4','Premium · 5-seat','ln','Hertz',4.6,84,62,44,'A/C|Automatic|Comfort'],
+ ['c19','Toyota RAV4','SUV · 5-seat','lg','Rentalcars',4.6,62,54,38,'A/C|Automatic|Hybrid'],
+ ['c20','Range Rover Evoque','Premium SUV · 5-seat','ln','Sixt',4.7,124,72,52,'A/C|Automatic|Leather'],
+ ['c21','Tesla Model 3','Electric · 5-seat','ls','Discover Cars',4.7,98,60,42,'Automatic|Electric|Autopilot'],
+ ['c22','Mini Cooper','Compact · 4-seat','lt','Europcar',4.4,48,46,30,'A/C|Automatic|Free cancellation'],
+ ['c23','Fiat 500','Mini · 4-seat','','Rentalcars',4.2,26,38,22,'A/C|Manual|City car'],
+ ['c24','Mercedes Vito','Van · 8-seat','lg','Sixt',4.5,112,70,50,'A/C|Automatic|8 seats']
+].map(normCar);
+
+/* ---------- State ---------- */
+var tabState='flights';
+var sortState='total';
+var showAll=true;
+var selected=[];
+var halalMode=false;
+var expandedAll=false;
+var DEFAULT_SHOW=7;
+var reduceMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function dataFor(tab){return tab==='flights'?FLIGHTS:tab==='hotels'?HOTELS:tab==='cars'?CARS:ACTS;}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+/* ---------- Halal Mode (D-014 — OFF by default) ---------- */
+var VEC={};try{VEC=JSON.parse(localStorage.getItem('travellyai-onboarding'))||{};}catch(e){}
+halalMode=!!VEC.halal_mode;
+function setHalalMode(on,persist){
+  halalMode=on;
+  document.body.classList.toggle('halal-mode',on);
+  var b=document.getElementById('halalToggle');if(b)b.setAttribute('aria-pressed',on?'true':'false');
+  if(persist){VEC.halal_mode=on;try{localStorage.setItem('travellyai-onboarding',JSON.stringify(VEC));}catch(e){}}
+  var hcsOpt=document.getElementById('sortHcsOpt');
+  if(hcsOpt)hcsOpt.style.display=(on&&(tabState==='hotels'||tabState==='acts'))?'':'none';
+  if(!on && sortState==='hcs'){setSort('total');}
+  render();
+}
+document.getElementById('halalToggle').addEventListener('click',function(){setHalalMode(!halalMode,true);});
+
+/* ---------- Sort dropdown ---------- */
+var sortSelect=document.getElementById('sortSelect');
+var sortTrigger=document.getElementById('sortTrigger');
+sortTrigger.addEventListener('click',function(e){
+  e.stopPropagation();
+  var open=sortSelect.classList.toggle('open');
+  sortTrigger.setAttribute('aria-expanded',open?'true':'false');
+});
+document.addEventListener('click',function(){sortSelect.classList.remove('open');sortTrigger.setAttribute('aria-expanded','false');});
+document.getElementById('sortMenu').addEventListener('click',function(e){
+  var opt=e.target.closest('.sort-opt');if(!opt)return;
+  setSort(opt.dataset.sort);
+  sortSelect.classList.remove('open');
+  render();
+});
+function setSort(key){
+  sortState=key;
+  var labels={total:'True total cost',meta:(tabState==='flights'?'Fastest':'Top rated'),rating:'Top rated',hcs:'Halal score'};
+  document.getElementById('sortLabel').textContent=labels[key]||'True total cost';
+  document.querySelectorAll('#sortMenu .sort-opt').forEach(function(o){o.classList.toggle('on',o.dataset.sort===key);});
+}
+
+/* ---------- Affiliate toggle ---------- */
+var affTrack=document.getElementById('affTrack');
+function toggleAff(){
+  showAll=!showAll;
+  affTrack.classList.toggle('off',!showAll);
+  affTrack.setAttribute('aria-checked',showAll?'true':'false');
+  render();
+}
+affTrack.addEventListener('click',toggleAff);
+affTrack.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleAff();}});
+
+/* ---------- Tabs ---------- */
+var TAB_BTN={flights:'tabFlights',hotels:'tabHotels',acts:'tabActs',cars:'tabCars'};
+function hasHcsCat(tab){return tab==='hotels'||tab==='acts';}
+Object.keys(TAB_BTN).forEach(function(t){
+  document.getElementById(TAB_BTN[t]).addEventListener('click',function(){switchTab(t);});
+});
+function switchTab(tab){
+  tabState=tab;selected=[];expandedAll=false;
+  Object.keys(TAB_BTN).forEach(function(t){
+    var el=document.getElementById(TAB_BTN[t]);
+    el.classList.toggle('on',t===tab);
+    el.setAttribute('aria-selected',t===tab?'true':'false');
+  });
+  // "meta" sort label depends on category
+  var metaOpt=document.getElementById('sortMetaOpt');
+  if(metaOpt)metaOpt.firstChild.textContent=(tab==='flights'?'Fastest ':'Top rated ');
+  if(tab!=='flights'&&sortState==='meta')setSort('rating');
+  if(sortState==='hcs'&&(!hasHcsCat(tab)||!halalMode))setSort('total');
+  else setSort(sortState);
+  var hcsOpt=document.getElementById('sortHcsOpt');
+  if(hcsOpt)hcsOpt.style.display=(halalMode&&hasHcsCat(tab))?'':'none';
+  render();updateTray();
+}
+
+/* ---------- Sort ---------- */
+function sortedItems(items){
+  var list=items.slice();
+  list.sort(function(a,b){
+    if(!a.available&&b.available)return 1;
+    if(a.available&&!b.available)return -1;
+    if(sortState==='total')return (a.total||Infinity)-(b.total||Infinity);
+    if(sortState==='meta'){
+      if(tabState==='flights')return (a.durMin||9999)-(b.durMin||9999);
+      return (b.rating||0)-(a.rating||0);
+    }
+    if(sortState==='rating')return (b.rating||0)-(a.rating||0);
+    if(sortState==='hcs')return (b.hcsScore||0)-(a.hcsScore||0);
+    return 0;
+  });
+  return list;
+}
+
+/* ---------- shared bits ---------- */
+function affChip(item){
+  return item.affiliate
+    ?'<span class="aff-tag"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Affiliate</span>'
+    :'<span class="non-aff-tag">Non-affiliate</span>';
+}
+function hcsChip(item){
+  if(!halalMode)return '';
+  if(item.hcsScore===null||item.hcsScore===undefined)
+    return '<span class="hcs neutral"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Not yet scored</span>';
+  var mid=item.hcsScore<88?' mid':'';
+  return '<span class="hcs'+mid+'"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>'+esc(item.hcsLabel)+' <span class="score">'+item.hcsScore+'</span></span>';
+}
+function selBtn(item){
+  var isSel=selected.indexOf(item.id)>-1;
+  var chk=isSel?'<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>':'';
+  return '<button class="cmp-sel-btn'+(isSel?' sel':'')+'" data-id="'+item.id+'" aria-pressed="'+isSel+'" aria-label="'+(isSel?'Deselect':'Select')+' '+esc(item.name)+' for comparison"><span class="sel-box" aria-hidden="true">'+chk+'</span>'+(isSel?'Selected':'Compare')+'</button>';
+}
+function viewBtn(item){
+  var cls=item.affiliate?'prov-view':'prov-view outline';
+  var ico=item.affiliate
+    ?'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>'
+    :'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+  return '<button class="'+cls+'" data-id="'+item.id+'" aria-label="'+(item.affiliate?'View deal':'Visit site')+' for '+esc(item.name)+'">'+(item.affiliate?'View deal':'Visit site')+ico+'</button>';
+}
+function xrayMarkup(item){
+  var total=item.total;
+  var segs=item.breakdown.filter(function(r){return r.v>0;}).map(function(r){
+    var pct=Math.max(2,Math.round(r.v/total*100));
+    return '<span class="xray-seg s-'+r.seg+'" style="width:'+pct+'%"></span>';
+  }).join('');
+  var rows=item.breakdown.map(function(r){
+    return '<div class="xray-row"><span class="xray-k"><span class="xray-swatch s-'+r.seg+'"></span>'+esc(r.k)+'</span><span class="xray-v'+(r.v===0?' zero':'')+'">'+usd(r.v)+' <span class="cad">'+cad(r.v)+'</span></span></div>';
+  }).join('');
+  var fees=item.breakdown.slice(1).reduce(function(s,r){return s+r.v;},0);
+  return '<div class="xray-bar" aria-hidden="true">'+segs+'</div>'+rows+
+    '<div class="xray-total"><span class="xray-k">True total</span><span class="xray-v">'+usd(total)+' <span class="cad">'+cad(total)+' CAD</span></span></div>'+
+    '<div class="xray-note"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Headline was '+esc(item.headline)+' — we surfaced <span class="fee">'+usd(fees)+' · '+cad(fees)+' in fees</span> the checkout would add later. Example data, not a live quote.</div>';
+}
+
+/* ---------- Render: FLIGHT ROW ---------- */
+function flightRow(item,rank,isBest){
+  var row=document.createElement('div');
+  row.className='flt-row reveal'+(isBest?' best':'');
+  row.id='card-'+item.id;
+  if(!item.available){
+    row.innerHTML='<div class="unavail-body"><div class="unavail-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div><div class="unavail-text"><div class="unavail-name">'+esc(item.name)+'</div><div class="unavail-note">'+esc(item.unavailNote)+'</div></div><span class="non-aff-tag">Price unavailable</span></div>';
+    return row;
+  }
+  var bestTag=isBest?'<span class="best-value"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>Best value</span>':'';
+  var saveHtml=item.was?'<div class="flt-was mono">'+usd(item.was)+'</div><div class="flt-save">Save '+usd(item.was-item.total)+' · '+cad(item.was-item.total)+'</div>':'';
+  row.innerHTML=
+    '<div class="flt-grid" data-id="'+item.id+'" role="button" tabindex="0" aria-expanded="false" aria-label="Toggle cost breakdown for '+esc(item.name)+'">'+
+      '<div class="flt-air">'+
+        '<span class="flt-logo '+item.logoClass+'" aria-hidden="true">'+esc(item.logoChar)+'</span>'+
+        '<div class="flt-air-info"><div class="flt-air-name"><b>'+esc(item.name)+'</b>'+bestTag+'</div><div class="flt-air-sub">'+esc(item.sub)+'</div></div>'+
+      '</div>'+
+      '<div class="flt-depart"><div class="t mono">'+esc(item.depart)+'</div><div class="s">'+esc(item.departSub)+'</div></div>'+
+      '<div class="flt-dur"><div class="t mono">'+esc(item.dur)+'</div><span class="flt-stop-chip'+(item.direct?' direct':'')+'">'+esc(item.stops)+'</span></div>'+
+      '<div class="flt-src"><span style="display:flex;align-items:center;gap:7px"><span class="src-dot" style="background:'+item.src+'"></span>'+esc(item.provider)+'</span>'+affChip(item)+'</div>'+
+      '<div class="flt-rate"><div class="t mono"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.6 6 20.4l1.4-6.8L2.3 9l6.9-.7z"/></svg>'+item.rating.toFixed(1)+'</div><div class="s">'+esc(item.reviews)+' reviews</div></div>'+
+      '<div class="flt-price"><div class="flt-total mono">'+usd(item.total)+'</div><div class="flt-total-cad mono">'+cad(item.total)+' CAD</div>'+saveHtml+'</div>'+
+    '</div>'+
+    '<div class="flt-xray"><div class="flt-xray-inner">'+xrayMarkup(item)+
+      '<div class="flt-actions">'+viewBtn(item)+selBtn(item)+hcsChip(item)+'</div>'+
+    '</div></div>';
+  wireExpand(row,row.querySelector('.flt-grid'));
+  wireRowButtons(row,item);
+  return row;
+}
+
+/* ---------- Render: HOTEL / ACTIVITY CARD ---------- */
+function provCard(item,rank,isBest){
+  var card=document.createElement('div');
+  card.className='prov-card glass reveal';
+  card.id='card-'+item.id;
+  if(!item.available)card.className+=' unavailable';
+  if(isBest)card.className+=' best';
+  if(selected.indexOf(item.id)>-1)card.className+=' selected';
+
+  if(!item.available){
+    card.innerHTML='<div class="unavail-body"><div class="unavail-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div><div class="unavail-text"><div class="unavail-name">'+esc(item.name)+'</div><div class="unavail-note">'+esc(item.unavailNote)+'</div></div><span class="non-aff-tag">Price unavailable</span></div>';
+    return card;
+  }
+
+  var unit=item.unit||'per person';
+  var bestFlag=isBest?'<span class="best-total-flag"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.6 6 20.4l1.4-6.8L2.3 9l6.9-.7z"/></svg>Best total</span>':'';
+  var tagsHtml=item.tags.map(function(t){return '<span class="prov-tag">'+esc(t)+'</span>';}).join('');
+  var feeHtml=item.fees>0?' · <span class="fee">+'+usd(item.fees)+' fees</span>':' · <span style="color:var(--pos)">no extra fees</span>';
+
+  card.innerHTML=
+    bestFlag+
+    '<div class="prov-body">'+
+      '<span class="prov-logo '+item.logoClass+'" aria-hidden="true">'+esc(item.logoChar)+'</span>'+
+      '<div class="prov-info">'+
+        '<div class="prov-src"><span class="src-dot" style="background:'+item.src+'"></span>'+esc(item.provider).toUpperCase()+'</div>'+
+        '<div class="prov-name-row"><span class="prov-name">'+esc(item.name)+'</span>'+affChip(item)+hcsChip(item)+'</div>'+
+        '<div class="prov-meta">'+esc(item.sub)+' <span class="sep" style="width:3px;height:3px;border-radius:50%;background:var(--ink-faint)"></span> <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.6 6 20.4l1.4-6.8L2.3 9l6.9-.7z"/></svg> <span class="mono">'+item.rating.toFixed(1)+'</span></div>'+
+        '<div class="prov-tags">'+tagsHtml+'</div>'+
+      '</div>'+
+      '<div class="prov-price">'+
+        '<div class="prov-total mono">'+usd(item.total)+'</div>'+
+        '<div class="prov-total-cad mono">'+cad(item.total)+' CAD</div>'+
+        '<div class="prov-total-lbl">True total · '+unit+'</div>'+
+        '<div class="prov-headline mono">'+esc(item.headline)+feeHtml+'</div>'+
+        '<div class="prov-cta-wrap">'+viewBtn(item)+selBtn(item)+'</div>'+
+      '</div>'+
+    '</div>'+
+    '<button class="xray-toggle" data-id="'+item.id+'" aria-expanded="false" aria-label="See how the total cost is calculated for '+esc(item.name)+'">'+
+      '<svg class="eye" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>'+
+      'See the total cost breakdown'+
+      '<svg class="xray-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'+
+    '</button>'+
+    '<div class="xray-panel" aria-hidden="true"><div class="xray-inner">'+xrayMarkup(item)+'</div></div>';
+
+  wireExpand(card,card.querySelector('.xray-toggle'));
+  wireRowButtons(card,item);
+  return card;
+}
+
+/* ---------- Wiring ---------- */
+function wireExpand(host,trigger){
+  function toggle(){
+    var expanded=host.classList.toggle('expanded');
+    trigger.setAttribute('aria-expanded',expanded?'true':'false');
+    var panel=host.querySelector('.xray-panel,.flt-xray');
+    if(panel)panel.setAttribute('aria-hidden',expanded?'false':'true');
+  }
+  trigger.addEventListener('click',function(e){
+    // don't toggle when an inner button was clicked
+    if(e.target.closest('.prov-view,.cmp-sel-btn'))return;
+    toggle();
+  });
+  if(trigger.getAttribute('role')==='button'){
+    trigger.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+  }
+}
+function wireRowButtons(host,item){
+  var sel=host.querySelector('.cmp-sel-btn');
+  if(sel)sel.addEventListener('click',function(e){
+    e.stopPropagation();
+    var idx=selected.indexOf(item.id);
+    if(idx>-1)selected.splice(idx,1);
+    else{if(selected.length>=3)selected.shift();selected.push(item.id);}
+    render();updateTray();
+  });
+  var view=host.querySelector('.prov-view');
+  if(view)view.addEventListener('click',function(e){e.stopPropagation();/* affiliate deep-link build → T04 in v1.x */});
+}
+
+/* ---------- Render list ---------- */
+function render(){
+  var list=document.getElementById('cmpList');
+  list.innerHTML='';
+  var items=dataFor(tabState);
+  var filtered=showAll?items:items.filter(function(i){return i.affiliate;});
+
+  // counts (affiliate-filtered)
+  function cnt(arr){return (showAll?arr:arr.filter(function(i){return i.affiliate;})).length;}
+  document.getElementById('flightCount').textContent=cnt(FLIGHTS);
+  document.getElementById('hotelCount').textContent=cnt(HOTELS);
+  document.getElementById('actCount').textContent=cnt(ACTS);
+  document.getElementById('carCount').textContent=cnt(CARS);
+
+  var sorted=sortedItems(filtered);
+  var minTotal=Infinity;
+  sorted.forEach(function(i){if(i.available&&i.total!=null&&i.total<minTotal)minTotal=i.total;});
+
+  // 7 by default; "View all N results" reveals the rest
+  var visible=expandedAll?sorted:sorted.slice(0,DEFAULT_SHOW);
+  var i=0;
+  if(tabState==='flights'){
+    var table=document.createElement('div');
+    table.className='flt-table glass reveal';
+    table.innerHTML='<div class="flt-head"><span>Airline</span><span>Depart</span><span>Duration</span><span>Source</span><span>Rating</span><span class="ta-r">Total · 2 pax</span></div>';
+    visible.forEach(function(item){
+      var isBest=item.available&&item.total===minTotal;
+      var row=flightRow(item,0,isBest);
+      if(!reduceMotion)row.style.transitionDelay=(i++*0.03)+'s';
+      table.appendChild(row);
+    });
+    list.appendChild(table);
+  } else {
+    visible.forEach(function(item){
+      var isBest=item.available&&item.total===minTotal;
+      var card=provCard(item,0,isBest);
+      if(!reduceMotion)card.style.transitionDelay=(i++*0.04)+'s';
+      list.appendChild(card);
+    });
+  }
+
+  if(filtered.length===0){
+    list.innerHTML='<div style="text-align:center;padding:40px 20px;font-size:13px;color:var(--ink-muted);">No results match your filters — toggle to show all options.</div>';
+  }
+
+  updateExpandUI(sorted.length);
+  setTimeout(function(){list.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});},30);
+}
+
+/* ---------- Expand / View all ---------- */
+function updateExpandUI(count){
+  var wrap=document.getElementById('expandWrap');
+  if(!wrap)return;
+  if(count<=DEFAULT_SHOW){wrap.innerHTML='';syncViewAll(count);return;}
+  var chev=expandedAll?'<path d="M18 15l-6-6-6 6"/>':'<path d="M6 9l6 6 6-6"/>';
+  var label=expandedAll?('Show top '+DEFAULT_SHOW+' only'):('View all '+count+' results');
+  wrap.innerHTML='<button class="cmp-expand" id="expandBtn" aria-expanded="'+expandedAll+'">'+label+
+    '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+chev+'</svg></button>';
+  document.getElementById('expandBtn').addEventListener('click',toggleExpand);
+  syncViewAll(count);
+}
+function syncViewAll(count){
+  var v=document.getElementById('viewAll');if(!v)return;
+  v.firstChild.textContent=(count<=DEFAULT_SHOW)?(count+' results compared '):(expandedAll?'Show top '+DEFAULT_SHOW+' only ':'View all '+count+' results ');
+}
+function toggleExpand(){
+  expandedAll=!expandedAll;
+  render();
+  if(!expandedAll){var el=document.getElementById('cmpList');if(el)window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-90),behavior:reduceMotion?'auto':'smooth'});}
+}
+
+/* ---------- Compare tray ---------- */
+var tray=document.getElementById('cmpTray');
+var matrix=document.getElementById('cmpMatrix');
+function findById(id){return FLIGHTS.concat(HOTELS,ACTS,CARS).find(function(i){return i.id===id;})||null;}
+function updateTray(){
+  if(selected.length<2){tray.classList.remove('visible');tray.setAttribute('aria-hidden','true');return;}
+  tray.classList.add('visible');tray.setAttribute('aria-hidden','false');
+  document.getElementById('cmpTrayTitle').lastChild.textContent='Comparing '+selected.length+' options';
+  var minTotal=Math.min.apply(null,selected.map(function(id){var i=findById(id);return i&&i.total?i.total:Infinity;}));
+  matrix.innerHTML=selected.map(function(id){
+    var item=findById(id);if(!item)return '';
+    var win=item.total===minTotal;
+    var rows='';
+    if(tabState==='flights'){
+      rows+='<div class="cmp-mrow"><span class="cmp-mlbl">Duration</span><span class="cmp-mval">'+esc(item.dur)+'</span></div>';
+      rows+='<div class="cmp-mrow"><span class="cmp-mlbl">Stops</span><span class="cmp-mval txt">'+esc(item.stops)+'</span></div>';
+    }else{
+      rows+='<div class="cmp-mrow"><span class="cmp-mlbl">Headline</span><span class="cmp-mval">'+esc(item.headline)+'</span></div>';
+      if(halalMode&&item.hcsScore)rows+='<div class="cmp-mrow"><span class="cmp-mlbl">Halal</span><span class="cmp-mval">'+item.hcsScore+'</span></div>';
+    }
+    rows+='<div class="cmp-mrow"><span class="cmp-mlbl">Rating</span><span class="cmp-mval">★ '+item.rating.toFixed(1)+'</span></div>';
+    rows+='<div class="cmp-mrow"><span class="cmp-mlbl">Total (USD)</span><span class="cmp-mval'+(win?' winner':'')+'">'+usd(item.total)+'</span></div>';
+    rows+='<div class="cmp-mrow"><span class="cmp-mlbl">Total (CAD)</span><span class="cmp-mval'+(win?' winner':'')+'">'+cad(item.total)+'</span></div>';
+    rows+='<div class="cmp-mrow"><span class="cmp-mlbl">Via</span><span class="cmp-mval txt">'+esc(item.provider)+(item.affiliate?' · affiliate':'')+'</span></div>';
+    return '<div class="cmp-col'+(win?' win':'')+'"><button class="cmp-col-x" data-id="'+item.id+'" aria-label="Remove '+esc(item.name)+'">&times;</button><div class="cmp-col-name">'+esc(item.name)+'</div>'+rows+'<div class="cmp-col-cta"><a href="#" aria-label="View deal for '+esc(item.name)+'">'+(item.affiliate?'View deal':'Visit site')+' <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>';
+  }).join('');
+  matrix.querySelectorAll('.cmp-col-x').forEach(function(x){
+    x.addEventListener('click',function(){
+      var idx=selected.indexOf(this.dataset.id);if(idx>-1)selected.splice(idx,1);
+      render();updateTray();
+    });
+  });
+}
+document.getElementById('cmpTrayClear').addEventListener('click',function(){selected=[];render();updateTray();});
+
+/* ---------- Reveal ---------- */
+(function(){
+  document.documentElement.classList.add('js-ready');
+  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight&&r.bottom>0)el.classList.add('in');else ro.observe(el);});
+  window.addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});},200);});
+})();
+
+/* ---------- Init ---------- */
+(function(){var va=document.getElementById('viewAll');if(va)va.addEventListener('click',function(e){e.preventDefault();toggleExpand();});})();
+setHalalMode(halalMode,false);
+</script>
+</body>
+</html>

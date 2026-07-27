@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trust Center · How TravellyAi really works · TravellyAi</title>
+<meta name="description" content="Transparency isn't a footnote — it's the product. How TravellyAi ranks options (true total cost, never commission), how the AI is used (confidence + provenance, and what it never makes up), and how your data is handled. No hidden fees, no fake urgency.">
+
+<!-- First-paint theme (no flash) — shared ecosystem key -->
+<script>
+(function(){try{var t=localStorage.getItem('islamicinfo-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   TravellyAi — Trust Center hub (trust-center.html · T20)
+   Visual DNA from TRAVELLYAI_DESIGN.md · 3 fonts only.
+   Teal #00696E + gold #C5A059 · 0.5px hairlines · no shimmer.
+   Public policy hub → affiliates · ai-policy · privacy.
+   Transparency as product: true total cost (never commission),
+   AI confidence + provenance + never-fabricated gates, data
+   minimization. No dark patterns. Honest urgency only (D-001).
+   ============================================================ */
+:root{
+  --teal-50:#F0FAFB;--teal-100:#C8EEF1;--teal-200:#8DD8DE;--teal-300:#6AD7DE;--teal-400:#3FBFC7;--teal-500:#2CA4AB;--teal-600:#0297A1;--teal-700:#00696E;--teal-800:#004E55;--teal-900:#0A3A3D;--teal-950:#062628;
+  --gold-200:#EFD48A;--gold-300:#E5C570;--gold-400:#D9B358;--gold-500:#C5A059;--gold-700:#9A7C3F;
+  --terra-400:#D89A6E;--terra-500:#C77F4E;--terra-700:#9A5D34;
+  --sage-400:#9BBBA9;--sage-500:#7DA08A;--sage-700:#557060;
+  --ink-primary:#0F2A2C;--ink-body:#243738;--ink-muted:#6D797A;--ink-subtle:#9DA8A9;--ink-faint:#BCC9C9;
+  --surface:#F4F7F7;--surface-card:#FAFBFB;--pos:#22C55E;--neg:#EF6B6B;--warn:#F59E0B;
+  --font-display:'Cormorant Garamond',Georgia,serif;
+  --font-body:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --ease-reverent:cubic-bezier(.22,1,.36,1);--ease-premium:cubic-bezier(.25,.46,.45,.94);
+  --r-sm:10px;--r-md:14px;--r-lg:18px;--r-xl:24px;--r-full:9999px;
+}
+[data-theme="dark"]{
+  --bg-base:#04090A;--glass-bg:rgba(8,22,24,.82);--glass-border:rgba(0,150,160,.22);--glass-hi:rgba(255,255,255,.06);
+  --surface:#04090A;--surface-card:#0C1A1C;
+  --ink-primary:#EDF6F6;--ink-body:#B8D0D0;--ink-muted:#7A9E9F;--ink-subtle:#5E8082;--ink-faint:#162022;
+  --teal-700:#1A9AA1;--teal-500:#5BC1C7;--teal-300:#88E0E5;--gold-300:#E5C570;--gold-400:#D9B358;--gold-500:#C5A059;
+  --line:rgba(0,105,110,.20);--neg:#F2918E;
+}
+[data-theme="light"]{
+  --bg-base:#EBF4F4;--glass-bg:rgba(255,255,255,.86);--glass-border:rgba(0,105,110,.20);--glass-hi:rgba(255,255,255,.95);
+  --surface:#EBF4F4;--surface-card:#FFFFFF;
+  --ink-primary:#071A1B;--ink-body:#173032;--ink-muted:#3A5C5E;--ink-subtle:#5E8082;--ink-faint:#B0CED0;
+  --line:rgba(0,105,110,.16);--neg:#C0392B;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:var(--bg-base);color:var(--ink-body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;}
+a{color:inherit;text-decoration:none;}
+.mono{font-family:var(--font-mono);font-feature-settings:"tnum" 1;}
+
+/* Atmosphere */
+.bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.bg-canvas::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 75% 60% at 5% 5%,rgba(0,105,110,.26),transparent 52%),radial-gradient(ellipse 60% 55% at 95% 5%,rgba(197,160,89,.15),transparent 48%),radial-gradient(ellipse 70% 60% at 50% 100%,rgba(0,105,110,.18),transparent 52%);}
+[data-theme="light"] .bg-canvas::before{background:radial-gradient(ellipse 75% 60% at 5% 5%,rgba(0,105,110,.13),transparent 52%),radial-gradient(ellipse 60% 55% at 95% 5%,rgba(155,124,63,.1),transparent 48%);}
+.bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,105,110,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,105,110,.05) 1px,transparent 1px);background-size:48px 48px;animation:gridDrift 60s linear infinite;}
+[data-theme="light"] .bg-grid{background-image:linear-gradient(rgba(0,105,110,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,105,110,.07) 1px,transparent 1px);}
+@keyframes gridDrift{0%{transform:translate(0,0);}100%{transform:translate(48px,48px);}}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);animation:orbFloat var(--dur,18s) ease-in-out infinite var(--del,0s);}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(var(--tx,20px),var(--ty,-30px)) scale(1.05);}66%{transform:translate(calc(var(--tx,20px)*-.6),var(--ty,-30px)) scale(.95);}}
+.orb-1{width:520px;height:520px;top:-12%;left:-8%;background:radial-gradient(circle,rgba(0,105,110,.16),transparent 70%);--dur:22s;--tx:30px;--ty:-40px;}
+.orb-2{width:420px;height:420px;top:12%;right:-6%;background:radial-gradient(circle,rgba(197,160,89,.12),transparent 70%);--dur:28s;--del:-8s;--tx:-20px;--ty:30px;}
+.orb-3{width:360px;height:360px;bottom:6%;left:34%;background:radial-gradient(circle,rgba(26,154,161,.1),transparent 70%);--dur:20s;--del:-14s;--tx:40px;--ty:-20px;}
+
+/* Layout */
+.shell{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;}
+.container{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px);width:100%;}
+
+/* Header */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:500;background:rgba(4,9,10,.88);backdrop-filter:blur(28px) saturate(1.8);border-bottom:.5px solid rgba(0,150,160,.18);transition:background .4s,box-shadow .4s;}
+[data-theme="light"] .site-header{background:rgba(235,244,244,.92);border-bottom-color:rgba(0,105,110,.12);}
+.site-header.scrolled{box-shadow:0 2px 24px rgba(0,42,44,.28);}
+.header-inner{display:flex;align-items:center;height:64px;gap:18px;}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--font-display);font-size:21px;font-weight:600;flex-shrink:0;}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#00696E,#1A9AA1);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 2px 8px rgba(0,105,110,.4);}
+.logo-mark::after{content:'';position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--gold-400);border:1.5px solid var(--bg-base);}
+.brand-name{color:var(--teal-300);}[data-theme="light"] .brand-name{color:var(--teal-700);}
+.brand-ai{color:var(--gold-400);font-style:italic;}
+.main-nav{display:flex;align-items:center;gap:26px;margin-left:14px;}
+.nav-link{position:relative;font-size:13px;font-weight:500;color:var(--ink-muted);transition:color .25s var(--ease-premium);padding:6px 0;}
+.nav-link:hover{color:var(--ink-primary);}
+.nav-link.active{color:var(--teal-300);font-weight:600;}
+[data-theme="light"] .nav-link.active{color:var(--teal-700);}
+.nav-link.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1.5px;background:var(--gold-500);border-radius:2px;}
+.nav-link.has-badge::after{content:'New';position:absolute;top:-8px;right:-26px;font-size:7.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-300);background:rgba(197,160,89,.15);border:.5px solid rgba(197,160,89,.3);padding:1px 5px;border-radius:var(--r-full);}
+.nav-actions{display:flex;align-items:center;gap:10px;margin-left:auto;}
+.theme-toggle{width:34px;height:34px;border-radius:var(--r-full);display:flex;align-items:center;justify-content:center;background:rgba(0,105,110,.1);border:.5px solid var(--line);color:var(--teal-300);cursor:pointer;transition:transform .25s var(--ease-premium),background .25s;}
+[data-theme="light"] .theme-toggle{color:var(--teal-700);}
+.theme-toggle:hover{transform:translateY(-1px) rotate(-8deg);background:rgba(0,105,110,.18);}
+.hamburger{display:none;width:38px;height:38px;border-radius:var(--r-sm);background:rgba(0,105,110,.1);border:.5px solid var(--line);color:var(--teal-300);cursor:pointer;align-items:center;justify-content:center;}
+[data-theme="light"] .hamburger{color:var(--teal-700);}
+
+/* Buttons */
+.btn-primary{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:var(--r-md);background:linear-gradient(135deg,#1A9AA1,#006E74);color:#fff;font-family:var(--font-body);font-size:14px;font-weight:600;border:none;cursor:pointer;box-shadow:0 4px 20px rgba(0,105,110,.45),0 1px 0 rgba(255,255,255,.15) inset;transition:all .3s var(--ease-reverent);position:relative;overflow:hidden;}
+.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.16),transparent);opacity:0;transition:opacity .25s;}
+.btn-primary:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 12px 36px rgba(0,105,110,.62),0 0 0 1px rgba(88,193,199,.3);}
+.btn-primary:hover::before{opacity:1;}
+.btn-ghost{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:var(--r-md);background:transparent;color:var(--teal-300);font-family:var(--font-body);font-size:14px;font-weight:600;border:.5px solid rgba(88,193,199,.35);cursor:pointer;transition:all .3s var(--ease-reverent);}
+.btn-ghost:hover{background:rgba(0,105,110,.12);border-color:rgba(88,193,199,.6);transform:translateY(-1px);}
+[data-theme="light"] .btn-ghost{color:var(--teal-700);border-color:rgba(0,105,110,.3);}
+.btn-sm{padding:9px 18px;font-size:12.5px;border-radius:var(--r-sm);}
+.btn-block{justify-content:center;width:100%;}
+
+/* Eyebrow + headings */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--teal-300);background:rgba(26,154,161,.12);border:.5px solid rgba(26,154,161,.28);padding:6px 16px;border-radius:var(--r-full);}
+[data-theme="light"] .eyebrow{color:var(--teal-700);background:rgba(0,105,110,.08);border-color:rgba(0,105,110,.2);}
+.eyebrow-dot{width:5px;height:5px;border-radius:50%;background:currentColor;animation:blink 2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+.h-section{font-family:var(--font-display);font-weight:500;font-size:clamp(28px,4vw,46px);line-height:1.06;letter-spacing:-.025em;color:var(--ink-primary);}
+.grad{font-style:italic;background:linear-gradient(125deg,var(--teal-300) 0%,var(--teal-500) 40%,var(--gold-400) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+[data-theme="light"] .grad{background:linear-gradient(125deg,var(--teal-700) 0%,var(--teal-500) 40%,var(--gold-700) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.glass{background:var(--glass-bg);backdrop-filter:blur(24px) saturate(1.5);border:.5px solid var(--glass-border);box-shadow:inset 0 1px 0 var(--glass-hi),0 8px 32px rgba(0,42,44,.3);}
+
+/* AI badge */
+.ai-badge{display:inline-flex;align-items:flex-start;gap:11px;padding:11px 15px;border-radius:var(--r-md);background:linear-gradient(145deg,rgba(0,105,110,.16),rgba(0,105,110,.05));border:.5px solid rgba(26,154,161,.25);}
+.ai-orb{width:26px;height:26px;border-radius:7px;flex-shrink:0;background:linear-gradient(135deg,var(--teal-700),var(--teal-500) 55%,var(--gold-500));display:flex;align-items:center;justify-content:center;box-shadow:0 3px 12px rgba(0,105,110,.45);}
+.ai-text{font-size:11.5px;line-height:1.5;color:var(--ink-body);}
+.ai-text b{color:var(--ink-primary);}
+.ai-conf{font-family:var(--font-mono);font-weight:600;color:var(--teal-300);}
+[data-theme="light"] .ai-conf{color:var(--teal-700);}
+
+/* Halal toggle (nav) */
+.halal-toggle{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:var(--r-full);border:.5px solid var(--line);background:rgba(0,105,110,.1);color:var(--ink-muted);font:600 11.5px/1 var(--font-body);cursor:pointer;white-space:nowrap;transition:color .25s,border-color .25s,background .25s;}
+.halal-toggle:hover{color:var(--ink-primary);border-color:rgba(197,160,89,.5);}
+.htg-track{position:relative;width:28px;height:16px;border-radius:999px;background:rgba(0,105,110,.2);border:.5px solid var(--line);transition:background .3s;}
+.htg-knob{position:absolute;top:1.5px;left:1.5px;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4);transition:transform .3s var(--ease-reverent);}
+.halal-toggle[aria-pressed="true"]{color:var(--gold-300);border-color:rgba(197,160,89,.5);background:rgba(197,160,89,.14);}
+[data-theme="light"] .halal-toggle[aria-pressed="true"]{color:var(--gold-700);}
+.halal-toggle[aria-pressed="true"] .htg-track{background:var(--gold-500);}
+.halal-toggle[aria-pressed="true"] .htg-knob{transform:translateX(12px);}
+.halal-toggle:focus-visible{outline:2px solid var(--gold-500);outline-offset:2px;}
+@media(max-width:600px){.halal-toggle .htg-label{display:none;}.halal-toggle{padding:0 9px;}}
+
+/* Footer */
+.footer{margin-top:auto;border-top:.5px solid var(--line);background:rgba(4,9,10,.5);padding:clamp(40px,5vw,60px) 0 26px;position:relative;z-index:1;}
+[data-theme="light"] .footer{background:rgba(235,244,244,.5);}
+.ft-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ft-copy{font-size:11.5px;color:var(--ink-subtle);}
+.ft-family{font-size:11px;color:var(--ink-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.ft-family a{color:var(--teal-300);}[data-theme="light"] .ft-family a{color:var(--teal-700);}
+.ft-links-row{display:flex;gap:18px;flex-wrap:wrap;}
+.ft-links-row a{font-size:12px;color:var(--ink-muted);transition:color .2s;}
+.ft-links-row a:hover{color:var(--teal-300);}
+[data-theme="light"] .ft-links-row a:hover{color:var(--teal-700);}
+
+/* Mobile bottom nav */
+.m-bottom{display:none;position:fixed;bottom:0;left:0;right:0;z-index:480;background:rgba(4,9,10,.92);backdrop-filter:blur(28px) saturate(1.6);border-top:.5px solid rgba(0,150,160,.18);padding:8px 10px calc(8px + env(safe-area-inset-bottom));}
+[data-theme="light"] .m-bottom{background:rgba(235,244,244,.94);border-top-color:rgba(0,105,110,.14);}
+.m-bottom-inner{display:flex;align-items:flex-end;justify-content:space-around;max-width:520px;margin:0 auto;}
+.m-item{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink-muted);font-size:9.5px;font-weight:600;min-width:48px;min-height:44px;justify-content:center;transition:color .2s;}
+.m-item svg{stroke-width:2;}
+.m-item.active{color:var(--teal-300);}[data-theme="light"] .m-item.active{color:var(--teal-700);}
+.m-fab{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--teal-700),var(--teal-500) 55%,var(--gold-500));display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 22px rgba(0,105,110,.55);margin-top:-22px;border:3px solid var(--bg-base);position:relative;}
+
+/* Mobile menu */
+.mobile-menu{position:fixed;inset:0;z-index:600;background:var(--bg-base);transform:translateX(100%);transition:transform .4s var(--ease-premium);display:flex;flex-direction:column;padding:24px;}
+.mobile-menu.open{transform:translateX(0);}
+.mm-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;}
+.mm-close{width:40px;height:40px;border-radius:var(--r-sm);background:rgba(0,105,110,.1);border:.5px solid var(--line);color:var(--teal-300);cursor:pointer;font-size:22px;display:flex;align-items:center;justify-content:center;}
+.mm-links{display:flex;flex-direction:column;gap:4px;}
+.mm-links a{font-family:var(--font-display);font-size:26px;font-weight:500;color:var(--ink-primary);padding:12px 0;border-bottom:.5px solid var(--line);}
+.mm-links a.active{color:var(--teal-300);}[data-theme="light"] .mm-links a.active{color:var(--teal-700);}
+.mm-actions{margin-top:auto;display:flex;flex-direction:column;gap:12px;}
+
+/* Reveal */
+.reveal{transition:opacity .65s var(--ease-reverent),transform .65s var(--ease-reverent);will-change:opacity,transform;}
+.js-ready .reveal{opacity:0;transform:translateY(20px);}
+.reveal.in{opacity:1!important;transform:none!important;}
+.reveal-d1{transition-delay:.08s;}.reveal-d2{transition-delay:.16s;}.reveal-d3{transition-delay:.24s;}
+
+:focus-visible{outline:2px solid var(--teal-500);outline-offset:2px;border-radius:4px;}
+
+@media(max-width:900px){
+  .main-nav{display:none;}
+  .nav-actions .btn-ghost,.nav-actions .btn-primary{display:none;}
+  .hamburger{display:flex;}
+  .m-bottom{display:block;}
+  .shell{padding-bottom:74px;}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important;}
+  .bg-grid,.orb{animation:none!important;}
+}
+
+/* ============================================================
+   SHARED TRUST COMPONENTS (hub + subpages)
+   ============================================================ */
+.tc-page{padding-top:96px;padding-bottom:clamp(56px,7vw,96px);}
+.tc-sec{margin-top:clamp(44px,6vw,72px);}
+
+/* Hero */
+.tc-hero{max-width:780px;}
+.tc-hero .eyebrow{margin-bottom:18px;}
+.tc-hero h1{margin-bottom:14px;}
+.tc-hero .lede{font-size:16px;color:var(--ink-muted);line-height:1.7;max-width:62ch;}
+.tc-hero .lede strong{color:var(--ink-body);}
+/* breadcrumb (subpages) */
+.crumb{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--ink-muted);margin-bottom:18px;}
+.crumb a{color:var(--teal-300);}[data-theme="light"] .crumb a{color:var(--teal-700);}
+.crumb svg{width:13px;height:13px;opacity:.6;}
+
+/* Geometric ornament (8-point khatam motif — single, decorative) */
+.khatam{position:absolute;top:78px;right:clamp(-40px,2vw,40px);width:240px;height:240px;opacity:.5;pointer-events:none;z-index:0;}
+.khatam svg{width:100%;height:100%;}
+@media(max-width:760px){.khatam{display:none;}}
+
+/* Pledge bar */
+.pledges{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px;}
+@media(max-width:860px){.pledges{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:480px){.pledges{grid-template-columns:1fr;}}
+.pledge{border-radius:var(--r-lg);padding:18px;display:flex;flex-direction:column;gap:9px;}
+.pledge .pi{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(0,105,110,.12);border:.5px solid rgba(26,154,161,.25);color:var(--teal-300);}
+[data-theme="light"] .pledge .pi{color:var(--teal-700);}
+.pledge .pi.gold{background:rgba(197,160,89,.12);border-color:rgba(197,160,89,.3);color:var(--gold-400);}
+[data-theme="light"] .pledge .pi.gold{color:var(--gold-700);}
+.pledge h3{font-size:13.5px;font-weight:600;color:var(--ink-primary);}
+.pledge p{font-size:12px;color:var(--ink-muted);line-height:1.5;}
+
+/* Section head */
+.sec-ey{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal-300);margin-bottom:9px;display:flex;align-items:center;gap:8px;}
+[data-theme="light"] .sec-ey{color:var(--teal-700);}
+.sec-title{font-family:var(--font-display);font-size:clamp(25px,3.2vw,34px);font-weight:600;letter-spacing:-.02em;color:var(--ink-primary);line-height:1.1;}
+.sec-title em{font-style:italic;color:var(--gold-400);}[data-theme="light"] .sec-title em{color:var(--gold-700);}
+.sec-sub{font-size:14px;color:var(--ink-muted);margin-top:8px;max-width:64ch;line-height:1.6;}
+
+/* Policy cards (hub) */
+.policy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px;}
+@media(max-width:880px){.policy-grid{grid-template-columns:1fr;}}
+.policy{position:relative;border-radius:var(--r-xl);padding:26px 24px;display:flex;flex-direction:column;overflow:hidden;transition:transform .3s var(--ease-reverent),border-color .3s,box-shadow .3s;}
+.policy::before{content:'';position:absolute;top:-40px;right:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,var(--gl,rgba(0,105,110,.18)),transparent 70%);pointer-events:none;}
+.policy:hover{transform:translateY(-5px);border-color:rgba(88,193,199,.4);box-shadow:0 20px 52px rgba(0,42,44,.3);}
+.policy-ico{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:rgba(0,105,110,.14);border:.5px solid rgba(26,154,161,.3);color:var(--teal-300);margin-bottom:16px;position:relative;}
+[data-theme="light"] .policy-ico{color:var(--teal-700);}
+.policy.gold .policy-ico{background:rgba(197,160,89,.14);border-color:rgba(197,160,89,.34);color:var(--gold-400);}
+[data-theme="light"] .policy.gold .policy-ico{color:var(--gold-700);}
+.policy.sage .policy-ico{background:rgba(125,160,138,.14);border-color:rgba(125,160,138,.34);color:var(--sage-400);}
+.policy-n{font-family:var(--font-mono);font-size:11px;color:var(--ink-subtle);letter-spacing:.04em;margin-bottom:5px;}
+.policy h3{font-family:var(--font-display);font-size:22px;font-weight:600;color:var(--ink-primary);letter-spacing:-.01em;margin-bottom:8px;}
+.policy p{font-size:13px;color:var(--ink-muted);line-height:1.6;flex:1;}
+.policy-pts{list-style:none;margin:14px 0 18px;display:flex;flex-direction:column;gap:8px;}
+.policy-pts li{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--ink-body);line-height:1.45;}
+.policy-pts li svg{flex-shrink:0;margin-top:2px;color:var(--teal-300);}
+[data-theme="light"] .policy-pts li svg{color:var(--teal-700);}
+.policy-link{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--teal-300);transition:gap .25s;margin-top:auto;}
+[data-theme="light"] .policy-link{color:var(--teal-700);}
+.policy:hover .policy-link{gap:12px;}
+
+/* Do / Don't */
+.dd-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px;}
+@media(max-width:760px){.dd-grid{grid-template-columns:1fr;}}
+.dd{border-radius:var(--r-xl);padding:24px;}
+.dd-head{display:flex;align-items:center;gap:11px;margin-bottom:16px;}
+.dd-badge{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.dd.yes .dd-badge{background:rgba(34,197,94,.14);border:.5px solid rgba(34,197,94,.3);color:#4ADE80;}
+[data-theme="light"] .dd.yes .dd-badge{color:#15803D;}
+.dd.no .dd-badge{background:rgba(239,107,107,.12);border:.5px solid rgba(239,107,107,.3);color:var(--neg);}
+.dd-head h3{font-family:var(--font-display);font-size:20px;font-weight:600;color:var(--ink-primary);}
+.dd ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.dd li{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--ink-body);line-height:1.5;}
+.dd li svg{flex-shrink:0;margin-top:2px;}
+.dd.yes li svg{color:#4ADE80;}[data-theme="light"] .dd.yes li svg{color:#15803D;}
+.dd.no li svg{color:var(--neg);}
+.dd li b{color:var(--ink-primary);}
+
+/* CTA band */
+.tc-cta{border-radius:var(--r-xl);padding:clamp(28px,4vw,44px);text-align:center;position:relative;overflow:hidden;}
+.tc-cta h2{font-family:var(--font-display);font-size:clamp(24px,3vw,32px);font-weight:600;color:var(--ink-primary);letter-spacing:-.02em;margin-bottom:10px;}
+.tc-cta h2 em{font-style:italic;color:var(--gold-400);}[data-theme="light"] .tc-cta h2 em{color:var(--gold-700);}
+.tc-cta p{font-size:14px;color:var(--ink-muted);max-width:52ch;margin:0 auto 22px;line-height:1.6;}
+.tc-cta .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
+/* Powered-by-Claude note */
+.claude-note{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:11px 18px;border-radius:var(--r-full);font-size:12px;color:var(--ink-muted);}
+.claude-note b{color:var(--ink-body);font-weight:600;}
+.claude-note .ai-orb{width:22px;height:22px;border-radius:6px;}
+</style>
+</head>
+<body>
+
+<div class="bg-canvas" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- Header -->
+<header class="site-header" id="siteHeader">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="TravellyAi — home">
+        <span class="logo-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span><span class="brand-name">Travelly</span><span class="brand-ai">Ai</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a class="nav-link" href="planner.html">Plan</a>
+        <a class="nav-link" href="discover.html">Discover</a>
+        <a class="nav-link" href="workspace.html">My Trips</a>
+        <a class="nav-link" href="deals.html">Deals</a>
+        <a class="nav-link" href="insights.html">Insights</a>
+        <a class="nav-link has-badge" href="settings.html#plans">Premium</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="halal-toggle" id="halalToggle" type="button" aria-pressed="false" aria-label="Halal Mode" title="Halal Mode — off by default"><span class="htg-track" aria-hidden="true"><span class="htg-knob"></span></span><span class="htg-label">Halal Mode</span></button>
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch colour theme"></button>
+        <a class="btn-ghost btn-sm" href="onboarding.html">Sign in</a>
+        <a class="btn-primary btn-sm" href="planner.html">Plan a trip
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mm-head">
+    <span class="brand"><span class="logo-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span><span class="brand-name">Travelly</span><span class="brand-ai">Ai</span></span></span>
+    <button class="mm-close" id="mmClose" aria-label="Close menu">&times;</button>
+  </div>
+  <nav class="mm-links" aria-label="Mobile">
+    <a href="planner.html">Plan</a>
+    <a href="discover.html">Discover</a>
+    <a href="workspace.html">My Trips</a>
+    <a href="deals.html">Deals</a>
+    <a href="insights.html">Insights</a>
+    <a href="settings.html#plans">Premium</a>
+    <a class="active" href="trust-center.html">Trust Center</a>
+  </nav>
+  <div class="mm-actions">
+    <a class="btn-ghost btn-block" href="onboarding.html">Sign in</a>
+    <a class="btn-primary btn-block" href="planner.html">Plan a trip</a>
+  </div>
+</div>
+
+<div class="shell">
+<main class="tc-page">
+  <div class="container">
+
+    <!-- Hero -->
+    <div class="khatam reveal" aria-hidden="true">
+      <svg viewBox="0 0 200 200" fill="none">
+        <defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#1A9AA1" stop-opacity=".55"/><stop offset="1" stop-color="#C5A059" stop-opacity=".45"/>
+        </linearGradient></defs>
+        <g stroke="url(#kg)" stroke-width="1" stroke-linejoin="round">
+          <circle cx="100" cy="100" r="84"/><circle cx="100" cy="100" r="62"/>
+          <rect x="42" y="42" width="116" height="116" transform="rotate(0 100 100)"/>
+          <rect x="42" y="42" width="116" height="116" transform="rotate(45 100 100)"/>
+          <path d="M100 16 122 78 184 100 122 122 100 184 78 122 16 100 78 78z"/>
+          <path d="M100 38 116 84 162 100 116 116 100 162 84 116 38 100 84 84z"/>
+        </g>
+      </svg>
+    </div>
+
+    <header class="tc-hero reveal">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> Trust Center</div>
+      <h1 class="h-section">Transparency isn't a footnote.<br>It's the <span class="grad">product</span>.</h1>
+      <p class="lede">TravellyAi helps anyone plan, price, predict, and book better trips from one intelligent workspace — grounded in <strong>real market data</strong>. This is the plain-language account of how we rank options, how we use AI, and how we treat your data. <strong>No hidden fees. No fake urgency. No guesswork dressed up as fact.</strong></p>
+
+      <!-- Pledge bar -->
+      <div class="pledges">
+        <div class="pledge glass">
+          <span class="pi" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+          <h3>Ranked by true cost</h3>
+          <p>Sorted by the lowest all-in total — <b>never</b> by who pays us the most.</p>
+        </div>
+        <div class="pledge glass">
+          <span class="pi gold" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 0-4 12.7V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.3A7 7 0 0 0 12 2z"/></svg></span>
+          <h3>Honest AI</h3>
+          <p>Every prediction shows its confidence and source. We never make up facts.</p>
+        </div>
+        <div class="pledge glass">
+          <span class="pi" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+          <h3>Your data is yours</h3>
+          <p>Minimised by default. Export or delete it any time. Location read once, never stored.</p>
+        </div>
+        <div class="pledge glass">
+          <span class="pi gold" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span>
+          <h3>No dark patterns</h3>
+          <p>No forced upsell, no countdown tricks, no guilt. Real signals only.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Three policy pages -->
+    <section class="tc-sec reveal" aria-labelledby="policiesTitle">
+      <div class="sec-ey"><span class="eyebrow-dot"></span> The three things we ask you to trust</div>
+      <h2 class="sec-title" id="policiesTitle">Read exactly how each one <em>works</em></h2>
+      <p class="sec-sub">Three short, honest pages. No legalese — just how the machinery actually behaves, written to match what the product really does.</p>
+
+      <div class="policy-grid">
+        <a class="policy glass" style="--gl:rgba(0,105,110,.22)" href="trust/affiliates.html">
+          <span class="policy-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h12"/><circle cx="7" cy="6" r="0"/></svg></span>
+          <div class="policy-n">01 · Ranking &amp; affiliates</div>
+          <h3>How we rank — and how we make money</h3>
+          <p>We earn a small affiliate fee on some bookings. It never changes your price, and it never changes the order of results.</p>
+          <ul class="policy-pts">
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg> Sorted by true total cost, never commission</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg> Affiliate links are clearly labelled</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg> A permanent "show all options" toggle</li>
+          </ul>
+          <span class="policy-link">Read the ranking policy <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+
+        <a class="policy glass gold" style="--gl:rgba(197,160,89,.2)" href="trust/ai-policy.html">
+          <span class="policy-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 0-4 12.7V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.3A7 7 0 0 0 12 2z"/><path d="M9 22h6"/></svg></span>
+          <div class="policy-n">02 · AI &amp; confidence</div>
+          <h3>Confident AI, honest limits</h3>
+          <p>Claude powers the planning and predictions. Every AI claim carries a confidence score and where it came from — and there are things we never fabricate.</p>
+          <ul class="policy-pts">
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg> Confidence + provenance on every prediction</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg> Never invented: prices, scores, prayer times</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg> Ritual content is scholar-reviewed, not generated</li>
+          </ul>
+          <span class="policy-link">Read the AI policy <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+
+        <a class="policy glass sage" style="--gl:rgba(125,160,138,.2)" href="trust/privacy.html">
+          <span class="policy-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <div class="policy-n">03 · Privacy &amp; data</div>
+          <h3>Your data, kept to a minimum</h3>
+          <p>We store the least we can to make planning work, protect it row-by-row, and hand you the controls to export or delete it whenever you like.</p>
+          <ul class="policy-pts">
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg> Data minimization by default</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg> One-shot location — read once, never stored</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg> Export &amp; delete, fully self-serve</li>
+          </ul>
+          <span class="policy-link">Read the privacy policy <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- No dark patterns -->
+    <section class="tc-sec reveal" aria-labelledby="ddTitle">
+      <div class="sec-ey"><span class="eyebrow-dot"></span> No dark patterns</div>
+      <h2 class="sec-title" id="ddTitle">What we'll <em>always</em> do — and never do</h2>
+      <p class="sec-sub">Persuasion is fine when it's true. We're allowed to say "prices are rising" — but only when they actually are. Here's the line we hold.</p>
+
+      <div class="dd-grid">
+        <div class="dd yes glass">
+          <div class="dd-head">
+            <span class="dd-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <h3>Always</h3>
+          </div>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><span>Show the <b>true total</b> — taxes, bags and fees folded in before checkout.</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><span>Label affiliate links and let you <b>show every option</b>, affiliate or not.</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><span>Back urgency with <b>real signals</b> only — and let you switch it off entirely.</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><span>Show <b>confidence and sources</b> on every AI prediction.</span></li>
+          </ul>
+        </div>
+        <div class="dd no glass">
+          <div class="dd-head">
+            <span class="dd-badge" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+            <h3>Never</h3>
+          </div>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Surprise fees that appear only at checkout.</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Re-order results to favour a partner who pays more.</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Fake countdowns, invented scarcity, or guilt-trip prompts.</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Invent prices, Halal Scores, prayer times, or ritual rulings.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="claude-note glass">
+        <span class="ai-orb" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 3v4M3 5h4M6 17v4M4 19h4M13 3l2.5 6.5L22 12l-6.5 2.5L13 21l-2.5-6.5L4 12l6.5-2.5z"/></svg></span>
+        <span><b>Powered by Claude.</b> Our AI partner plans, prices and predicts — within the honesty gates documented here.</span>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="tc-sec reveal">
+      <div class="tc-cta glass">
+        <h2>Trust, then <em>travel</em></h2>
+        <p>Now that you know how it works, see it for yourself — plan a trip and watch the true total, the confidence badges, and the honest ranking in action.</p>
+        <div class="row">
+          <a class="btn-primary" href="planner.html">Plan a trip
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn-ghost" href="compare.html">See live compare</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="ft-links-row" style="margin-bottom:22px;">
+      <a href="planner.html">Plan</a><a href="discover.html">Discover</a><a href="deals.html">Deals</a>
+      <a href="compare.html">Compare</a><a href="insights.html">Insights</a><a href="umrah.html">Hajj &amp; Umrah</a>
+      <a href="trust/privacy.html">Privacy</a><a href="trust/affiliates.html">Pricing transparency</a><a href="trust-center.html">Trust &amp; safety</a>
+    </div>
+    <div class="ft-bottom">
+      <span class="ft-copy">© 2026 TravellyAi · All rights reserved. · Transparency is a product, not a footnote.</span>
+      <span class="ft-family">Part of the IslamicInfo Family →
+        <a href="https://islamicinfo.org" target="_blank" rel="noopener">IslamicInfo.org</a>·
+        <a href="https://quranlyai.com" target="_blank" rel="noopener">QuranlyAI</a>·
+        <a href="https://mosquefinder.net" target="_blank" rel="noopener">MosqueFinder</a>
+      </span>
+    </div>
+  </div>
+</footer>
+</div><!-- /shell -->
+
+<!-- Mobile bottom nav -->
+<nav class="m-bottom" aria-label="Mobile primary">
+  <div class="m-bottom-inner">
+    <a class="m-item" href="discover.html" aria-label="Discover"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6 6-2z"/></svg>Discover</a>
+    <a class="m-item" href="workspace.html" aria-label="My Trips"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h18v12H3z"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Trips</a>
+    <a class="m-fab" href="planner.html" aria-label="Plan a new trip"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></a>
+    <a class="m-item" href="near-me.html" aria-label="Map"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Map</a>
+    <a class="m-item" href="settings.html" aria-label="Profile"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</a>
+  </div>
+</nav>
+
+<script>
+/* ============================================================
+   Trust Center hub — shell behaviour only (no AI surface).
+   Theme (shared islamicinfo-theme), header scroll, mobile menu,
+   Halal Mode toggle (persists to travellyai-onboarding), reveal.
+   ============================================================ */
+(function(){
+  'use strict';
+  function $(s,c){return (c||document).querySelector(s);}
+  function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));}
+
+  /* Theme */
+  function themeIcon(t){return t==='dark'
+    ?'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+    :'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';}
+  function applyTheme(t){document.documentElement.setAttribute('data-theme',t);var b=$('#themeToggle');if(b)b.innerHTML=themeIcon(t);}
+  applyTheme(document.documentElement.getAttribute('data-theme')||'dark');
+  $('#themeToggle').addEventListener('click',function(){var c=document.documentElement.getAttribute('data-theme')||'dark';var n=c==='dark'?'light':'dark';try{localStorage.setItem('islamicinfo-theme',n);}catch(e){}applyTheme(n);});
+
+  /* Header scroll */
+  var hdr=$('#siteHeader');
+  window.addEventListener('scroll',function(){hdr.classList.toggle('scrolled',window.scrollY>10);},{passive:true});
+
+  /* Mobile menu */
+  var mm=$('#mobileMenu');
+  $('#hamburger').addEventListener('click',function(){mm.classList.add('open');mm.setAttribute('aria-hidden','false');this.setAttribute('aria-expanded','true');});
+  $('#mmClose').addEventListener('click',function(){mm.classList.remove('open');mm.setAttribute('aria-hidden','true');$('#hamburger').setAttribute('aria-expanded','false');});
+  $$('#mobileMenu a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open');});});
+
+  /* Halal Mode (persists shared vector; universal-first) */
+  var navHalal=$('#halalToggle'),VEC={};
+  try{VEC=JSON.parse(localStorage.getItem('travellyai-onboarding'))||{};}catch(e){}
+  navHalal.setAttribute('aria-pressed',VEC.halal_mode?'true':'false');
+  navHalal.addEventListener('click',function(){
+    var on=navHalal.getAttribute('aria-pressed')!=='true';navHalal.setAttribute('aria-pressed',on?'true':'false');
+    VEC.halal_mode=on;try{localStorage.setItem('travellyai-onboarding',JSON.stringify(VEC));}catch(e){}
+  });
+
+  /* Reveal */
+  document.documentElement.classList.add('js-ready');
+  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+  $$('.reveal').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight&&r.bottom>0)el.classList.add('in');else ro.observe(el);});
+  window.addEventListener('load',function(){setTimeout(function(){$$('.reveal').forEach(function(el){el.classList.add('in');});},200);});
+})();
+</script>
+</body>
+</html>

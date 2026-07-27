@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Near Me · Safe, halal-aware &amp; useful nearby · TravellyAi</title>
+<meta name="description" content="Find what's around you right now — halal food, mosques, pharmacies, transport and essentials — with calm safety context and honest distances. Mobile-first local travel support.">
+
+<!-- First-paint theme (no flash) — shared ecosystem key -->
+<script>
+(function(){try{var t=localStorage.getItem('islamicinfo-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Maps: Leaflet + OpenStreetMap (locked map layer · CLAUDE §2) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+
+<style>
+/* ============================================================
+   TravellyAi — Near Me (near-me.html · T25)
+   Visual DNA from TRAVELLYAI_DESIGN.md · 3 fonts only.
+   Teal #00696E + gold #C5A059 · 0.5px hairlines · no shimmer.
+   Mono for distances/prices/times · teal-ink shadows · USD+CAD.
+   T25 = location-aware discovery: accessible/general + safety for
+   everyone; halal food + prayer nudges additive (Halal Mode).
+   Honesty: absence ≠ none, non-alarmist safety, OSM attribution
+   always visible, one-shot geolocation, no coords persisted.
+   ============================================================ */
+:root{
+  --teal-50:#F0FAFB;--teal-100:#C8EEF1;--teal-200:#8DD8DE;--teal-300:#6AD7DE;--teal-400:#3FBFC7;--teal-500:#2CA4AB;--teal-600:#0297A1;--teal-700:#00696E;--teal-800:#004E55;--teal-900:#0A3A3D;--teal-950:#062628;
+  --gold-200:#EFD48A;--gold-300:#E5C570;--gold-400:#D9B358;--gold-500:#C5A059;--gold-700:#9A7C3F;
+  --terra-400:#D89A6E;--terra-500:#C77F4E;--terra-700:#9A5D34;
+  --sage-400:#9BBBA9;--sage-500:#7DA08A;--sage-700:#557060;
+  --ink-primary:#0F2A2C;--ink-body:#243738;--ink-muted:#6D797A;--ink-subtle:#9DA8A9;--ink-faint:#BCC9C9;
+  --surface:#F4F7F7;--surface-card:#FAFBFB;--pos:#22C55E;--neg:#EF6B6B;--warn:#F59E0B;
+  --map-bg:#E8EEEE;--map-water:#D4E0E2;--map-park:#DCE5DD;
+  --font-display:'Cormorant Garamond',Georgia,serif;
+  --font-body:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --ease-reverent:cubic-bezier(.22,1,.36,1);--ease-premium:cubic-bezier(.25,.46,.45,.94);
+  --r-sm:10px;--r-md:14px;--r-lg:18px;--r-xl:24px;--r-full:9999px;
+}
+[data-theme="dark"]{
+  --bg-base:#04090A;--glass-bg:rgba(8,22,24,.82);--glass-border:rgba(0,150,160,.22);--glass-hi:rgba(255,255,255,.06);
+  --surface:#04090A;--surface-card:#0C1A1C;
+  --ink-primary:#EDF6F6;--ink-body:#B8D0D0;--ink-muted:#7A9E9F;--ink-subtle:#5E8082;--ink-faint:#162022;
+  --teal-700:#1A9AA1;--teal-500:#5BC1C7;--teal-300:#88E0E5;--gold-300:#E5C570;--gold-400:#D9B358;--gold-500:#C5A059;
+  --line:rgba(0,105,110,.20);--neg:#F2918E;
+  --map-bg:#0A1618;--map-water:#0C2326;--map-park:#0E2420;
+}
+[data-theme="light"]{
+  --bg-base:#EBF4F4;--glass-bg:rgba(255,255,255,.86);--glass-border:rgba(0,105,110,.20);--glass-hi:rgba(255,255,255,.95);
+  --surface:#EBF4F4;--surface-card:#FFFFFF;
+  --ink-primary:#071A1B;--ink-body:#173032;--ink-muted:#3A5C5E;--ink-subtle:#5E8082;--ink-faint:#B0CED0;
+  --line:rgba(0,105,110,.16);--neg:#C0392B;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:var(--bg-base);color:var(--ink-body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;}
+a{color:inherit;text-decoration:none;}
+.mono{font-family:var(--font-mono);font-feature-settings:"tnum" 1;}
+
+/* Atmosphere */
+.bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.bg-canvas::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 75% 60% at 5% 5%,rgba(0,105,110,.26),transparent 52%),radial-gradient(ellipse 60% 55% at 95% 5%,rgba(197,160,89,.15),transparent 48%),radial-gradient(ellipse 70% 60% at 50% 100%,rgba(0,105,110,.18),transparent 52%);}
+[data-theme="light"] .bg-canvas::before{background:radial-gradient(ellipse 75% 60% at 5% 5%,rgba(0,105,110,.13),transparent 52%),radial-gradient(ellipse 60% 55% at 95% 5%,rgba(155,124,63,.1),transparent 48%);}
+.bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,105,110,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,105,110,.05) 1px,transparent 1px);background-size:48px 48px;animation:gridDrift 60s linear infinite;}
+[data-theme="light"] .bg-grid{background-image:linear-gradient(rgba(0,105,110,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,105,110,.07) 1px,transparent 1px);}
+@keyframes gridDrift{0%{transform:translate(0,0);}100%{transform:translate(48px,48px);}}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);animation:orbFloat var(--dur,18s) ease-in-out infinite var(--del,0s);}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(var(--tx,20px),var(--ty,-30px)) scale(1.05);}66%{transform:translate(calc(var(--tx,20px)*-.6),var(--ty,-30px)) scale(.95);}}
+.orb-1{width:520px;height:520px;top:-12%;left:-8%;background:radial-gradient(circle,rgba(0,105,110,.16),transparent 70%);--dur:22s;--tx:30px;--ty:-40px;}
+.orb-2{width:420px;height:420px;top:12%;right:-6%;background:radial-gradient(circle,rgba(197,160,89,.12),transparent 70%);--dur:28s;--del:-8s;--tx:-20px;--ty:30px;}
+.orb-3{width:360px;height:360px;bottom:6%;left:34%;background:radial-gradient(circle,rgba(26,154,161,.1),transparent 70%);--dur:20s;--del:-14s;--tx:40px;--ty:-20px;}
+
+/* Layout */
+.shell{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;}
+.container{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px);width:100%;}
+
+/* Header */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:500;background:rgba(4,9,10,.88);backdrop-filter:blur(28px) saturate(1.8);border-bottom:.5px solid rgba(0,150,160,.18);transition:background .4s,box-shadow .4s;}
+[data-theme="light"] .site-header{background:rgba(235,244,244,.92);border-bottom-color:rgba(0,105,110,.12);}
+.site-header.scrolled{box-shadow:0 2px 24px rgba(0,42,44,.28);}
+.header-inner{display:flex;align-items:center;height:64px;gap:18px;}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--font-display);font-size:21px;font-weight:600;flex-shrink:0;}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#00696E,#1A9AA1);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 2px 8px rgba(0,105,110,.4);}
+.logo-mark::after{content:'';position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--gold-400);border:1.5px solid var(--bg-base);}
+.brand-name{color:var(--teal-300);}[data-theme="light"] .brand-name{color:var(--teal-700);}
+.brand-ai{color:var(--gold-400);font-style:italic;}
+.main-nav{display:flex;align-items:center;gap:26px;margin-left:14px;}
+.nav-link{position:relative;font-size:13px;font-weight:500;color:var(--ink-muted);transition:color .25s var(--ease-premium);padding:6px 0;}
+.nav-link:hover{color:var(--ink-primary);}
+.nav-link.active{color:var(--teal-300);font-weight:600;}
+[data-theme="light"] .nav-link.active{color:var(--teal-700);}
+.nav-link.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1.5px;background:var(--gold-500);border-radius:2px;}
+.nav-link.has-badge::after{content:'New';position:absolute;top:-8px;right:-26px;font-size:7.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-300);background:rgba(197,160,89,.15);border:.5px solid rgba(197,160,89,.3);padding:1px 5px;border-radius:var(--r-full);}
+.nav-actions{display:flex;align-items:center;gap:10px;margin-left:auto;}
+.theme-toggle{width:34px;height:34px;border-radius:var(--r-full);display:flex;align-items:center;justify-content:center;background:rgba(0,105,110,.1);border:.5px solid var(--line);color:var(--teal-300);cursor:pointer;transition:transform .25s var(--ease-premium),background .25s;}
+[data-theme="light"] .theme-toggle{color:var(--teal-700);}
+.theme-toggle:hover{transform:translateY(-1px) rotate(-8deg);background:rgba(0,105,110,.18);}
+.hamburger{display:none;width:38px;height:38px;border-radius:var(--r-sm);background:rgba(0,105,110,.1);border:.5px solid var(--line);color:var(--teal-300);cursor:pointer;align-items:center;justify-content:center;}
+[data-theme="light"] .hamburger{color:var(--teal-700);}
+
+/* Buttons */
+.btn-primary{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:var(--r-md);background:linear-gradient(135deg,#1A9AA1,#006E74);color:#fff;font-family:var(--font-body);font-size:14px;font-weight:600;border:none;cursor:pointer;box-shadow:0 4px 20px rgba(0,105,110,.45),0 1px 0 rgba(255,255,255,.15) inset;transition:all .3s var(--ease-reverent);position:relative;overflow:hidden;}
+.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.16),transparent);opacity:0;transition:opacity .25s;}
+.btn-primary:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 12px 36px rgba(0,105,110,.62),0 0 0 1px rgba(88,193,199,.3);}
+.btn-primary:hover::before{opacity:1;}
+.btn-ghost{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:var(--r-md);background:transparent;color:var(--teal-300);font-family:var(--font-body);font-size:14px;font-weight:600;border:.5px solid rgba(88,193,199,.35);cursor:pointer;transition:all .3s var(--ease-reverent);}
+.btn-ghost:hover{background:rgba(0,105,110,.12);border-color:rgba(88,193,199,.6);transform:translateY(-1px);}
+[data-theme="light"] .btn-ghost{color:var(--teal-700);border-color:rgba(0,105,110,.3);}
+.btn-sm{padding:9px 18px;font-size:12.5px;border-radius:var(--r-sm);}
+.btn-block{justify-content:center;width:100%;}
+
+/* Eyebrow + headings */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--teal-300);background:rgba(26,154,161,.12);border:.5px solid rgba(26,154,161,.28);padding:6px 16px;border-radius:var(--r-full);}
+[data-theme="light"] .eyebrow{color:var(--teal-700);background:rgba(0,105,110,.08);border-color:rgba(0,105,110,.2);}
+.eyebrow-dot{width:5px;height:5px;border-radius:50%;background:currentColor;animation:blink 2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+.h-section{font-family:var(--font-display);font-weight:500;font-size:clamp(28px,4vw,46px);line-height:1.06;letter-spacing:-.025em;color:var(--ink-primary);}
+.grad{font-style:italic;background:linear-gradient(125deg,var(--teal-300) 0%,var(--teal-500) 40%,var(--gold-400) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+[data-theme="light"] .grad{background:linear-gradient(125deg,var(--teal-700) 0%,var(--teal-500) 40%,var(--gold-700) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.glass{background:var(--glass-bg);backdrop-filter:blur(24px) saturate(1.5);border:.5px solid var(--glass-border);box-shadow:inset 0 1px 0 var(--glass-hi),0 8px 32px rgba(0,42,44,.3);}
+
+/* HCS / halal chip */
+.hcs{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:600;padding:3px 9px;border-radius:var(--r-full);background:rgba(34,197,94,.1);border:.5px solid rgba(34,197,94,.28);color:#4ADE80;}
+[data-theme="light"] .hcs{color:#15803D;}
+.hcs .score{font-family:var(--font-mono);font-weight:600;}
+.hcs.neutral{background:rgba(0,105,110,.07);border-color:var(--line);color:var(--ink-muted);}
+
+/* Halal toggle (nav) */
+.halal-toggle{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:var(--r-full);border:.5px solid var(--line);background:rgba(0,105,110,.1);color:var(--ink-muted);font:600 11.5px/1 var(--font-body);cursor:pointer;white-space:nowrap;transition:color .25s,border-color .25s,background .25s;}
+.halal-toggle:hover{color:var(--ink-primary);border-color:rgba(197,160,89,.5);}
+.htg-track{position:relative;width:28px;height:16px;border-radius:999px;background:rgba(0,105,110,.2);border:.5px solid var(--line);transition:background .3s;}
+.htg-knob{position:absolute;top:1.5px;left:1.5px;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4);transition:transform .3s var(--ease-reverent);}
+.halal-toggle[aria-pressed="true"]{color:var(--gold-300);border-color:rgba(197,160,89,.5);background:rgba(197,160,89,.14);}
+[data-theme="light"] .halal-toggle[aria-pressed="true"]{color:var(--gold-700);}
+.halal-toggle[aria-pressed="true"] .htg-track{background:var(--gold-500);}
+.halal-toggle[aria-pressed="true"] .htg-knob{transform:translateX(12px);}
+.halal-toggle:focus-visible{outline:2px solid var(--gold-500);outline-offset:2px;}
+@media(max-width:600px){.halal-toggle .htg-label{display:none;}.halal-toggle{padding:0 9px;}}
+
+/* Footer */
+.footer{margin-top:auto;border-top:.5px solid var(--line);background:rgba(4,9,10,.5);padding:clamp(40px,5vw,60px) 0 26px;position:relative;z-index:1;}
+[data-theme="light"] .footer{background:rgba(235,244,244,.5);}
+.ft-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ft-copy{font-size:11.5px;color:var(--ink-subtle);}
+.ft-family{font-size:11px;color:var(--ink-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.ft-family a{color:var(--teal-300);}[data-theme="light"] .ft-family a{color:var(--teal-700);}
+.ft-links-row{display:flex;gap:18px;flex-wrap:wrap;}
+.ft-links-row a{font-size:12px;color:var(--ink-muted);transition:color .2s;}
+.ft-links-row a:hover{color:var(--teal-300);}
+[data-theme="light"] .ft-links-row a:hover{color:var(--teal-700);}
+
+/* Mobile bottom nav */
+.m-bottom{display:none;position:fixed;bottom:0;left:0;right:0;z-index:480;background:rgba(4,9,10,.92);backdrop-filter:blur(28px) saturate(1.6);border-top:.5px solid rgba(0,150,160,.18);padding:8px 10px calc(8px + env(safe-area-inset-bottom));}
+[data-theme="light"] .m-bottom{background:rgba(235,244,244,.94);border-top-color:rgba(0,105,110,.14);}
+.m-bottom-inner{display:flex;align-items:flex-end;justify-content:space-around;max-width:520px;margin:0 auto;}
+.m-item{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink-muted);font-size:9.5px;font-weight:600;min-width:48px;min-height:44px;justify-content:center;transition:color .2s;}
+.m-item svg{stroke-width:2;}
+.m-item.active{color:var(--teal-300);}[data-theme="light"] .m-item.active{color:var(--teal-700);}
+.m-fab{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--teal-700),var(--teal-500) 55%,var(--gold-500));display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 22px rgba(0,105,110,.55);margin-top:-22px;border:3px solid var(--bg-base);position:relative;}
+
+/* Mobile menu */
+.mobile-menu{position:fixed;inset:0;z-index:600;background:var(--bg-base);transform:translateX(100%);transition:transform .4s var(--ease-premium);display:flex;flex-direction:column;padding:24px;}
+.mobile-menu.open{transform:translateX(0);}
+.mm-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;}
+.mm-close{width:40px;height:40px;border-radius:var(--r-sm);background:rgba(0,105,110,.1);border:.5px solid var(--line);color:var(--teal-300);cursor:pointer;font-size:22px;display:flex;align-items:center;justify-content:center;}
+.mm-links{display:flex;flex-direction:column;gap:4px;}
+.mm-links a{font-family:var(--font-display);font-size:26px;font-weight:500;color:var(--ink-primary);padding:12px 0;border-bottom:.5px solid var(--line);}
+.mm-links a.active{color:var(--teal-300);}[data-theme="light"] .mm-links a.active{color:var(--teal-700);}
+.mm-actions{margin-top:auto;display:flex;flex-direction:column;gap:12px;}
+
+/* Reveal */
+.reveal{transition:opacity .65s var(--ease-reverent),transform .65s var(--ease-reverent);will-change:opacity,transform;}
+.js-ready .reveal{opacity:0;transform:translateY(20px);}
+.reveal.in{opacity:1!important;transform:none!important;}
+.reveal-d1{transition-delay:.08s;}.reveal-d2{transition-delay:.16s;}.reveal-d3{transition-delay:.24s;}
+
+:focus-visible{outline:2px solid var(--teal-500);outline-offset:2px;border-radius:4px;}
+
+@media(max-width:900px){
+  .main-nav{display:none;}
+  .nav-actions .btn-ghost,.nav-actions .btn-primary{display:none;}
+  .hamburger{display:flex;}
+  .m-bottom{display:block;}
+  .shell{padding-bottom:74px;}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important;}
+  .bg-grid,.orb,.nm-ping{animation:none!important;}
+}
+
+/* ============================================================
+   NEAR ME — T25 page-specific
+   ============================================================ */
+.nm-page{padding-top:88px;padding-bottom:clamp(56px,7vw,90px);}
+
+/* Location header */
+.nm-loc{border-radius:var(--r-xl);padding:20px 22px;margin-bottom:14px;}
+.nm-loc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.nm-eyebrow{margin-bottom:12px;}
+.nm-here{display:flex;align-items:center;gap:12px;}
+.nm-pin{width:42px;height:42px;border-radius:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--teal-700),var(--teal-500) 60%,var(--gold-500));color:#fff;box-shadow:0 6px 18px rgba(0,105,110,.45);position:relative;}
+.nm-ping{position:absolute;inset:-4px;border-radius:16px;border:1.5px solid var(--teal-300);opacity:0;animation:nmPing 2.6s ease-out infinite;}
+@keyframes nmPing{0%{transform:scale(.85);opacity:.6;}70%{transform:scale(1.25);opacity:0;}100%{opacity:0;}}
+.nm-area{font-family:var(--font-display);font-size:24px;font-weight:600;color:var(--ink-primary);line-height:1.1;letter-spacing:-.01em;}
+.nm-context{font-size:12px;color:var(--ink-muted);margin-top:2px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.nm-context .mono{color:var(--ink-body);}
+.nm-context .sep{width:3px;height:3px;border-radius:50%;background:var(--ink-faint);}
+.nm-loc-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+.nm-locbtn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:var(--r-md);background:linear-gradient(135deg,#1A9AA1,#006E74);color:#fff;font:600 12.5px var(--font-body);border:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,105,110,.4);transition:all .3s var(--ease-reverent);min-height:42px;}
+.nm-locbtn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,105,110,.55);}
+.preview-chip{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:var(--r-full);background:rgba(197,160,89,.13);border:.5px solid rgba(197,160,89,.32);color:var(--gold-300);}
+[data-theme="light"] .preview-chip{color:var(--gold-700);}
+/* city fallback (revealed on permission denied) */
+.nm-cityfield{display:none;align-items:center;gap:8px;margin-top:14px;padding-top:14px;border-top:.5px solid var(--line);}
+.nm-cityfield.show{display:flex;flex-wrap:wrap;}
+.nm-cityfield .ic{color:var(--warn);flex-shrink:0;}
+.nm-cityfield input{flex:1;min-width:160px;background:rgba(0,105,110,.06);border:.5px solid var(--line);border-radius:var(--r-md);padding:10px 13px;color:var(--ink-primary);font:500 13px var(--font-body);outline:none;}
+.nm-cityfield input:focus{border-color:rgba(88,193,199,.6);}
+.nm-cityfield button{padding:10px 16px;border-radius:var(--r-md);background:rgba(0,105,110,.1);border:.5px solid var(--line);color:var(--teal-300);font:600 12.5px var(--font-body);cursor:pointer;min-height:42px;}
+[data-theme="light"] .nm-cityfield button{color:var(--teal-700);}
+.nm-cityfield .hint{flex-basis:100%;font-size:11px;color:var(--ink-muted);}
+
+/* Prayer nudge (gated · Halal Mode) */
+.nm-nudge{display:none;align-items:center;gap:13px;border-radius:var(--r-lg);padding:14px 18px;margin-bottom:14px;background:linear-gradient(135deg,rgba(197,160,89,.14),rgba(197,160,89,.04));border:.5px solid rgba(197,160,89,.32);}
+.nm-nudge.show{display:flex;flex-wrap:wrap;}
+.nm-nudge-ico{width:38px;height:38px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:rgba(197,160,89,.18);color:var(--gold-300);border:.5px solid rgba(197,160,89,.34);}
+[data-theme="light"] .nm-nudge-ico{color:var(--gold-700);}
+.nm-nudge-txt{flex:1;min-width:160px;font-size:13px;color:var(--ink-body);}
+.nm-nudge-txt b{color:var(--ink-primary);}
+.nm-nudge-txt .mono{font-family:var(--font-mono);color:var(--gold-300);font-weight:600;}
+[data-theme="light"] .nm-nudge-txt .mono{color:var(--gold-700);}
+.nm-nudge-cta{font-size:12px;font-weight:600;color:var(--teal-300);display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:none;border:none;}
+[data-theme="light"] .nm-nudge-cta{color:var(--teal-700);}
+
+/* Action row: nearest masjid + filters */
+.nm-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
+.nm-masjid{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:var(--r-full);background:var(--glass-bg);backdrop-filter:blur(20px);border:.5px solid rgba(26,154,161,.4);color:var(--ink-primary);font:600 13px var(--font-body);cursor:pointer;transition:all .3s var(--ease-reverent);min-height:44px;box-shadow:inset 0 1px 0 var(--glass-hi);}
+.nm-masjid:hover{transform:translateY(-2px);border-color:rgba(88,193,199,.6);box-shadow:0 10px 26px rgba(0,105,110,.2);}
+.nm-masjid .mi{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--teal-700),var(--teal-500));color:#fff;flex-shrink:0;}
+.nm-radius{margin-left:auto;font-size:11.5px;color:var(--ink-muted);display:inline-flex;align-items:center;gap:6px;}
+.nm-radius .mono{color:var(--ink-body);}
+@media(max-width:680px){.nm-radius{margin-left:0;}.nm-masjid{flex:1;justify-content:center;}}
+
+/* Filter chips */
+.nm-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px;scrollbar-width:none;-ms-overflow-style:none;}
+.nm-chips::-webkit-scrollbar{display:none;}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:var(--r-full);background:rgba(0,105,110,.06);border:.5px solid var(--line);color:var(--ink-muted);font:600 12.5px var(--font-body);cursor:pointer;transition:all .25s var(--ease-reverent);min-height:38px;white-space:nowrap;flex-shrink:0;}
+.chip:hover{color:var(--ink-primary);border-color:rgba(88,193,199,.4);}
+.chip{min-height:40px;}
+.chip.on{background:linear-gradient(135deg,#1A9AA1,#006E74);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(0,105,110,.4);}
+.chip svg{opacity:.85;}
+.chip .ct{font-family:var(--font-mono);font-size:10px;opacity:.8;}
+
+/* Safety band */
+.nm-safety{border-radius:var(--r-xl);padding:18px 20px;margin-bottom:20px;}
+.nm-safety-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.nm-safety-ico{width:34px;height:34px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:rgba(34,197,94,.1);color:#4ADE80;border:.5px solid rgba(34,197,94,.26);}
+[data-theme="light"] .nm-safety-ico{color:#15803D;}
+.nm-safety-h{font-size:13.5px;font-weight:600;color:var(--ink-primary);}
+.nm-safety-h .area-verdict{color:#4ADE80;}[data-theme="light"] .nm-safety-h .area-verdict{color:#15803D;}
+.nm-safety-sub{font-size:11.5px;color:var(--ink-muted);margin-top:1px;}
+.nm-signals{display:flex;gap:9px;flex-wrap:wrap;}
+.sig{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink-body);padding:7px 13px;border-radius:var(--r-full);background:rgba(0,105,110,.05);border:.5px solid var(--line);}
+.sig svg{color:var(--teal-300);flex-shrink:0;}[data-theme="light"] .sig svg{color:var(--teal-700);}
+.sig.warm svg{color:var(--gold-400);}[data-theme="light"] .sig.warm svg{color:var(--gold-700);}
+.nm-safety-note{margin-top:13px;font-size:10.5px;color:var(--ink-muted);display:flex;align-items:flex-start;gap:7px;line-height:1.5;}
+.nm-safety-note svg{flex-shrink:0;margin-top:1px;}
+
+/* Results grid: list + map */
+.nm-results{display:grid;grid-template-columns:1.04fr 0.96fr;gap:18px;align-items:start;}
+@media(max-width:920px){.nm-results{grid-template-columns:1fr;}}
+.nm-list-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;}
+.nm-list-title{font-family:var(--font-display);font-size:22px;font-weight:600;color:var(--ink-primary);}
+.nm-list-count{font-size:11.5px;color:var(--ink-muted);font-family:var(--font-mono);}
+.nm-list{display:flex;flex-direction:column;gap:12px;}
+
+/* Venue card */
+.nm-card{border-radius:var(--r-lg);padding:16px;display:flex;gap:14px;transition:transform .3s var(--ease-reverent),border-color .3s,box-shadow .3s;cursor:pointer;}
+.nm-card:hover{transform:translateY(-2px);border-color:rgba(26,154,161,.4);box-shadow:0 12px 32px rgba(0,105,110,.18);}
+.nm-card.hl{border-color:rgba(88,193,199,.6)!important;box-shadow:0 0 0 2px rgba(88,193,199,.18),0 12px 32px rgba(0,105,110,.2)!important;}
+.nm-ico{width:46px;height:46px;border-radius:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;}
+.nm-ico.t-teal{background:linear-gradient(135deg,var(--teal-700),var(--teal-500));}
+.nm-ico.t-terra{background:linear-gradient(135deg,var(--terra-400),var(--terra-700));}
+.nm-ico.t-gold{background:linear-gradient(135deg,var(--gold-500),var(--gold-700));}
+.nm-ico.t-sage{background:linear-gradient(135deg,var(--sage-400),var(--sage-700));}
+.nm-body{flex:1;min-width:0;}
+.nm-row1{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.nm-name{font-family:var(--font-display);font-size:17px;font-weight:600;color:var(--ink-primary);line-height:1.2;}
+.nm-type{font-size:11px;color:var(--ink-muted);margin-top:1px;}
+.nm-dist{text-align:right;flex-shrink:0;}
+.nm-dist .d{font-family:var(--font-mono);font-size:15px;font-weight:600;color:var(--ink-primary);}
+.nm-dist .w{font-size:10px;color:var(--ink-muted);font-family:var(--font-mono);}
+.nm-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;}
+.nm-tag{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:500;padding:3px 9px;border-radius:var(--r-full);background:rgba(0,105,110,.06);border:.5px solid var(--line);color:var(--ink-muted);}
+.nm-tag svg{width:9px;height:9px;}
+.nm-tag.open{background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.26);color:#4ADE80;}
+[data-theme="light"] .nm-tag.open{color:#15803D;}
+.nm-tag.late{background:rgba(197,160,89,.12);border-color:rgba(197,160,89,.3);color:var(--gold-300);}
+[data-theme="light"] .nm-tag.late{color:var(--gold-700);}
+.nm-tag.busy{background:rgba(199,127,78,.12);border-color:rgba(199,127,78,.3);color:var(--terra-500);}
+.nm-tag.closed{color:var(--ink-subtle);}
+.nm-tag.safe svg{color:var(--teal-300);}[data-theme="light"] .nm-tag.safe svg{color:var(--teal-700);}
+.nm-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:12px;border-top:.5px solid var(--line);flex-wrap:wrap;}
+.nm-price{font-size:11px;color:var(--ink-muted);}
+.nm-price .v{font-family:var(--font-mono);color:var(--ink-body);font-weight:600;font-size:12.5px;}
+.nm-price .cad{font-family:var(--font-mono);font-size:10px;}
+.nm-cardacts{display:flex;align-items:center;gap:7px;}
+.nm-act{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:var(--r-md);font:600 11.5px var(--font-body);cursor:pointer;border:.5px solid var(--line);background:rgba(0,105,110,.06);color:var(--teal-300);transition:all .25s;min-height:40px;}
+[data-theme="light"] .nm-act{color:var(--teal-700);}
+.nm-act:hover{border-color:rgba(88,193,199,.5);background:rgba(0,105,110,.12);}
+.nm-act.primary{background:linear-gradient(135deg,#1A9AA1,#006E74);color:#fff;border-color:transparent;box-shadow:0 3px 10px rgba(0,105,110,.35);}
+.nm-act.primary:hover{transform:translateY(-1px);}
+.nm-act.icon{padding:8px;width:40px;}
+.nm-act.saved{color:var(--gold-300);border-color:rgba(197,160,89,.45);background:rgba(197,160,89,.1);}
+[data-theme="light"] .nm-act.saved{color:var(--gold-700);}
+
+/* Map column */
+.nm-map-col{position:sticky;top:84px;}
+@media(max-width:920px){.nm-map-col{position:static;}}
+.nm-map{position:relative;border-radius:var(--r-xl);overflow:hidden;height:clamp(360px,60vh,560px);border:.5px solid var(--glass-border);box-shadow:inset 0 1px 0 var(--glass-hi),0 8px 32px rgba(0,42,44,.3);}
+.nm-leaflet{position:absolute;inset:0;width:100%;height:100%;background:var(--map-bg);}
+.leaflet-container{background:var(--map-bg);font-family:var(--font-body);}
+/* custom teardrop pin */
+.nm-mpin{width:26px;height:26px;position:relative;}
+.nm-mpin i{position:absolute;left:50%;top:0;width:24px;height:24px;margin-left:-12px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 3px 8px rgba(0,42,44,.4);border:2px solid #fff;}
+.nm-mpin b{position:absolute;left:50%;top:7px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff;}
+.pin-teal i{background:#1A9AA1;}.pin-terra i{background:#C77F4E;}.pin-gold i{background:#C5A059;}.pin-sage i{background:#7DA08A;}
+/* static fallback map */
+.nm-fallback{position:absolute;inset:0;background:var(--map-bg);overflow:hidden;}
+.nm-fallback svg.streets{position:absolute;inset:0;width:100%;height:100%;}
+.fb-pin{position:absolute;transform:translate(-50%,-100%);width:24px;height:30px;cursor:pointer;}
+.fb-pin .tear{width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 3px 8px rgba(0,42,44,.4);margin:0 auto;}
+.fb-pin .tear::after{content:'';position:absolute;left:50%;top:6px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#fff;}
+.fb-pin.pin-teal .tear{background:#1A9AA1;}.fb-pin.pin-terra .tear{background:#C77F4E;}.fb-pin.pin-gold .tear{background:#C5A059;}.fb-pin.pin-sage .tear{background:#7DA08A;}
+.fb-you{position:absolute;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:#5BC1C7;border:3px solid var(--surface-card);box-shadow:0 0 0 4px rgba(91,193,199,.3),0 2px 8px rgba(0,42,44,.4);}
+.nm-map-badge{position:absolute;top:12px;left:12px;z-index:600;display:inline-flex;align-items:center;gap:6px;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:var(--r-full);background:var(--glass-bg);backdrop-filter:blur(18px);border:.5px solid var(--glass-border);color:var(--ink-body);}
+.nm-attrib{position:absolute;bottom:0;right:0;z-index:600;font-size:9.5px;color:var(--ink-muted);background:var(--glass-bg);backdrop-filter:blur(10px);padding:3px 8px;border-radius:var(--r-sm) 0 0 0;border-top:.5px solid var(--line);border-left:.5px solid var(--line);}
+.nm-attrib a{color:var(--teal-300);}[data-theme="light"] .nm-attrib a{color:var(--teal-700);}
+.nm-legend{position:absolute;bottom:10px;left:10px;z-index:600;display:flex;flex-direction:column;gap:5px;background:var(--glass-bg);backdrop-filter:blur(18px);border:.5px solid var(--glass-border);border-radius:var(--r-md);padding:9px 11px;}
+.lg-item{display:flex;align-items:center;gap:7px;font-size:10px;color:var(--ink-body);}
+.lg-dot{width:9px;height:9px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:1px solid #fff;}
+.lg-dot.pin-teal{background:#1A9AA1;}.lg-dot.pin-terra{background:#C77F4E;}.lg-dot.pin-gold{background:#C5A059;}.lg-dot.pin-sage{background:#7DA08A;}
+
+/* CTA band */
+.nm-cta{margin-top:clamp(40px,6vw,64px);border-radius:var(--r-xl);padding:clamp(28px,5vw,48px);text-align:center;position:relative;overflow:hidden;}
+.nm-cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 120% at 50% 0%,rgba(0,105,110,.18),transparent 60%);pointer-events:none;}
+.nm-cta h3{font-family:var(--font-display);font-size:clamp(24px,3.4vw,36px);font-weight:600;letter-spacing:-.02em;color:var(--ink-primary);line-height:1.08;margin-bottom:12px;position:relative;}
+.nm-cta p{font-size:14px;color:var(--ink-muted);max-width:50ch;margin:0 auto 22px;position:relative;}
+.nm-cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;}
+
+/* honesty footnote */
+.nm-foot-note{margin-top:22px;font-size:11px;color:var(--ink-muted);display:flex;align-items:flex-start;gap:8px;line-height:1.55;border-radius:var(--r-md);padding:13px 15px;background:rgba(0,105,110,.04);border:.5px solid var(--line);}
+.nm-foot-note svg{flex-shrink:0;margin-top:1px;color:var(--teal-300);}[data-theme="light"] .nm-foot-note svg{color:var(--teal-700);}
+.nm-foot-note b{color:var(--ink-body);}
+
+/* toast */
+.nm-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);z-index:700;background:var(--glass-bg);backdrop-filter:blur(24px) saturate(1.6);border:.5px solid var(--glass-border);box-shadow:0 12px 36px rgba(0,42,44,.4);border-radius:var(--r-full);padding:11px 20px;font-size:12.5px;font-weight:500;color:var(--ink-primary);display:flex;align-items:center;gap:9px;opacity:0;visibility:hidden;transition:opacity .3s,transform .3s var(--ease-reverent),visibility .3s;max-width:90vw;}
+.nm-toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);}
+.nm-toast svg{color:var(--teal-300);flex-shrink:0;}[data-theme="light"] .nm-toast svg{color:var(--teal-700);}
+@media(max-width:900px){.nm-toast{bottom:96px;}}
+</style>
+</head>
+<body>
+
+<div class="bg-canvas" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- Header -->
+<header class="site-header" id="siteHeader">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="TravellyAi — home">
+        <span class="logo-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span><span class="brand-name">Travelly</span><span class="brand-ai">Ai</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a class="nav-link" href="planner.html">Plan</a>
+        <a class="nav-link" href="discover.html">Discover</a>
+        <a class="nav-link" href="workspace.html">My Trips</a>
+        <a class="nav-link" href="deals.html">Deals</a>
+        <a class="nav-link" href="insights.html">Insights</a>
+        <a class="nav-link has-badge" href="settings.html#plans">Premium</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="halal-toggle" id="halalToggle" type="button" aria-pressed="false" aria-label="Halal Mode" title="Halal Mode — off by default"><span class="htg-track" aria-hidden="true"><span class="htg-knob"></span></span><span class="htg-label">Halal Mode</span></button>
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch colour theme"></button>
+        <a class="btn-ghost btn-sm" href="onboarding.html">Sign in</a>
+        <a class="btn-primary btn-sm" href="planner.html">Plan a trip
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mm-head">
+    <span class="brand"><span class="logo-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span><span class="brand-name">Travelly</span><span class="brand-ai">Ai</span></span></span>
+    <button class="mm-close" id="mmClose" aria-label="Close menu">&times;</button>
+  </div>
+  <nav class="mm-links" aria-label="Mobile">
+    <a href="planner.html">Plan</a>
+    <a href="discover.html">Discover</a>
+    <a href="workspace.html">My Trips</a>
+    <a href="deals.html">Deals</a>
+    <a href="insights.html">Insights</a>
+    <a href="settings.html#plans">Premium</a>
+  </nav>
+  <div class="mm-actions">
+    <a class="btn-ghost btn-block" href="onboarding.html">Sign in</a>
+    <a class="btn-primary btn-block" href="planner.html">Plan a trip</a>
+  </div>
+</div>
+
+<div class="shell">
+<main class="nm-page">
+  <div class="container">
+
+    <!-- Location header -->
+    <section class="nm-loc glass reveal">
+      <div class="eyebrow nm-eyebrow"><span class="eyebrow-dot"></span>Near Me · Local support</div>
+      <div class="nm-loc-top">
+        <div class="nm-here">
+          <span class="nm-pin" aria-hidden="true"><span class="nm-ping"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <div>
+            <div class="nm-area" id="nmArea">Sultanahmet, Istanbul</div>
+            <div class="nm-context">
+              <span>On your trip · <span class="mono">Sep 1–7</span></span><span class="sep"></span>
+              <span class="mono">within 1.5 km</span><span class="sep"></span>
+              <span class="preview-chip"><span class="eyebrow-dot" style="width:4px;height:4px;animation:none"></span>Preview · example data</span>
+            </div>
+          </div>
+        </div>
+        <div class="nm-loc-actions">
+          <button class="nm-locbtn" id="useLocBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M22 12h-3M5 12H2M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12M19.07 19.07l-2.12-2.12M7.05 7.05 4.93 4.93"/></svg>
+            Use my location
+          </button>
+        </div>
+      </div>
+      <!-- city fallback (revealed if permission denied) -->
+      <div class="nm-cityfield" id="cityField">
+        <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+        <input type="text" id="cityInput" placeholder="Enter your city (e.g. Istanbul)" aria-label="Enter your city">
+        <button id="citySet">Use this city</button>
+        <span class="hint">Location permission is off — TravellyAi never tracks you in the background; this is a one-time check.</span>
+      </div>
+    </section>
+
+    <!-- Prayer nudge (gated · Halal Mode) -->
+    <div class="nm-nudge reveal" id="prayerNudge" role="status">
+      <span class="nm-nudge-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+      <div class="nm-nudge-txt"><b>Maghrib in <span class="mono">40 min</span></b> · the nearest mosque is <span class="mono">220 m</span> away — about a 3-minute walk.</div>
+      <button class="nm-nudge-cta" id="nudgeMasjid">Take me there
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+
+    <!-- Nearest masjid + radius -->
+    <div class="nm-actions reveal reveal-d1">
+      <button class="nm-masjid" id="nearestMasjid">
+        <span class="mi" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 7v6c0 5 8 9 8 9s8-4 8-9V7z"/><path d="M9 22V12h6v10"/></svg></span>
+        Nearest masjid now
+      </button>
+      <span class="nm-radius">Showing <span class="mono">11</span> places · radius <span class="mono">1.5 km</span></span>
+    </div>
+
+    <!-- Filter chips -->
+    <div class="nm-chips reveal reveal-d1" id="chipRow" role="tablist" aria-label="Place categories"></div>
+
+    <!-- Safety band -->
+    <section class="nm-safety glass reveal reveal-d2" aria-labelledby="safetyHead">
+      <div class="nm-safety-head">
+        <span class="nm-safety-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <div>
+          <div class="nm-safety-h" id="safetyHead">This area reads as <span class="area-verdict">generally safe</span> right now</div>
+          <div class="nm-safety-sub">Calm context to help you decide — not a guarantee. Based on available area signals.</div>
+        </div>
+      </div>
+      <div class="nm-signals">
+        <span class="sig"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Busy &amp; walkable until late</span>
+        <span class="sig warm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Well-lit main streets</span>
+        <span class="sig"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Tourist police &amp; transit nearby</span>
+        <span class="sig"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 7v6c0 5 8 9 8 9s8-4 8-9V7z"/></svg>Mosque &amp; pharmacy within 250 m</span>
+      </div>
+      <div class="nm-safety-note">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        Safety context is informational, never alarmist, and only shown where real signals exist — absence of a signal isn't a warning. Always use your own judgement.
+      </div>
+    </section>
+
+    <!-- Results: list + map -->
+    <section class="nm-results" aria-label="Nearby places">
+      <div class="nm-list-col reveal">
+        <div class="nm-list-head">
+          <h2 class="nm-list-title">Around you now</h2>
+          <span class="nm-list-count" id="listCount">11 places</span>
+        </div>
+        <div class="nm-list" id="nmList"></div>
+      </div>
+
+      <div class="nm-map-col reveal reveal-d1">
+        <div class="nm-map" id="nmMap">
+          <div class="nm-leaflet" id="map" style="display:none"></div>
+          <div class="nm-fallback" id="mapFallback" aria-label="Map of nearby places">
+            <svg class="streets" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="400" height="500" fill="var(--map-bg)"/>
+              <path d="M-20 180 H420" stroke="var(--map-water)" stroke-width="26" fill="none" opacity=".7"/>
+              <path d="M120 -20 V520" stroke="var(--line)" stroke-width="10" fill="none" opacity=".5"/>
+              <path d="M280 -20 V520" stroke="var(--line)" stroke-width="8" fill="none" opacity=".4"/>
+              <path d="M-20 320 H420" stroke="var(--line)" stroke-width="8" fill="none" opacity=".4"/>
+              <path d="M-20 90 H420" stroke="var(--line)" stroke-width="6" fill="none" opacity=".3"/>
+              <circle cx="320" cy="400" r="60" fill="var(--map-park)" opacity=".7"/>
+              <circle cx="60" cy="430" r="40" fill="var(--map-park)" opacity=".6"/>
+            </svg>
+          </div>
+          <div class="nm-map-badge" id="mapBadge">Map preview</div>
+          <div class="nm-legend" aria-hidden="true">
+            <span class="lg-item"><span class="lg-dot pin-teal"></span>Mosque · transit</span>
+            <span class="lg-item"><span class="lg-dot pin-terra"></span>Halal food</span>
+            <span class="lg-item"><span class="lg-dot pin-gold"></span>Shops · hotels</span>
+            <span class="lg-item"><span class="lg-dot pin-sage"></span>Health · essentials</span>
+          </div>
+          <div class="nm-attrib">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="nm-foot-note reveal">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      <span><b>Honest preview:</b> places, distances and prices are example data for this mockup — live results come from OpenStreetMap, MosqueFinder and our Halal Core in v1.x. We never invent a venue, a prayer time, or a price. <b>Halal scores and prayer nudges show only with Halal Mode on</b>; “Nearest masjid now” works either way. Location is checked once, on your tap — never tracked or stored.</span>
+    </div>
+
+    <!-- CTA -->
+    <section class="nm-cta glass reveal" aria-labelledby="ctaHead">
+      <h3 id="ctaHead">Out exploring? <span class="grad">Keep it on your map.</span></h3>
+      <p>Save the spots you like and TravellyAi folds them into your trip workspace — with walking times, prayer windows and the true cost already worked out.</p>
+      <div class="nm-cta-row">
+        <a class="btn-primary" href="workspace.html">Open my trip
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn-ghost" href="discover.html">Discover more</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="ft-links-row" style="margin-bottom:22px;">
+      <a href="planner.html">Plan</a><a href="discover.html">Discover</a><a href="deals.html">Deals</a>
+      <a href="insights.html">Insights</a><a href="umrah.html">Hajj &amp; Umrah</a><a href="trust-center.html">Trust &amp; safety</a><a href="trust/privacy.html">Privacy</a>
+    </div>
+    <div class="ft-bottom">
+      <span class="ft-copy">© 2026 TravellyAi · All rights reserved. · Nearby data © OpenStreetMap contributors · example preview.</span>
+      <span class="ft-family">Part of the IslamicInfo Family →
+        <a href="https://islamicinfo.org" target="_blank" rel="noopener">IslamicInfo.org</a>·
+        <a href="https://quranlyai.com" target="_blank" rel="noopener">QuranlyAI</a>·
+        <a href="https://mosquefinder.net" target="_blank" rel="noopener">MosqueFinder</a>
+      </span>
+    </div>
+  </div>
+</footer>
+</div><!-- /shell -->
+
+<!-- Mobile bottom nav (Map slot active · D-011) -->
+<nav class="m-bottom" aria-label="Mobile primary">
+  <div class="m-bottom-inner">
+    <a class="m-item" href="discover.html" aria-label="Discover"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6 6-2z"/></svg>Discover</a>
+    <a class="m-item" href="workspace.html" aria-label="Trips"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Trips</a>
+    <a class="m-fab" href="planner.html" aria-label="Plan a new trip"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></a>
+    <a class="m-item active" href="near-me.html" aria-label="Map"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 3 4 5v16l5-2 6 2 5-2V3l-5 2-6-2z"/><path d="M9 3v16M15 5v16"/></svg>Map</a>
+    <a class="m-item" href="settings.html" aria-label="Profile"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</a>
+  </div>
+</nav>
+
+<div class="nm-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   T25 Near Me — local travel support (flagship v0)
+   Vanilla JS + Leaflet/OSM. Example data — preview, not live.
+   Honesty gates: absence ≠ none (never fabricate venues/prayer/
+   price); non-alarmist safety; OSM attribution always visible;
+   halal food chips + prayer nudge only with Halal Mode on;
+   "Nearest masjid now" works regardless. One-shot geolocation,
+   permission-denied → city fallback, no coords persisted.
+   ============================================================ */
+
+/* ---------- Theme ---------- */
+function themeIcon(t){return t==='dark'?'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>':'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';}
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);var b=document.getElementById('themeToggle');if(b)b.innerHTML=themeIcon(t);}
+document.getElementById('themeToggle').addEventListener('click',function(){var c=document.documentElement.getAttribute('data-theme')||'dark';var n=c==='dark'?'light':'dark';try{localStorage.setItem('islamicinfo-theme',n);}catch(e){}applyTheme(n);});
+applyTheme(document.documentElement.getAttribute('data-theme')||'dark');
+
+/* ---------- Header scroll ---------- */
+var hdr=document.getElementById('siteHeader');
+window.addEventListener('scroll',function(){hdr.classList.toggle('scrolled',window.scrollY>10);},{passive:true});
+
+/* ---------- Mobile menu ---------- */
+var mm=document.getElementById('mobileMenu');
+document.getElementById('hamburger').addEventListener('click',function(){mm.classList.add('open');mm.setAttribute('aria-hidden','false');this.setAttribute('aria-expanded','true');});
+document.getElementById('mmClose').addEventListener('click',function(){mm.classList.remove('open');mm.setAttribute('aria-hidden','true');document.getElementById('hamburger').setAttribute('aria-expanded','false');});
+mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open');});});
+
+/* ---------- Toast ---------- */
+var toastEl=document.getElementById('toast'),toastT;
+function toast(msg){toastEl.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'+msg;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('show');},2600);}
+
+/* ---------- Currency (USD base · + CAD) ---------- */
+var CAD_RATE=1.37;
+function usd(n){return '$'+Math.round(n).toLocaleString();}
+function cad(n){return 'C$'+Math.round(n*CAD_RATE).toLocaleString();}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+/* ---------- Halal Mode (universal-first; gates halal food + prayer nudge) ---------- */
+var VEC={};try{VEC=JSON.parse(localStorage.getItem('travellyai-onboarding'))||{};}catch(e){}
+var halalMode=!!VEC.halal_mode;
+function setHalalMode(on,persist){
+  halalMode=on;
+  var b=document.getElementById('halalToggle');if(b)b.setAttribute('aria-pressed',on?'true':'false');
+  if(persist){VEC.halal_mode=on;try{localStorage.setItem('travellyai-onboarding',JSON.stringify(VEC));}catch(e){}}
+  document.getElementById('prayerNudge').classList.toggle('show',on);   // prayer nudge gated
+  renderChips();renderList();
+}
+document.getElementById('halalToggle').addEventListener('click',function(){setHalalMode(!halalMode,true);});
+
+/* ---------- Data: example nearby venues (Sultanahmet, Istanbul) ----------
+   [id, name, cat, typeLabel, lat, lng, dist_m, walk_min, pin,
+    open(open|late|busy|closed), safety, hcs(food/mosque|null), tags[],
+    priceUSD(null=no price), hours, phone] */
+var V=[
+ ['mosque','Blue Mosque (Sultan Ahmed)','mosque','Mosque · prayer hall',41.0054,28.9768,210,3,'teal','open','Well-lit',96,['Wudu facilities','Women’s section','Step-free entry'],null,'Open · prayer times posted','+90 212 000 0001'],
+ ['musalla','Sirkeci Prayer Room','prayer','Prayer room (musalla)',41.0096,28.9772,180,2,'teal','open','Inside station',null,['Quiet','Mats provided','Near platform'],null,'Open 06:00–23:00',''],
+ ['food1','Deraliye Ottoman Cuisine','food','Halal restaurant',41.0072,28.9776,160,2,'terra','open','Busy street',94,['Halal-certified','Family-friendly','No alcohol'],38,'Open · until 23:00','+90 212 000 0002'],
+ ['food2','Sultanahmet Köftecisi','food','Halal · kebab & köfte',41.0061,28.9779,240,3,'terra','late','Well-lit',90,['Halal','Quick bite','Veg options'],16,'Open late · until 01:00','+90 212 000 0003'],
+ ['cafe','Türk Kahvesi Köşkü','cafe','Café',41.0083,28.9760,300,4,'terra','open','Quiet lane',null,['Turkish coffee','Wi-Fi','Outdoor seats'],9,'Open · until 22:00',''],
+ ['pharmacy','Sultanahmet Eczanesi','pharmacy','Pharmacy',41.0069,28.9785,150,2,'sage','open','Main street',null,['English spoken','Step-free','Card accepted'],null,'Open · until 19:00','+90 212 000 0004'],
+ ['atm','Ziraat ATM','atm','ATM · cash',41.0090,28.9790,120,2,'sage','open','Bank lobby',null,['24/7 access','Multi-currency','Indoor'],null,'24 hours',''],
+ ['transport','Sultanahmet Tram (T1)','transport','Tram stop · transit',41.0058,28.9774,190,2,'teal','open','Staffed',null,['Step-free','Frequent','To airport link'],2,'Runs 06:00–24:00',''],
+ ['mall','Grand Bazaar','mall','Shopping · bazaar',41.0106,28.9680,650,8,'gold','busy','Patrolled',null,['Covered','4000+ shops','Card &amp; cash'],null,'Open · until 19:00',''],
+ ['hotel','Neorion Hotel','hotel','Hotel · stay',41.0118,28.9772,520,7,'gold','open','Well-lit',null,['Halal breakfast','24h desk','Family rooms'],140,'Reception 24h','+90 212 000 0005'],
+ ['hospital','Sultanahmet Polyclinic','hospital','Clinic · medical',41.0042,28.9758,420,6,'sage','open','Main road',null,['Walk-in','English spoken','Pharmacy on-site'],null,'Open · until 20:00','+90 212 000 0006']
+];
+
+var CATS=[
+ ['all','All','<circle cx="12" cy="12" r="9"/>'],
+ ['food','Halal food','<path d="M4 3v18M4 9h6M10 3v6a3 3 0 0 1-6 0M18 3c-1.5 0-3 1.5-3 5s1.5 5 3 5v8"/>'],
+ ['mosque','Mosques','<path d="M12 2 4 7v6c0 5 8 9 8 9s8-4 8-9V7z"/>'],
+ ['cafe','Cafés','<path d="M18 8h1a3 3 0 0 1 0 6h-1M3 8h15v5a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/>'],
+ ['mall','Shopping','<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/>'],
+ ['pharmacy','Pharmacy','<path d="M12 7v10M7 12h10M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>'],
+ ['atm','ATM','<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>'],
+ ['transport','Transport','<rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 11h16M8 21l2-4M16 21l-2-4"/>'],
+ ['fuel','Fuel · EV','<path d="M3 22V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v18M3 12h10M16 8l3 3v7a2 2 0 0 1-4 0"/>'],
+ ['hotel','Hotels','<path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/>'],
+ ['hospital','Health','<path d="M12 7v10M7 12h10"/><rect x="3" y="3" width="18" height="18" rx="2"/>']
+];
+
+/* ---------- State ---------- */
+var cat='all';
+var saved={};
+var hlId=null;
+var reduceMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function inCat(v){return cat==='all'||v[2]===cat||(cat==='mosque'&&v[2]==='prayer');}
+function visible(){return V.filter(inCat);}
+
+/* ---------- Icons per category ---------- */
+var ICO={
+ mosque:'<path d="M12 2 4 7v6c0 5 8 9 8 9s8-4 8-9V7z"/><path d="M9 22V12h6v10"/>',
+ prayer:'<path d="M12 2 4 7v6c0 5 8 9 8 9s8-4 8-9V7z"/>',
+ food:'<path d="M4 3v18M4 9h6M10 3v6a3 3 0 0 1-6 0M18 3c-1.5 0-3 1.5-3 5s1.5 5 3 5v8"/>',
+ cafe:'<path d="M18 8h1a3 3 0 0 1 0 6h-1M3 8h15v5a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/>',
+ mall:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/>',
+ pharmacy:'<path d="M12 7v10M7 12h10"/><rect x="3" y="3" width="18" height="18" rx="2"/>',
+ atm:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+ transport:'<rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 11h16M8 21l2-4M16 21l-2-4"/>',
+ hotel:'<path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/>',
+ hospital:'<path d="M12 7v10M7 12h10"/><rect x="3" y="3" width="18" height="18" rx="2"/>'
+};
+function svg(p,sw){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(sw||2)+'" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';}
+
+/* ---------- Render chips ---------- */
+function renderChips(){
+  document.getElementById('chipRow').innerHTML=CATS.map(function(c){
+    var n=c[0]==='all'?V.length:V.filter(function(v){return v[2]===c[0]||(c[0]==='mosque'&&v[2]==='prayer');}).length;
+    var dis=n===0?' style="opacity:.45"':'';
+    return '<button class="chip'+(cat===c[0]?' on':'')+'" role="tab" aria-selected="'+(cat===c[0])+'" data-c="'+c[0]+'"'+dis+'><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+c[2]+'</svg>'+esc(c[1])+'<span class="ct">'+n+'</span></button>';
+  }).join('');
+  document.getElementById('chipRow').querySelectorAll('.chip').forEach(function(b){
+    b.addEventListener('click',function(){cat=this.dataset.c;hlId=null;renderChips();renderList();drawPins();});
+  });
+}
+
+/* ---------- Render list ---------- */
+function openTag(state){
+  var map={open:['open','Open now'],late:['late','Open late'],busy:['busy','Busy now'],closed:['closed','Closed']};
+  var m=map[state]||map.open;
+  return '<span class="nm-tag '+m[0]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/></svg>'+m[1]+'</span>';
+}
+function venueCard(v){
+  var isFood=v[2]==='food',isMosque=v[2]==='mosque'||v[2]==='prayer';
+  var hcs='';
+  if(halalMode){
+    if(isFood&&v[11]!=null)hcs='<span class="hcs"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Halal '+v[11]+'</span>';
+    else if(isFood)hcs='<span class="hcs neutral"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Not yet scored</span>';
+  }
+  var tags=v[12].slice(0,3).map(function(t){return '<span class="nm-tag">'+t+'</span>';}).join('');
+  var safety=v[10]?'<span class="nm-tag safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'+esc(v[10])+'</span>':'';
+  var price=v[13]!=null?'<div class="nm-price">≈ from <span class="v">'+usd(v[13])+'</span> <span class="cad">'+cad(v[13])+'</span></div>':'<div class="nm-price">'+esc(v[14])+'</div>';
+  var isSaved=!!saved[v[0]];
+  var phone=v[15]?'<button class="nm-act icon" data-call="'+esc(v[15])+'" aria-label="Call '+esc(v[1])+'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>':'';
+  return '<article class="nm-card glass'+(hlId===v[0]?' hl':'')+'" data-id="'+v[0]+'">'+
+    '<span class="nm-ico t-'+v[8]+'" aria-hidden="true">'+svg(ICO[v[2]]||ICO.atm)+'</span>'+
+    '<div class="nm-body">'+
+      '<div class="nm-row1"><div><div class="nm-name">'+esc(v[1])+'</div><div class="nm-type">'+esc(v[3])+'</div></div>'+
+        '<div class="nm-dist"><div class="d mono">'+(v[6]<1000?v[6]+' m':(v[6]/1000).toFixed(1)+' km')+'</div><div class="w mono">'+v[7]+' min walk</div></div></div>'+
+      '<div class="nm-tags">'+openTag(v[9])+safety+hcs+tags+'</div>'+
+      '<div class="nm-foot">'+price+
+        '<div class="nm-cardacts">'+phone+
+          '<button class="nm-act icon'+(isSaved?' saved':'')+'" data-save="'+v[0]+'" aria-label="Save '+esc(v[1])+'" aria-pressed="'+isSaved+'"><svg width="14" height="14" viewBox="0 0 24 24" fill="'+(isSaved?'currentColor':'none')+'" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>'+
+          '<button class="nm-act primary" data-dir="'+esc(v[1])+'">Directions</button>'+
+        '</div>'+
+      '</div>'+
+    '</div></article>';
+}
+function renderList(){
+  var list=visible();
+  document.getElementById('nmList').innerHTML=list.length?list.map(venueCard).join(''):'<div class="nm-foot-note" style="margin:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>No nearby data in this category — we won’t invent places. Try another filter or widen the radius.</span></div>';
+  document.getElementById('listCount').textContent=list.length+' place'+(list.length!==1?'s':'');
+  document.getElementById('nmList').querySelectorAll('.nm-card').forEach(function(card){
+    card.addEventListener('click',function(e){
+      if(e.target.closest('.nm-act'))return;
+      hlId=this.dataset.id;focusVenue(hlId);
+    });
+  });
+  document.getElementById('nmList').querySelectorAll('[data-save]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var id=this.dataset.save;saved[id]=!saved[id];toast(saved[id]?'Saved to your trip':'Removed');renderList();});});
+  document.getElementById('nmList').querySelectorAll('[data-dir]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();window.open('https://www.openstreetmap.org/search?query='+encodeURIComponent(this.dataset.dir+' Istanbul'),'_blank','noopener');});});
+  document.getElementById('nmList').querySelectorAll('[data-call]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();window.location.href='tel:'+this.dataset.call.replace(/\s/g,'');});});
+}
+
+/* ---------- Map (Leaflet if available, else static fallback) ---------- */
+var lmap=null,markers={};
+function bbox(){var la=V.map(function(v){return v[4];}),lo=V.map(function(v){return v[5];});return {minLa:Math.min.apply(null,la),maxLa:Math.max.apply(null,la),minLo:Math.min.apply(null,lo),maxLo:Math.max.apply(null,lo)};}
+function pinHTML(v){return '<div class="nm-mpin pin-'+v[8]+'"><i></i><b></b></div>';}
+function initMap(){
+  if(typeof L==='undefined'){drawFallback();return;}
+  try{
+    document.getElementById('map').style.display='block';
+    document.getElementById('mapFallback').style.display='none';
+    document.getElementById('mapBadge').textContent='Live map · OSM';
+    var b=bbox();
+    lmap=L.map('map',{zoomControl:true,attributionControl:true,scrollWheelZoom:false}).setView([(b.minLa+b.maxLa)/2,(b.minLo+b.maxLo)/2],15);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(lmap);
+    V.forEach(function(v){
+      var ic=L.divIcon({className:'',html:pinHTML(v),iconSize:[26,26],iconAnchor:[13,24],popupAnchor:[0,-22]});
+      var m=L.marker([v[4],v[5]],{icon:ic}).addTo(lmap);
+      m.bindPopup('<b>'+esc(v[1])+'</b><br>'+esc(v[3])+' · '+(v[6]<1000?v[6]+' m':(v[6]/1000).toFixed(1)+' km'));
+      m.on('click',function(){hlId=v[0];renderList();var c=document.querySelector('.nm-card[data-id="'+v[0]+'"]');if(c)c.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'center'});});
+      markers[v[0]]=m;
+    });
+    setTimeout(function(){lmap.invalidateSize();},120);
+  }catch(err){drawFallback();}
+}
+function drawFallback(){
+  document.getElementById('map').style.display='none';
+  document.getElementById('mapFallback').style.display='block';
+  document.getElementById('mapBadge').textContent='Map preview';
+  drawPins();
+}
+function drawPins(){
+  if(lmap)return; // Leaflet handles its own markers
+  var fb=document.getElementById('mapFallback');
+  fb.querySelectorAll('.fb-pin,.fb-you').forEach(function(n){n.remove();});
+  var b=bbox(),padLa=(b.maxLa-b.minLa)*0.16||0.001,padLo=(b.maxLo-b.minLo)*0.16||0.001;
+  var minLa=b.minLa-padLa,maxLa=b.maxLa+padLa,minLo=b.minLo-padLo,maxLo=b.maxLo+padLo;
+  // "you" marker at centroid
+  var cy=(b.minLa+b.maxLa)/2,cx=(b.minLo+b.maxLo)/2;
+  var you=document.createElement('div');you.className='fb-you';
+  you.style.left=((cx-minLo)/(maxLo-minLo)*100)+'%';you.style.top=((maxLa-cy)/(maxLa-minLa)*100)+'%';
+  fb.appendChild(you);
+  visible().forEach(function(v){
+    var p=document.createElement('button');p.className='fb-pin pin-'+v[8]+(hlId===v[0]?' hl':'');
+    p.style.left=((v[5]-minLo)/(maxLo-minLo)*100)+'%';p.style.top=((maxLa-v[4])/(maxLa-minLa)*100)+'%';
+    p.setAttribute('aria-label',v[1]);p.innerHTML='<span class="tear"></span>';
+    p.addEventListener('click',function(){hlId=v[0];renderList();var c=document.querySelector('.nm-card[data-id="'+v[0]+'"]');if(c)c.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'center'});});
+    fb.appendChild(p);
+  });
+}
+function focusVenue(id){
+  renderList();
+  var v=V.filter(function(x){return x[0]===id;})[0];if(!v)return;
+  if(lmap&&markers[id]){lmap.panTo([v[4],v[5]]);markers[id].openPopup();}
+  else drawPins();
+}
+
+/* ---------- Nearest masjid (D-011 · works regardless of Halal Mode) ---------- */
+function nearestMasjid(){
+  var mosques=V.filter(function(v){return v[2]==='mosque'||v[2]==='prayer';}).sort(function(a,b){return a[6]-b[6];});
+  if(!mosques.length){toast('No nearby mosque data');return;}
+  var m=mosques[0];cat='all';hlId=m[0];renderChips();renderList();
+  toast('Nearest: '+m[1]+' · '+m[6]+' m');
+  focusVenue(m[0]);
+  var c=document.querySelector('.nm-card[data-id="'+m[0]+'"]');if(c)c.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'center'});
+}
+document.getElementById('nearestMasjid').addEventListener('click',nearestMasjid);
+document.getElementById('nudgeMasjid').addEventListener('click',nearestMasjid);
+
+/* ---------- One-shot geolocation (no persistence, permission-denied fallback) ---------- */
+document.getElementById('useLocBtn').addEventListener('click',function(){
+  if(!navigator.geolocation){revealCity();return;}
+  var btn=this;btn.disabled=true;btn.style.opacity='.7';
+  navigator.geolocation.getCurrentPosition(
+    function(){ /* coords intentionally NOT read, stored, or logged in this preview */
+      btn.disabled=false;btn.style.opacity='1';
+      document.getElementById('cityField').classList.remove('show');
+      toast('Located — showing example places nearby');
+    },
+    function(){ btn.disabled=false;btn.style.opacity='1';revealCity(); },
+    {enableHighAccuracy:false,timeout:8000,maximumAge:600000}
+  );
+});
+function revealCity(){document.getElementById('cityField').classList.add('show');document.getElementById('cityInput').focus();}
+document.getElementById('citySet').addEventListener('click',function(){
+  var c=(document.getElementById('cityInput').value||'').trim();
+  if(!c)return;
+  document.getElementById('nmArea').textContent=c;
+  document.getElementById('cityField').classList.remove('show');
+  toast('Showing example places in '+c);
+});
+document.getElementById('cityInput').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('citySet').click();});
+
+/* ---------- Reveal ---------- */
+(function(){
+  document.documentElement.classList.add('js-ready');
+  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight&&r.bottom>0)el.classList.add('in');else ro.observe(el);});
+  window.addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});},200);});
+})();
+
+/* ---------- Init ---------- */
+setHalalMode(halalMode,false);
+renderChips();renderList();drawFallback();
+window.addEventListener('load',function(){initMap();});
+</script>
+</body>
+</html>

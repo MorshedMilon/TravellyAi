@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WIREFRAME · Settings &amp; Plans (T20) · TravellyAi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* TravellyAI wireframe tokens — inlined from wf.css so each page is self-contained (CLAUDE §3). */
+:root{--teal-900:#0F2A2C;--teal-800:#003F44;--teal-700:#00696e;--teal-500:#2ca4ab;--teal-300:#6AD7DE;--teal-50:#EAF5F5;--gold-700:#9A7C3F;--gold-500:#C5A059;--gold-300:#E2C896;--gold-50:#FBF6EA;--terracotta:#C77F4E;--sage:#7DA08A;--font-serif:'Cormorant Garamond',Georgia,serif;--font-sans:'Inter',-apple-system,sans-serif;--font-mono:'JetBrains Mono',monospace;--r-sm:8px;--r-md:12px;--r-lg:18px;--r-xl:24px;--r-pill:999px;--shadow-sm:0 1px 2px rgba(0,42,44,.04),0 1px 3px rgba(0,42,44,.04);--shadow-md:0 4px 16px rgba(0,42,44,.06),0 1px 3px rgba(0,42,44,.04);--shadow-lg:0 12px 40px rgba(0,42,44,.08),0 4px 12px rgba(0,42,44,.05);--shadow-glow:0 8px 32px rgba(0,105,110,.18)}
+:root[data-theme="light"]{--bg:#F4F7F7;--bg-card:#FAFBFB;--surface:#FFFFFF;--ink-900:#0F2A2C;--ink-700:#243738;--ink-500:#3d494a;--ink-400:#6d797a;--ink-300:#9DA8A9;--ink-200:#D4DCDC;--ink-100:#EEF2F2;--hairline:rgba(0,42,44,.08);--hairline-soft:rgba(0,42,44,.06);--hairline-teal:rgba(0,105,110,.15);--hairline-teal-2:rgba(0,105,110,.10);--tint-teal-bg:#EAF5F5;--tint-teal-fg:#00696e;--tint-gold-bg:#FBF6EA;--tint-gold-fg:#9A7C3F;--tint-terra-bg:rgba(199,127,78,.12);--tint-terra-fg:#C77F4E;--tint-sage-bg:rgba(125,160,138,.14);--tint-sage-fg:#5F8570;--accent-teal:#00696e;--accent-gold:#9A7C3F;--glass-nav:rgba(255,255,255,.85);--glass-card:rgba(255,255,255,.65);--glass-card-border:rgba(0,105,110,.15);--glass-pill:rgba(255,255,255,.70);color-scheme:light}
+:root[data-theme="dark"]{--bg:#07181A;--bg-card:#0C2123;--surface:#102B2D;--ink-900:#ECF6F6;--ink-700:#CFDCDC;--ink-500:#A6B8B8;--ink-400:#7F9192;--ink-300:#56696A;--ink-200:#2A4042;--ink-100:#173032;--hairline:rgba(255,255,255,.09);--hairline-soft:rgba(255,255,255,.06);--hairline-teal:rgba(0,150,160,.24);--hairline-teal-2:rgba(0,150,160,.16);--tint-teal-bg:rgba(44,164,171,.16);--tint-teal-fg:#6AD7DE;--tint-gold-bg:rgba(197,160,89,.16);--tint-gold-fg:#E2C896;--tint-terra-bg:rgba(199,127,78,.20);--tint-terra-fg:#DDA67E;--tint-sage-bg:rgba(125,160,138,.20);--tint-sage-fg:#9EC0AB;--accent-teal:#6AD7DE;--accent-gold:#E2C896;--glass-nav:rgba(8,22,24,.82);--glass-card:rgba(8,22,24,.66);--glass-card-border:rgba(0,150,160,.22);--glass-pill:rgba(12,33,35,.66);--shadow-sm:0 1px 2px rgba(0,0,0,.25),0 1px 3px rgba(0,0,0,.25);--shadow-md:0 4px 16px rgba(0,0,0,.32),0 1px 3px rgba(0,0,0,.30);--shadow-lg:0 18px 50px rgba(0,0,0,.50),0 6px 16px rgba(0,0,0,.35);--shadow-glow:0 8px 32px rgba(0,150,160,.28);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink-900);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;transition:background .3s ease,color .3s ease}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}.section{padding:56px 0}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-teal);font-weight:600;margin-bottom:12px}
+.section-label::before{content:'';width:24px;height:1px;background:var(--gold-500)}
+.section-title{font-family:var(--font-serif);font-size:34px;font-weight:600;color:var(--ink-900);letter-spacing:-.015em;line-height:1.1;margin-bottom:10px}
+.section-title em{color:var(--gold-500);font-style:italic;font-weight:500}
+.section-sub{font-size:15px;color:var(--ink-400);max-width:560px;line-height:1.6}.mono{font-family:var(--font-mono)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 16px;border-radius:var(--r-pill);font-family:var(--font-sans);font-size:12.5px;font-weight:500;border:none;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-1px)}.btn-lg{padding:12px 22px;font-size:14px}
+.btn-ghost{background:transparent;color:var(--ink-700)}.btn-ghost:hover{color:var(--accent-teal)}
+.btn-outline{background:var(--glass-pill);color:var(--accent-teal);border:.5px solid var(--hairline-teal);backdrop-filter:blur(8px)}
+.btn-primary{background:linear-gradient(135deg,var(--teal-700),var(--teal-500));color:#fff;box-shadow:0 2px 8px rgba(0,105,110,.25)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-500),var(--gold-700));color:#fff;box-shadow:0 2px 8px rgba(154,124,63,.25)}.arr{width:13px;height:13px}
+.tile{width:36px;height:36px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--tint-teal-bg);color:var(--tint-teal-fg)}
+.tile.gold{background:var(--tint-gold-bg);color:var(--tint-gold-fg)}.tile.terra{background:var(--tint-terra-bg);color:var(--tint-terra-fg)}.tile.sage{background:var(--tint-sage-bg);color:var(--tint-sage-fg)}
+.ico{stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--surface);border:.5px solid var(--hairline);border-radius:var(--r-lg);padding:22px 20px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:var(--r-pill);background:var(--glass-pill);border:.5px solid var(--hairline-teal);font-size:11px;font-weight:500;color:var(--accent-teal)}
+.hr{height:.5px;background:var(--hairline);border:none;margin:16px 0}
+.nav-outer{position:sticky;top:0;z-index:100;background:var(--glass-nav);backdrop-filter:blur(14px) saturate(1.5);border-bottom:.5px solid var(--hairline-teal-2)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--teal-700),var(--teal-500));display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,105,110,.25);color:#fff;position:relative}
+.logo-mark::after{content:'';position:absolute;top:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:var(--gold-500);border:1.5px solid var(--surface)}
+.logo-text{font-family:var(--font-serif);font-size:19px;font-weight:600;color:var(--ink-900);letter-spacing:-.01em}.logo-text em{color:var(--gold-500);font-style:italic;font-weight:500}
+.nav-links{display:flex;gap:26px;font-size:13px;color:var(--ink-500)}.nav-links a{position:relative;padding-bottom:4px}.nav-links a:hover{color:var(--ink-900)}
+.nav-links a.active{color:var(--accent-teal);font-weight:500}.nav-links a.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1.5px;background:var(--gold-500)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.theme-toggle{width:34px;height:34px;border-radius:var(--r-pill);display:flex;align-items:center;justify-content:center;background:var(--glass-pill);border:.5px solid var(--hairline-teal);color:var(--ink-700);cursor:pointer}
+.theme-toggle:hover{color:var(--accent-teal)}.theme-toggle .moon{display:none}:root[data-theme="dark"] .theme-toggle .sun{display:none}:root[data-theme="dark"] .theme-toggle .moon{display:block}
+@media(max-width:900px){.nav-links{display:none}}
+.ft{background:var(--bg-card);border-top:.5px solid var(--hairline);margin-top:48px}
+.ft-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0 32px;border-top:.5px solid var(--hairline-soft);font-size:12px;color:var(--ink-400)}
+.wf-banner{background:repeating-linear-gradient(45deg,rgba(199,127,78,.10),rgba(199,127,78,.10) 10px,transparent 10px,transparent 20px);border-bottom:.5px solid var(--hairline);padding:8px 0}
+.wf-banner .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-500)}
+.wf-banner b{font-family:var(--font-mono);font-size:11px;color:var(--terracotta)}
+.wf-banner .wf-id{font-family:var(--font-mono);background:var(--tint-terra-bg);color:var(--tint-terra-fg);padding:2px 8px;border-radius:var(--r-pill);font-size:10px;font-weight:600}
+.wf-note{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.5;color:var(--ink-400);background:var(--tint-gold-bg);border-left:2px solid var(--gold-500);border-radius:6px;padding:8px 10px;margin:8px 0}
+.wf-note b{color:var(--accent-gold);font-weight:600}
+.wf-ref{font-family:var(--font-mono);font-size:10px;color:var(--accent-teal);background:var(--tint-teal-bg);padding:1px 6px;border-radius:4px;white-space:nowrap}
+</style>
+<style>
+  .st-wrap{max-width:880px;margin:0 auto;padding:24px 32px;display:grid;grid-template-columns:200px 1fr;gap:24px}
+  .side-nav{display:flex;flex-direction:column;gap:2px;position:sticky;top:80px;height:fit-content}
+  .sl{padding:9px 12px;border-radius:var(--r-md);font-size:13px;color:var(--ink-500)}
+  .sl.sel{background:var(--tint-teal-bg);color:var(--tint-teal-fg);font-weight:600}
+  .panel{background:var(--surface);border:.5px solid var(--hairline);border-radius:var(--r-lg);padding:18px 20px;margin-bottom:14px}
+  .panel h3{font-family:var(--font-serif);font-size:18px;font-weight:600;margin-bottom:2px}
+  .panel .sub{font-size:12px;color:var(--ink-400);margin-bottom:14px}
+  .row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:.5px solid var(--hairline-soft)}
+  .row:last-child{border-bottom:none}
+  .row .lbl{font-size:13px;color:var(--ink-700)}.row .lbl small{display:block;font-size:11px;color:var(--ink-400);margin-top:2px}
+  .seg{display:flex;border:.5px solid var(--hairline-teal);border-radius:var(--r-pill);overflow:hidden}
+  .seg span{padding:6px 13px;font-size:11.5px;color:var(--ink-500);border-right:.5px solid var(--hairline-teal)}
+  .seg span:last-child{border-right:none}.seg span.sel{background:linear-gradient(135deg,var(--teal-700),var(--teal-500));color:#fff;font-weight:600}
+  .switch{width:40px;height:22px;border-radius:var(--r-pill);background:var(--teal-700);position:relative;flex-shrink:0}
+  .switch::after{content:'';position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;background:#fff}
+  .switch.off{background:var(--ink-200)}.switch.off::after{left:2px;right:auto}
+  .plan{border:.5px solid var(--hairline);border-radius:var(--r-md);padding:14px;display:flex;justify-content:space-between;align-items:center}
+  .plan.pro{border-color:var(--gold-500);background:var(--tint-gold-bg)}
+  .plan .pt{font-family:var(--font-serif);font-size:16px;font-weight:600}
+  .plan .pp{font-family:var(--font-mono);font-size:13px;color:var(--accent-teal)}
+  @media(max-width:720px){.st-wrap{grid-template-columns:1fr}.side-nav{flex-direction:row;flex-wrap:wrap;position:static}}
+</style>
+</head>
+<body>
+<div class="wf-banner"><div class="wrap"><span class="wf-id">WIREFRAME</span><b>settings.html</b>
+  <span>· <span class="wf-ref">T20 · Settings, Plans &amp; Trust</span> · MVP 🟢 · account, constraints, theme, premium</span></div></div>
+
+<div class="nav-outer"><div class="wrap"><nav class="nav" style="padding:14px 0">
+  <a class="logo" href="../../index.html"><span class="logo-mark"><svg width="16" height="16" viewBox="0 0 24 24" class="ico"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="logo-text">Travelly<em>Ai</em></span></a>
+  <div class="nav-links"><a href="planner.html">Plan</a><a href="discover.html">Discover</a><a href="workspace.html">My Trips</a><a href="#">Marketplace</a><a href="#">Insights</a><a class="active" href="settings.html">Premium</a></div>
+  <div class="nav-actions"><button class="theme-toggle" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'"><svg class="sun ico" width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2"/></svg><svg class="moon ico" width="16" height="16" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg></button></div>
+</nav></div></div>
+
+<main class="st-wrap">
+  <nav class="side-nav">
+    <span class="sl sel">Appearance</span><span class="sl">Account &amp; profile</span><span class="sl">Constraints</span>
+    <span class="sl">Plans &amp; billing</span><span class="sl">Agent &amp; spend caps</span><span class="sl">Notifications</span><span class="sl">Privacy</span>
+  </nav>
+
+  <div>
+    <div class="panel">
+      <h3>Appearance</h3><div class="sub">T20.1 · theme, units, currency, language</div>
+      <div class="row"><span class="lbl">Theme <small>Shares the islamicinfo-theme key across the family</small></span>
+        <div class="seg"><span class="sel">Light</span><span>Dark</span><span>System</span></div></div>
+      <div class="row"><span class="lbl">Currency</span><div class="seg"><span class="sel">USD</span><span>EUR</span><span>GBP</span><span>SAR</span></div></div>
+      <div class="row"><span class="lbl">Units</span><div class="seg"><span class="sel">Metric</span><span>Imperial</span></div></div>
+    </div>
+
+    <div class="panel">
+      <h3>Constraints</h3><div class="sub">T20.2 · edits the onboarding constraint vector → writes profiles</div>
+      <div class="row"><span class="lbl">Halal awareness</span><div class="seg"><span>None</span><span class="sel">Halal-friendly</span><span>Strict</span></div></div>
+      <div class="row"><span class="lbl">Schedule around prayer times</span><span class="switch"></span></div>
+      <div class="row"><span class="lbl">Budget style</span><div class="seg"><span>Shoestring</span><span class="sel">Mid</span><span>Comfort</span><span>Luxury</span></div></div>
+      <div class="wf-note" style="margin:10px 0 0"><b>writes →</b> <span class="wf-ref">profiles.*</span> — the same vector the planner consumes. <span class="wf-ref">DB Schema §3.1</span></div>
+    </div>
+
+    <div class="panel">
+      <h3>Plans &amp; billing</h3><div class="sub">T20.6 · freemium + premium copilot</div>
+      <div class="plan" style="margin-bottom:8px"><div><div class="pt">Free</div><div style="font-size:11px;color:var(--ink-400)">Itineraries, Near Me, Umrah guide</div></div><span class="pp">Current</span></div>
+      <div class="plan pro"><div><div class="pt">Premium copilot</div><div style="font-size:11px;color:var(--ink-500)">Live edits, predictions, alerts, agent</div></div>
+        <div style="text-align:right"><div class="pp" style="color:var(--accent-gold)">$6–10/mo</div><button class="btn btn-gold" style="margin-top:4px">Upgrade</button></div></div>
+      <div class="wf-note" style="margin:10px 0 0"><b>open →</b> exact pricing &amp; payment processor are a founder decision (out of scope for this wireframe). <span class="wf-ref">your to-do · §5 legal/business</span></div>
+    </div>
+
+    <div class="panel">
+      <h3>Agent &amp; spend caps</h3><div class="sub">T20.7 · controls the Guardian Agent (T07 · 🟣 stub)</div>
+      <div class="row"><span class="lbl">Delegated booking <small>Watch → Propose → Execute-with-cap. Off until T07 ships.</small></span><span class="switch off"></span></div>
+    </div>
+  </div>
+</main>
+
+<footer class="ft"><div class="wrap"><div class="ft-bottom" style="border:none"><span>© 2026 TravellyAi · MVP wireframe</span><span class="mono" style="font-size:11px">T20 · settings</span></div></div></footer>
+</body>
+</html>

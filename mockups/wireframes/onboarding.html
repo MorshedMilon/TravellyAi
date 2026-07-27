@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WIREFRAME · Onboarding (T01) · TravellyAi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* TravellyAI wireframe tokens — inlined from wf.css so each page is self-contained (CLAUDE §3). */
+:root{--teal-900:#0F2A2C;--teal-800:#003F44;--teal-700:#00696e;--teal-500:#2ca4ab;--teal-300:#6AD7DE;--teal-50:#EAF5F5;--gold-700:#9A7C3F;--gold-500:#C5A059;--gold-300:#E2C896;--gold-50:#FBF6EA;--terracotta:#C77F4E;--sage:#7DA08A;--font-serif:'Cormorant Garamond',Georgia,serif;--font-sans:'Inter',-apple-system,sans-serif;--font-mono:'JetBrains Mono',monospace;--r-sm:8px;--r-md:12px;--r-lg:18px;--r-xl:24px;--r-pill:999px;--shadow-sm:0 1px 2px rgba(0,42,44,.04),0 1px 3px rgba(0,42,44,.04);--shadow-md:0 4px 16px rgba(0,42,44,.06),0 1px 3px rgba(0,42,44,.04);--shadow-lg:0 12px 40px rgba(0,42,44,.08),0 4px 12px rgba(0,42,44,.05);--shadow-glow:0 8px 32px rgba(0,105,110,.18)}
+:root[data-theme="light"]{--bg:#F4F7F7;--bg-card:#FAFBFB;--surface:#FFFFFF;--ink-900:#0F2A2C;--ink-700:#243738;--ink-500:#3d494a;--ink-400:#6d797a;--ink-300:#9DA8A9;--ink-200:#D4DCDC;--ink-100:#EEF2F2;--hairline:rgba(0,42,44,.08);--hairline-soft:rgba(0,42,44,.06);--hairline-teal:rgba(0,105,110,.15);--hairline-teal-2:rgba(0,105,110,.10);--tint-teal-bg:#EAF5F5;--tint-teal-fg:#00696e;--tint-gold-bg:#FBF6EA;--tint-gold-fg:#9A7C3F;--tint-terra-bg:rgba(199,127,78,.12);--tint-terra-fg:#C77F4E;--tint-sage-bg:rgba(125,160,138,.14);--tint-sage-fg:#5F8570;--accent-teal:#00696e;--accent-gold:#9A7C3F;--glass-nav:rgba(255,255,255,.85);--glass-card:rgba(255,255,255,.65);--glass-card-border:rgba(0,105,110,.15);--glass-pill:rgba(255,255,255,.70);color-scheme:light}
+:root[data-theme="dark"]{--bg:#07181A;--bg-card:#0C2123;--surface:#102B2D;--ink-900:#ECF6F6;--ink-700:#CFDCDC;--ink-500:#A6B8B8;--ink-400:#7F9192;--ink-300:#56696A;--ink-200:#2A4042;--ink-100:#173032;--hairline:rgba(255,255,255,.09);--hairline-soft:rgba(255,255,255,.06);--hairline-teal:rgba(0,150,160,.24);--hairline-teal-2:rgba(0,150,160,.16);--tint-teal-bg:rgba(44,164,171,.16);--tint-teal-fg:#6AD7DE;--tint-gold-bg:rgba(197,160,89,.16);--tint-gold-fg:#E2C896;--tint-terra-bg:rgba(199,127,78,.20);--tint-terra-fg:#DDA67E;--tint-sage-bg:rgba(125,160,138,.20);--tint-sage-fg:#9EC0AB;--accent-teal:#6AD7DE;--accent-gold:#E2C896;--glass-nav:rgba(8,22,24,.82);--glass-card:rgba(8,22,24,.66);--glass-card-border:rgba(0,150,160,.22);--glass-pill:rgba(12,33,35,.66);--shadow-sm:0 1px 2px rgba(0,0,0,.25),0 1px 3px rgba(0,0,0,.25);--shadow-md:0 4px 16px rgba(0,0,0,.32),0 1px 3px rgba(0,0,0,.30);--shadow-lg:0 18px 50px rgba(0,0,0,.50),0 6px 16px rgba(0,0,0,.35);--shadow-glow:0 8px 32px rgba(0,150,160,.28);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink-900);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;transition:background .3s ease,color .3s ease}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}.section{padding:56px 0}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-teal);font-weight:600;margin-bottom:12px}
+.section-label::before{content:'';width:24px;height:1px;background:var(--gold-500)}
+.section-title{font-family:var(--font-serif);font-size:34px;font-weight:600;color:var(--ink-900);letter-spacing:-.015em;line-height:1.1;margin-bottom:10px}
+.section-title em{color:var(--gold-500);font-style:italic;font-weight:500}
+.section-sub{font-size:15px;color:var(--ink-400);max-width:560px;line-height:1.6}.mono{font-family:var(--font-mono)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 16px;border-radius:var(--r-pill);font-family:var(--font-sans);font-size:12.5px;font-weight:500;border:none;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-1px)}.btn-lg{padding:12px 22px;font-size:14px}
+.btn-ghost{background:transparent;color:var(--ink-700)}.btn-ghost:hover{color:var(--accent-teal)}
+.btn-outline{background:var(--glass-pill);color:var(--accent-teal);border:.5px solid var(--hairline-teal);backdrop-filter:blur(8px)}
+.btn-primary{background:linear-gradient(135deg,var(--teal-700),var(--teal-500));color:#fff;box-shadow:0 2px 8px rgba(0,105,110,.25)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-500),var(--gold-700));color:#fff;box-shadow:0 2px 8px rgba(154,124,63,.25)}.arr{width:13px;height:13px}
+.tile{width:36px;height:36px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--tint-teal-bg);color:var(--tint-teal-fg)}
+.tile.gold{background:var(--tint-gold-bg);color:var(--tint-gold-fg)}.tile.terra{background:var(--tint-terra-bg);color:var(--tint-terra-fg)}.tile.sage{background:var(--tint-sage-bg);color:var(--tint-sage-fg)}
+.ico{stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--surface);border:.5px solid var(--hairline);border-radius:var(--r-lg);padding:22px 20px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:var(--r-pill);background:var(--glass-pill);border:.5px solid var(--hairline-teal);font-size:11px;font-weight:500;color:var(--accent-teal)}
+.hr{height:.5px;background:var(--hairline);border:none;margin:16px 0}
+.nav-outer{position:sticky;top:0;z-index:100;background:var(--glass-nav);backdrop-filter:blur(14px) saturate(1.5);border-bottom:.5px solid var(--hairline-teal-2)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--teal-700),var(--teal-500));display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,105,110,.25);color:#fff;position:relative}
+.logo-mark::after{content:'';position:absolute;top:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:var(--gold-500);border:1.5px solid var(--surface)}
+.logo-text{font-family:var(--font-serif);font-size:19px;font-weight:600;color:var(--ink-900);letter-spacing:-.01em}.logo-text em{color:var(--gold-500);font-style:italic;font-weight:500}
+.nav-links{display:flex;gap:26px;font-size:13px;color:var(--ink-500)}.nav-links a{position:relative;padding-bottom:4px}.nav-links a:hover{color:var(--ink-900)}
+.nav-links a.active{color:var(--accent-teal);font-weight:500}.nav-links a.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1.5px;background:var(--gold-500)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.theme-toggle{width:34px;height:34px;border-radius:var(--r-pill);display:flex;align-items:center;justify-content:center;background:var(--glass-pill);border:.5px solid var(--hairline-teal);color:var(--ink-700);cursor:pointer}
+.theme-toggle:hover{color:var(--accent-teal)}.theme-toggle .moon{display:none}:root[data-theme="dark"] .theme-toggle .sun{display:none}:root[data-theme="dark"] .theme-toggle .moon{display:block}
+@media(max-width:900px){.nav-links{display:none}}
+.ft{background:var(--bg-card);border-top:.5px solid var(--hairline);margin-top:48px}
+.ft-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;padding:48px 0 32px}
+.ft-tagline{font-size:13px;color:var(--ink-500);line-height:1.6;margin:12px 0 16px;max-width:280px}
+.ft-powered{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:var(--r-pill);background:var(--glass-pill);border:.5px solid var(--hairline-teal);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--accent-teal)}
+.ft-powered .orb{width:16px;height:16px;border-radius:5px;background:linear-gradient(135deg,var(--teal-700),var(--teal-500),var(--gold-500))}
+.ft-col-title{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-400);font-weight:600;margin-bottom:14px}
+.ft-links{display:flex;flex-direction:column;gap:10px}.ft-link{font-size:13px;color:var(--ink-500)}.ft-link:hover{color:var(--accent-teal)}
+.ft-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0 32px;border-top:.5px solid var(--hairline-soft);font-size:12px;color:var(--ink-400)}
+.wf-banner{background:repeating-linear-gradient(45deg,rgba(199,127,78,.10),rgba(199,127,78,.10) 10px,transparent 10px,transparent 20px);border-bottom:.5px solid var(--hairline);padding:8px 0}
+.wf-banner .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-500)}
+.wf-banner b{font-family:var(--font-mono);font-size:11px;color:var(--terracotta)}
+.wf-banner .wf-id{font-family:var(--font-mono);background:var(--tint-terra-bg);color:var(--tint-terra-fg);padding:2px 8px;border-radius:var(--r-pill);font-size:10px;font-weight:600}
+.wf-note{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.5;color:var(--ink-400);background:var(--tint-gold-bg);border-left:2px solid var(--gold-500);border-radius:6px;padding:8px 10px;margin:8px 0}
+.wf-note b{color:var(--accent-gold);font-weight:600}
+.wf-ref{font-family:var(--font-mono);font-size:10px;color:var(--accent-teal);background:var(--tint-teal-bg);padding:1px 6px;border-radius:4px;white-space:nowrap}
+.wf-ph{background:repeating-linear-gradient(45deg,var(--ink-100),var(--ink-100) 8px,transparent 8px,transparent 16px);border:.5px dashed var(--ink-300);border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;color:var(--ink-400);font-size:11px;font-style:italic;min-height:80px;text-align:center;padding:12px}
+</style>
+<style>
+  /* page-specific layout only — everything visual comes from wf.css tokens */
+  .ob-wrap{max-width:680px;margin:0 auto;padding:32px}
+  .stepper{display:flex;gap:6px;margin:8px 0 28px}
+  .step-dot{flex:1;height:4px;border-radius:2px;background:var(--ink-100)}
+  .step-dot.done{background:linear-gradient(90deg,var(--teal-700),var(--teal-500))}
+  .step-dot.active{background:linear-gradient(90deg,var(--teal-500),var(--gold-500))}
+  .ob-eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-teal);font-weight:600}
+  .ob-step-num{font-family:var(--font-mono);font-size:11px;color:var(--ink-400)}
+  .ob-h{font-family:var(--font-serif);font-size:32px;font-weight:600;letter-spacing:-.02em;margin:6px 0 6px;line-height:1.08}
+  .ob-h em{color:var(--gold-500);font-style:italic;font-weight:500}
+  .ob-sub{font-size:14px;color:var(--ink-500);line-height:1.6;margin-bottom:22px;max-width:520px}
+  .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .field label{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-400);font-weight:600}
+  .field .input{padding:11px 14px;border:.5px solid var(--hairline-teal);border-radius:var(--r-md);
+    background:var(--surface);font-size:13.5px;color:var(--ink-700);font-family:var(--font-sans)}
+  .field .input.ph{color:var(--ink-400);font-style:italic;font-family:var(--font-serif);font-size:15px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{padding:7px 13px;border-radius:var(--r-pill);background:var(--glass-pill);
+    border:.5px solid var(--hairline-teal);font-size:12px;color:var(--ink-700);cursor:pointer}
+  .chip.sel{background:var(--tint-teal-bg);color:var(--tint-teal-fg);border-color:var(--teal-500);font-weight:600}
+  .chip.gold.sel{background:var(--tint-gold-bg);color:var(--tint-gold-fg);border-color:var(--gold-500)}
+  .seg{display:flex;border:.5px solid var(--hairline-teal);border-radius:var(--r-pill);overflow:hidden;width:fit-content}
+  .seg span{padding:8px 16px;font-size:12px;color:var(--ink-500);cursor:pointer;border-right:.5px solid var(--hairline-teal)}
+  .seg span:last-child{border-right:none}
+  .seg span.sel{background:linear-gradient(135deg,var(--teal-700),var(--teal-500));color:#fff;font-weight:600}
+  .auth-row{display:flex;gap:10px;margin-bottom:14px}
+  .auth-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:var(--r-md);
+    border:.5px solid var(--hairline-teal);background:var(--surface);font-size:13px;font-weight:500;color:var(--ink-700);cursor:pointer}
+  .ob-foot{display:flex;align-items:center;justify-content:space-between;margin-top:24px;padding-top:18px;border-top:.5px solid var(--hairline)}
+  .toggle-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:.5px solid var(--hairline-soft)}
+  .toggle-row .lbl{font-size:13.5px;color:var(--ink-700)}
+  .toggle-row .lbl small{display:block;font-size:11px;color:var(--ink-400);margin-top:2px}
+  .switch{width:40px;height:22px;border-radius:var(--r-pill);background:var(--teal-700);position:relative;flex-shrink:0}
+  .switch::after{content:'';position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;background:#fff}
+  .switch.off{background:var(--ink-200)}
+  .switch.off::after{left:2px;right:auto}
+</style>
+</head>
+<body>
+
+<!-- WIREFRAME BANNER (annotation only — strips out for production) -->
+<div class="wf-banner"><div class="wrap">
+  <span class="wf-id">WIREFRAME</span>
+  <b>onboarding.html</b>
+  <span>· Module <span class="wf-ref">T01 · Begin Your Journey</span> · MVP 🟢 · high-fidelity, locked design tokens</span>
+</div></div>
+
+<!-- NAV (shared shell) -->
+<div class="nav-outer"><div class="wrap"><nav class="nav">
+  <a class="logo" href="../../index.html">
+    <span class="logo-mark"><svg width="16" height="16" viewBox="0 0 24 24" class="ico"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    <span class="logo-text">Travelly<em>Ai</em></span>
+  </a>
+  <div class="nav-links">
+    <a href="planner.html">Plan</a><a href="discover.html">Discover</a>
+    <a href="workspace.html">My Trips</a><a href="#">Marketplace</a>
+    <a href="#">Insights</a><a href="settings.html">Premium</a>
+  </div>
+  <div class="nav-actions">
+    <button class="theme-toggle" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'">
+      <svg class="sun ico" width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+      <svg class="moon ico" width="16" height="16" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg>
+    </button>
+    <a class="btn btn-ghost" href="#">Sign in</a>
+  </div>
+</nav></div></div>
+
+<!-- ONBOARDING BODY -->
+<main class="ob-wrap">
+
+  <div class="step-meta" style="display:flex;justify-content:space-between;align-items:center">
+    <span class="ob-eyebrow">Begin your journey</span>
+    <span class="ob-step-num">STEP 04 / 07</span>
+  </div>
+  <div class="stepper" aria-label="onboarding progress">
+    <span class="step-dot done"></span><span class="step-dot done"></span>
+    <span class="step-dot done"></span><span class="step-dot active"></span>
+    <span class="step-dot"></span><span class="step-dot"></span><span class="step-dot"></span>
+  </div>
+
+  <div class="wf-note"><b>Flow position →</b>&nbsp;Welcome · Auth · Profile · <b>Values &amp; constraints</b> · Dietary · Accessibility · Theme. This step (T01.5) builds the <b>constraint vector</b> that every later module (T02/T08/T09/T25) consumes. <span class="wf-ref">Flow 1 · Site-Map doc</span></div>
+
+  <!-- The exemplar step shown: T01.5 Values & Constraints (the most important) -->
+  <h1 class="ob-h">What matters on <em>your</em> trips?</h1>
+  <p class="ob-sub">These preferences shape every itinerary the AI builds — quietly, as filters and smart defaults. Change them anytime in Settings.</p>
+
+  <div class="card">
+
+    <div class="field">
+      <label>Halal awareness</label>
+      <div class="seg" role="radiogroup" aria-label="halal strictness">
+        <span>No preference</span><span class="sel">Halal-friendly</span><span>Strict halal</span><span>No-alcohol venues</span>
+      </div>
+      <div class="wf-note"><b>maps to</b>&nbsp;<span class="wf-ref">profiles.halal_strictness</span> → passed as a hard constraint to the planner when set. <span class="wf-ref">API-SPEC §2.1</span></div>
+    </div>
+
+    <div class="toggle-row">
+      <span class="lbl">Schedule around prayer times
+        <small>Itineraries avoid booking across a full prayer window; suggests masjid stops. Uses aladhan.com.</small></span>
+      <span class="switch" aria-label="prayer scheduling on"></span>
+    </div>
+    <div class="toggle-row">
+      <span class="lbl">Prefer prayer-space &amp; modesty-friendly venues
+        <small>Flags hotels/venues with prayer rooms and family/gender facilities.</small></span>
+      <span class="switch off" aria-label="off"></span>
+    </div>
+
+    <div class="field" style="margin-top:18px">
+      <label>Dietary &amp; allergies</label>
+      <div class="chips">
+        <span class="chip sel">Halal</span><span class="chip">Vegetarian</span><span class="chip">Vegan</span>
+        <span class="chip">Gluten-free</span><span class="chip">Nut allergy</span><span class="chip">Shellfish</span>
+      </div>
+      <div class="wf-note"><b>maps to</b>&nbsp;<span class="wf-ref">profiles.dietary[]</span> · <span class="wf-ref">DB Schema §3.1</span></div>
+    </div>
+
+    <div class="field" style="margin-bottom:0">
+      <label>Budget style</label>
+      <div class="chips">
+        <span class="chip">Shoestring</span><span class="chip gold sel">Mid</span>
+        <span class="chip">Comfort</span><span class="chip">Luxury</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="ob-foot">
+    <button class="btn btn-ghost">&larr; Back</button>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a class="btn btn-ghost" href="planner.html">Skip for now</a>
+      <button class="btn btn-primary btn-lg">Continue
+        <svg class="arr ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+
+  <!-- Compact preview of the other steps so the full flow is legible in one wireframe -->
+  <div class="section" style="padding:40px 0 0">
+    <span class="section-label">Full step flow (T01)</span>
+    <div class="wf-ph" style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;min-height:auto;background:none;border:none;padding:0">
+      <div class="card" style="padding:12px;text-align:center"><div class="ob-step-num">01</div><div style="font-size:11px;color:var(--ink-500);margin-top:4px">Welcome<br>value-prop</div></div>
+      <div class="card" style="padding:12px;text-align:center"><div class="ob-step-num">02</div><div style="font-size:11px;color:var(--ink-500);margin-top:4px">Auth<br>email/Google</div></div>
+      <div class="card" style="padding:12px;text-align:center"><div class="ob-step-num">03</div><div style="font-size:11px;color:var(--ink-500);margin-top:4px">Profile<br>airport, party</div></div>
+      <div class="card" style="padding:12px;text-align:center;border-color:var(--gold-500)"><div class="ob-step-num" style="color:var(--accent-gold)">04</div><div style="font-size:11px;color:var(--ink-700);margin-top:4px;font-weight:600">Values &amp;<br>constraints</div></div>
+      <div class="card" style="padding:12px;text-align:center"><div class="ob-step-num">05</div><div style="font-size:11px;color:var(--ink-500);margin-top:4px">Dietary<br>&amp; allergy</div></div>
+      <div class="card" style="padding:12px;text-align:center"><div class="ob-step-num">06</div><div style="font-size:11px;color:var(--ink-500);margin-top:4px">Access-<br>ibility</div></div>
+      <div class="card" style="padding:12px;text-align:center"><div class="ob-step-num">07</div><div style="font-size:11px;color:var(--ink-500);margin-top:4px">Theme,<br>units</div></div>
+    </div>
+    <div class="wf-note" style="margin-top:14px"><b>Step 02 (Auth)</b> offers email + Google (Supabase, T01.2); guests may skip and continue with constraints held in <span class="wf-ref">localStorage</span> until they sign up. On completion → write <span class="wf-ref">profiles</span> row → open planner pre-loaded. <span class="wf-ref">Flow 1</span></div>
+  </div>
+
+</main>
+
+<!-- FOOTER (shared shell, condensed) -->
+<footer class="ft"><div class="wrap">
+  <div class="ft-top">
+    <div>
+      <a class="logo" href="../../index.html"><span class="logo-mark"><svg width="16" height="16" viewBox="0 0 24 24" class="ico"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="logo-text">Travelly<em>Ai</em></span></a>
+      <p class="ft-tagline">Your dream trip, planned in 30 seconds. Halal-aware. Powered by Claude.</p>
+      <span class="ft-powered"><span class="orb"></span>Powered by Claude</span>
+    </div>
+    <div><div class="ft-col-title">Product</div><div class="ft-links"><a class="ft-link" href="planner.html">Plan</a><a class="ft-link" href="discover.html">Discover</a><a class="ft-link" href="umrah.html">Umrah</a><a class="ft-link" href="near-me.html">Near Me</a></div></div>
+    <div><div class="ft-col-title">Trust</div><div class="ft-links"><a class="ft-link" href="trust-center.html">Affiliate disclosure</a><a class="ft-link" href="trust-center.html">AI policy</a><a class="ft-link" href="trust-center.html">Privacy</a></div></div>
+    <div><div class="ft-col-title">Family</div><div class="ft-links"><a class="ft-link" href="#">IslamicInfo.org</a><a class="ft-link" href="#">QuranlyAI</a><a class="ft-link" href="#">MosqueFinder</a></div></div>
+  </div>
+  <div class="ft-bottom"><span>© 2026 TravellyAi · An <em style="color:var(--gold-500);font-style:italic">IslamicInfo.org</em> product</span><span class="mono" style="font-size:11px">v1.0 · MVP wireframe</span></div>
+</div></footer>
+
+</body>
+</html>

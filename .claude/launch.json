@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "travellyai-static",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["-y", "serve", "-l", "8123", "."],
+      "port": 8123
+    },
+    {
+      "name": "quranlyai",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["-y", "serve", "-l", "8124", "C:\\Users\\User\\Downloads\\QuranlyAi.com"],
+      "port": 8124
+    },
+    {
+      "name": "geniuslyai",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["-y", "serve", "-l", "8125", "C:\\Users\\User\\Downloads\\GeniuslyAI.com"],
+      "port": 8125
+    }
+  ]
+}

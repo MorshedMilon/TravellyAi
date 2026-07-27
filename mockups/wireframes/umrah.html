@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WIREFRAME · Umrah (T15) · TravellyAi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* TravellyAI wireframe tokens — inlined from wf.css so each page is self-contained (CLAUDE §3). */
+:root{--teal-900:#0F2A2C;--teal-800:#003F44;--teal-700:#00696e;--teal-500:#2ca4ab;--teal-300:#6AD7DE;--teal-50:#EAF5F5;--gold-700:#9A7C3F;--gold-500:#C5A059;--gold-300:#E2C896;--gold-50:#FBF6EA;--terracotta:#C77F4E;--sage:#7DA08A;--font-serif:'Cormorant Garamond',Georgia,serif;--font-sans:'Inter',-apple-system,sans-serif;--font-mono:'JetBrains Mono',monospace;--r-sm:8px;--r-md:12px;--r-lg:18px;--r-xl:24px;--r-pill:999px;--shadow-sm:0 1px 2px rgba(0,42,44,.04),0 1px 3px rgba(0,42,44,.04);--shadow-md:0 4px 16px rgba(0,42,44,.06),0 1px 3px rgba(0,42,44,.04);--shadow-lg:0 12px 40px rgba(0,42,44,.08),0 4px 12px rgba(0,42,44,.05);--shadow-glow:0 8px 32px rgba(0,105,110,.18)}
+:root[data-theme="light"]{--bg:#F4F7F7;--bg-card:#FAFBFB;--surface:#FFFFFF;--ink-900:#0F2A2C;--ink-700:#243738;--ink-500:#3d494a;--ink-400:#6d797a;--ink-300:#9DA8A9;--ink-200:#D4DCDC;--ink-100:#EEF2F2;--hairline:rgba(0,42,44,.08);--hairline-soft:rgba(0,42,44,.06);--hairline-teal:rgba(0,105,110,.15);--hairline-teal-2:rgba(0,105,110,.10);--tint-teal-bg:#EAF5F5;--tint-teal-fg:#00696e;--tint-gold-bg:#FBF6EA;--tint-gold-fg:#9A7C3F;--tint-terra-bg:rgba(199,127,78,.12);--tint-terra-fg:#C77F4E;--tint-sage-bg:rgba(125,160,138,.14);--tint-sage-fg:#5F8570;--accent-teal:#00696e;--accent-gold:#9A7C3F;--glass-nav:rgba(255,255,255,.85);--glass-card:rgba(255,255,255,.65);--glass-card-border:rgba(0,105,110,.15);--glass-pill:rgba(255,255,255,.70);color-scheme:light}
+:root[data-theme="dark"]{--bg:#07181A;--bg-card:#0C2123;--surface:#102B2D;--ink-900:#ECF6F6;--ink-700:#CFDCDC;--ink-500:#A6B8B8;--ink-400:#7F9192;--ink-300:#56696A;--ink-200:#2A4042;--ink-100:#173032;--hairline:rgba(255,255,255,.09);--hairline-soft:rgba(255,255,255,.06);--hairline-teal:rgba(0,150,160,.24);--hairline-teal-2:rgba(0,150,160,.16);--tint-teal-bg:rgba(44,164,171,.16);--tint-teal-fg:#6AD7DE;--tint-gold-bg:rgba(197,160,89,.16);--tint-gold-fg:#E2C896;--tint-terra-bg:rgba(199,127,78,.20);--tint-terra-fg:#DDA67E;--tint-sage-bg:rgba(125,160,138,.20);--tint-sage-fg:#9EC0AB;--accent-teal:#6AD7DE;--accent-gold:#E2C896;--glass-nav:rgba(8,22,24,.82);--glass-card:rgba(8,22,24,.66);--glass-card-border:rgba(0,150,160,.22);--glass-pill:rgba(12,33,35,.66);--shadow-sm:0 1px 2px rgba(0,0,0,.25),0 1px 3px rgba(0,0,0,.25);--shadow-md:0 4px 16px rgba(0,0,0,.32),0 1px 3px rgba(0,0,0,.30);--shadow-lg:0 18px 50px rgba(0,0,0,.50),0 6px 16px rgba(0,0,0,.35);--shadow-glow:0 8px 32px rgba(0,150,160,.28);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink-900);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;transition:background .3s ease,color .3s ease}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}.section{padding:56px 0}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-teal);font-weight:600;margin-bottom:12px}
+.section-label::before{content:'';width:24px;height:1px;background:var(--gold-500)}
+.section-title{font-family:var(--font-serif);font-size:34px;font-weight:600;color:var(--ink-900);letter-spacing:-.015em;line-height:1.1;margin-bottom:10px}
+.section-title em{color:var(--gold-500);font-style:italic;font-weight:500}
+.section-sub{font-size:15px;color:var(--ink-400);max-width:560px;line-height:1.6}.mono{font-family:var(--font-mono)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 16px;border-radius:var(--r-pill);font-family:var(--font-sans);font-size:12.5px;font-weight:500;border:none;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-1px)}.btn-lg{padding:12px 22px;font-size:14px}
+.btn-ghost{background:transparent;color:var(--ink-700)}.btn-ghost:hover{color:var(--accent-teal)}
+.btn-outline{background:var(--glass-pill);color:var(--accent-teal);border:.5px solid var(--hairline-teal);backdrop-filter:blur(8px)}
+.btn-primary{background:linear-gradient(135deg,var(--teal-700),var(--teal-500));color:#fff;box-shadow:0 2px 8px rgba(0,105,110,.25)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-500),var(--gold-700));color:#fff;box-shadow:0 2px 8px rgba(154,124,63,.25)}.arr{width:13px;height:13px}
+.tile{width:36px;height:36px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--tint-teal-bg);color:var(--tint-teal-fg)}
+.tile.gold{background:var(--tint-gold-bg);color:var(--tint-gold-fg)}.tile.terra{background:var(--tint-terra-bg);color:var(--tint-terra-fg)}.tile.sage{background:var(--tint-sage-bg);color:var(--tint-sage-fg)}
+.ico{stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--surface);border:.5px solid var(--hairline);border-radius:var(--r-lg);padding:22px 20px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:var(--r-pill);background:var(--glass-pill);border:.5px solid var(--hairline-teal);font-size:11px;font-weight:500;color:var(--accent-teal)}
+.hr{height:.5px;background:var(--hairline);border:none;margin:16px 0}
+.nav-outer{position:sticky;top:0;z-index:100;background:var(--glass-nav);backdrop-filter:blur(14px) saturate(1.5);border-bottom:.5px solid var(--hairline-teal-2)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--teal-700),var(--teal-500));display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,105,110,.25);color:#fff;position:relative}
+.logo-mark::after{content:'';position:absolute;top:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:var(--gold-500);border:1.5px solid var(--surface)}
+.logo-text{font-family:var(--font-serif);font-size:19px;font-weight:600;color:var(--ink-900);letter-spacing:-.01em}.logo-text em{color:var(--gold-500);font-style:italic;font-weight:500}
+.nav-links{display:flex;gap:26px;font-size:13px;color:var(--ink-500)}.nav-links a{position:relative;padding-bottom:4px}.nav-links a:hover{color:var(--ink-900)}
+.nav-links a.active{color:var(--accent-teal);font-weight:500}.nav-links a.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1.5px;background:var(--gold-500)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.theme-toggle{width:34px;height:34px;border-radius:var(--r-pill);display:flex;align-items:center;justify-content:center;background:var(--glass-pill);border:.5px solid var(--hairline-teal);color:var(--ink-700);cursor:pointer}
+.theme-toggle:hover{color:var(--accent-teal)}.theme-toggle .moon{display:none}:root[data-theme="dark"] .theme-toggle .sun{display:none}:root[data-theme="dark"] .theme-toggle .moon{display:block}
+@media(max-width:900px){.nav-links{display:none}}
+.ft{background:var(--bg-card);border-top:.5px solid var(--hairline);margin-top:48px}
+.ft-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0 32px;border-top:.5px solid var(--hairline-soft);font-size:12px;color:var(--ink-400)}
+.wf-banner{background:repeating-linear-gradient(45deg,rgba(199,127,78,.10),rgba(199,127,78,.10) 10px,transparent 10px,transparent 20px);border-bottom:.5px solid var(--hairline);padding:8px 0}
+.wf-banner .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-500)}
+.wf-banner b{font-family:var(--font-mono);font-size:11px;color:var(--terracotta)}
+.wf-banner .wf-id{font-family:var(--font-mono);background:var(--tint-terra-bg);color:var(--tint-terra-fg);padding:2px 8px;border-radius:var(--r-pill);font-size:10px;font-weight:600}
+.wf-note{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.5;color:var(--ink-400);background:var(--tint-gold-bg);border-left:2px solid var(--gold-500);border-radius:6px;padding:8px 10px;margin:8px 0}
+.wf-note b{color:var(--accent-gold);font-weight:600}
+.wf-ref{font-family:var(--font-mono);font-size:10px;color:var(--accent-teal);background:var(--tint-teal-bg);padding:1px 6px;border-radius:4px;white-space:nowrap}
+</style>
+<style>
+  .um-wrap{max-width:1000px;margin:0 auto;padding:24px 32px}
+  .hero{position:relative;overflow:hidden;border-radius:var(--r-xl);box-shadow:var(--shadow-lg);margin-bottom:22px;
+    background:radial-gradient(50% 70% at 50% 30%,rgba(197,160,89,.22),transparent 70%),linear-gradient(180deg,#0F2A2C 0%,#003F44 55%,#00696e 100%)}
+  .hero-in{position:relative;z-index:2;padding:40px 40px 44px;color:#fff}
+  .pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+  .hp{padding:5px 12px;border-radius:var(--r-pill);background:rgba(255,255,255,.10);border:.5px solid rgba(255,255,255,.15);font-size:10px;letter-spacing:.12em;font-weight:600;color:rgba(255,255,255,.9);display:inline-flex;align-items:center;gap:5px}
+  .hp.gold{background:rgba(197,160,89,.20);border-color:rgba(226,200,150,.30);color:var(--gold-300)}
+  .hp .pulse{width:5px;height:5px;border-radius:50%;background:var(--gold-300);animation:pg 1.8s infinite}
+  @keyframes pg{0%{box-shadow:0 0 0 0 rgba(226,200,150,.5)}70%{box-shadow:0 0 0 6px rgba(226,200,150,0)}100%{box-shadow:0 0 0 0 rgba(226,200,150,0)}}
+  .hero h1{font-family:var(--font-serif);font-size:42px;font-weight:600;line-height:1.05;letter-spacing:-.025em;max-width:560px;margin-bottom:10px}
+  .hero h1 .grad{background:linear-gradient(90deg,var(--gold-300),var(--gold-500),var(--gold-300));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-style:italic;font-weight:500}
+  .hero .sub{font-size:14px;color:rgba(255,255,255,.78);line-height:1.6;max-width:480px;margin-bottom:22px}
+  .mini{display:flex;flex-wrap:wrap;gap:26px;margin-top:26px;padding-top:20px;border-top:.5px solid rgba(255,255,255,.14)}
+  .mini .v{font-family:var(--font-serif);font-size:20px;font-weight:600;color:var(--gold-300)}
+  .mini .v .mono{font-family:var(--font-mono);font-size:16px}
+  .mini .l{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-top:2px}
+  .body2{display:grid;grid-template-columns:1fr .8fr;gap:18px}
+  .steps{position:relative;padding-left:24px}
+  .steps::before{content:'';position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--gold-500),var(--teal-500))}
+  .step{position:relative;padding:0 0 14px 16px}
+  .step::before{content:'';position:absolute;left:-24px;top:2px;width:18px;height:18px;border-radius:50%;background:var(--surface);border:2px solid var(--ink-300)}
+  .step.done::before{background:var(--gold-500);border-color:var(--gold-500)}
+  .step.current::before{border-color:var(--gold-500);box-shadow:0 0 0 4px rgba(197,160,89,.25);animation:pg 1.8s infinite}
+  .step .sn{font-family:var(--font-serif);font-size:16px;font-weight:600;display:flex;gap:8px;align-items:baseline}
+  .step .sn .ix{font-family:var(--font-mono);font-size:11px;color:var(--ink-400)}
+  .step .sd{font-size:12px;color:var(--ink-500);margin-top:2px}
+  .know{background:var(--surface);border:.5px solid var(--hairline);border-radius:var(--r-md);padding:13px 15px;margin-bottom:10px}
+  .know .kt{font-family:var(--font-serif);font-size:15px;font-weight:600;display:flex;gap:8px;align-items:center}
+  .know .kd{font-size:12px;color:var(--ink-500);margin-top:4px;line-height:1.5}
+  @media(max-width:760px){.body2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wf-banner"><div class="wrap"><span class="wf-id">WIREFRAME</span><b>umrah.html</b>
+  <span>· <span class="wf-ref">T15 · Hajj &amp; Umrah Flagship (v0)</span> · MVP 🟢 · informational 14-step journey</span></div></div>
+
+<div class="nav-outer"><div class="wrap"><nav class="nav" style="padding:14px 0">
+  <a class="logo" href="../../index.html"><span class="logo-mark"><svg width="16" height="16" viewBox="0 0 24 24" class="ico"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="logo-text">Travelly<em>Ai</em></span></a>
+  <div class="nav-links"><a href="planner.html">Plan</a><a class="active" href="discover.html">Discover</a><a href="workspace.html">My Trips</a><a href="#">Marketplace</a><a href="#">Insights</a><a href="settings.html">Premium</a></div>
+  <div class="nav-actions"><button class="theme-toggle" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'"><svg class="sun ico" width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2"/></svg><svg class="moon ico" width="16" height="16" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg></button></div>
+</nav></div></div>
+
+<main class="um-wrap">
+  <div class="hero"><div class="hero-in">
+    <div class="pills"><span class="hp gold"><span class="pulse"></span>41 DAYS TO UMRAH</span><span class="hp">7 NIGHTS</span><span class="hp">FAMILY · 4</span></div>
+    <h1>Your Umrah, <span class="grad">guided</span> step by step</h1>
+    <p class="sub">A calm, complete walkthrough — from e-Visa to Tawaf to Madinah. Planned with care, never rushed.</p>
+    <button class="btn btn-gold btn-lg">Start my plan <svg class="arr ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <div class="mini">
+      <div><div class="v"><span class="mono">$1,850</span></div><div class="l">Per person est.</div></div>
+      <div><div class="v"><span class="mono">200 m</span></div><div class="l">From al-Haram</div></div>
+      <div><div class="v"><span class="mono">14</span></div><div class="l">Ritual steps</div></div>
+      <div><div class="v"><span class="mono">12</span></div><div class="l">Verified hotels</div></div>
+    </div>
+  </div></div>
+
+  <div class="wf-note"><b>T15.1 →</b> 14-step ritual timeline with <code>complete</code> / <code>current</code> states; the gold pulse is the <b>only</b> sanctioned looping animation here (DESIGN §10). Hijri date allowed in gold italic serif (§11.3).</div>
+
+  <div class="body2">
+    <div>
+      <span class="section-label">The 14 steps</span>
+      <div class="steps" style="margin-top:12px">
+        <div class="step done"><div class="sn"><span class="ix">01</span> e-Visa &amp; Nusuk booking</div><div class="sd">Permits, slot windows, entry requirements.</div></div>
+        <div class="step done"><div class="sn"><span class="ix">02</span> Before you go</div><div class="sd">STC SIM, heat protocol, SAR cash, Rawdah windows.</div></div>
+        <div class="step current"><div class="sn"><span class="ix">03</span> Ihram &amp; Miqat</div><div class="sd">Entering the state of ihram; intention &amp; Talbiyah.</div></div>
+        <div class="step"><div class="sn"><span class="ix">04</span> Arrival at Masjid al-Haram</div><div class="sd">First sight of the Kaaba; what to do.</div></div>
+        <div class="step"><div class="sn"><span class="ix">05</span> Tawaf</div><div class="sd">Seven circuits; crowd-aware timing.</div></div>
+        <div class="step"><div class="sn"><span class="ix">06</span> Sa'i</div><div class="sd">Safa to Marwah; elderly-pace routing.</div></div>
+        <div class="step" style="opacity:.6"><div class="sn"><span class="ix">…</span> Halq/Taqsir → Madinah</div><div class="sd">Steps 07–14 continue.</div></div>
+      </div>
+      <div class="wf-note"><b>T15.3 / CLAUDE §12.8 →</b> manasik guidance is <b>opinion-tagged &amp; scholar-routed</b> ("recognized positions · consult your local scholar") — <b>never fatwa language</b>. Facts (distances, permits) are source-verified, never invented.</div>
+    </div>
+    <div>
+      <span class="section-label">Things to know</span>
+      <div style="margin-top:12px">
+        <div class="know"><div class="kt"><span class="tile gold" style="width:26px;height:26px"><svg width="13" height="13" viewBox="0 0 24 24" class="ico"><path d="M12 2v20M2 12h20"/></svg></span>Haramain transfers</div><div class="kd">High-speed rail + airport transfer planning between Makkah &amp; Madinah.</div></div>
+        <div class="know"><div class="kt"><span class="tile" style="width:26px;height:26px"><svg width="13" height="13" viewBox="0 0 24 24" class="ico"><path d="M12 21s-7-5.2-7-11a7 7 0 1114 0c0 5.8-7 11-7 11z"/></svg></span>Hotels near al-Haram</div><div class="kd">Verified stays by walking distance; per-person budget template.</div></div>
+        <div class="know"><div class="kt"><span class="tile terra" style="width:26px;height:26px"><svg width="13" height="13" viewBox="0 0 24 24" class="ico"><path d="M3 12h18M12 3v18"/></svg></span>Prayer context</div><div class="kd">Haramain prayer times via aladhan.com; Rawdah slot windows.</div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="ft"><div class="wrap"><div class="ft-bottom" style="border:none"><span>© 2026 TravellyAi · MVP wireframe</span><span class="mono" style="font-size:11px">T15 · umrah</span></div></div></footer>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WIREFRAME · Compare (T05) · TravellyAi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* TravellyAI wireframe tokens — inlined from wf.css so each page is self-contained (CLAUDE §3). */
+:root{--teal-900:#0F2A2C;--teal-800:#003F44;--teal-700:#00696e;--teal-500:#2ca4ab;--teal-300:#6AD7DE;--teal-50:#EAF5F5;--gold-700:#9A7C3F;--gold-500:#C5A059;--gold-300:#E2C896;--gold-50:#FBF6EA;--terracotta:#C77F4E;--sage:#7DA08A;--font-serif:'Cormorant Garamond',Georgia,serif;--font-sans:'Inter',-apple-system,sans-serif;--font-mono:'JetBrains Mono',monospace;--r-sm:8px;--r-md:12px;--r-lg:18px;--r-xl:24px;--r-pill:999px;--shadow-sm:0 1px 2px rgba(0,42,44,.04),0 1px 3px rgba(0,42,44,.04);--shadow-md:0 4px 16px rgba(0,42,44,.06),0 1px 3px rgba(0,42,44,.04);--shadow-lg:0 12px 40px rgba(0,42,44,.08),0 4px 12px rgba(0,42,44,.05);--shadow-glow:0 8px 32px rgba(0,105,110,.18)}
+:root[data-theme="light"]{--bg:#F4F7F7;--bg-card:#FAFBFB;--surface:#FFFFFF;--ink-900:#0F2A2C;--ink-700:#243738;--ink-500:#3d494a;--ink-400:#6d797a;--ink-300:#9DA8A9;--ink-200:#D4DCDC;--ink-100:#EEF2F2;--hairline:rgba(0,42,44,.08);--hairline-soft:rgba(0,42,44,.06);--hairline-teal:rgba(0,105,110,.15);--hairline-teal-2:rgba(0,105,110,.10);--tint-teal-bg:#EAF5F5;--tint-teal-fg:#00696e;--tint-gold-bg:#FBF6EA;--tint-gold-fg:#9A7C3F;--tint-terra-bg:rgba(199,127,78,.12);--tint-terra-fg:#C77F4E;--tint-sage-bg:rgba(125,160,138,.14);--tint-sage-fg:#5F8570;--accent-teal:#00696e;--accent-gold:#9A7C3F;--glass-nav:rgba(255,255,255,.85);--glass-card:rgba(255,255,255,.65);--glass-card-border:rgba(0,105,110,.15);--glass-pill:rgba(255,255,255,.70);color-scheme:light}
+:root[data-theme="dark"]{--bg:#07181A;--bg-card:#0C2123;--surface:#102B2D;--ink-900:#ECF6F6;--ink-700:#CFDCDC;--ink-500:#A6B8B8;--ink-400:#7F9192;--ink-300:#56696A;--ink-200:#2A4042;--ink-100:#173032;--hairline:rgba(255,255,255,.09);--hairline-soft:rgba(255,255,255,.06);--hairline-teal:rgba(0,150,160,.24);--hairline-teal-2:rgba(0,150,160,.16);--tint-teal-bg:rgba(44,164,171,.16);--tint-teal-fg:#6AD7DE;--tint-gold-bg:rgba(197,160,89,.16);--tint-gold-fg:#E2C896;--tint-terra-bg:rgba(199,127,78,.20);--tint-terra-fg:#DDA67E;--tint-sage-bg:rgba(125,160,138,.20);--tint-sage-fg:#9EC0AB;--accent-teal:#6AD7DE;--accent-gold:#E2C896;--glass-nav:rgba(8,22,24,.82);--glass-card:rgba(8,22,24,.66);--glass-card-border:rgba(0,150,160,.22);--glass-pill:rgba(12,33,35,.66);--shadow-sm:0 1px 2px rgba(0,0,0,.25),0 1px 3px rgba(0,0,0,.25);--shadow-md:0 4px 16px rgba(0,0,0,.32),0 1px 3px rgba(0,0,0,.30);--shadow-lg:0 18px 50px rgba(0,0,0,.50),0 6px 16px rgba(0,0,0,.35);--shadow-glow:0 8px 32px rgba(0,150,160,.28);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink-900);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;transition:background .3s ease,color .3s ease}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}.section{padding:56px 0}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-teal);font-weight:600;margin-bottom:12px}
+.section-label::before{content:'';width:24px;height:1px;background:var(--gold-500)}
+.section-title{font-family:var(--font-serif);font-size:34px;font-weight:600;color:var(--ink-900);letter-spacing:-.015em;line-height:1.1;margin-bottom:10px}
+.section-title em{color:var(--gold-500);font-style:italic;font-weight:500}
+.section-sub{font-size:15px;color:var(--ink-400);max-width:560px;line-height:1.6}.mono{font-family:var(--font-mono)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 16px;border-radius:var(--r-pill);font-family:var(--font-sans);font-size:12.5px;font-weight:500;border:none;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-1px)}.btn-lg{padding:12px 22px;font-size:14px}
+.btn-ghost{background:transparent;color:var(--ink-700)}.btn-ghost:hover{color:var(--accent-teal)}
+.btn-outline{background:var(--glass-pill);color:var(--accent-teal);border:.5px solid var(--hairline-teal);backdrop-filter:blur(8px)}
+.btn-primary{background:linear-gradient(135deg,var(--teal-700),var(--teal-500));color:#fff;box-shadow:0 2px 8px rgba(0,105,110,.25)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-500),var(--gold-700));color:#fff;box-shadow:0 2px 8px rgba(154,124,63,.25)}.arr{width:13px;height:13px}
+.tile{width:36px;height:36px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--tint-teal-bg);color:var(--tint-teal-fg)}
+.tile.gold{background:var(--tint-gold-bg);color:var(--tint-gold-fg)}.tile.terra{background:var(--tint-terra-bg);color:var(--tint-terra-fg)}.tile.sage{background:var(--tint-sage-bg);color:var(--tint-sage-fg)}
+.ico{stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--surface);border:.5px solid var(--hairline);border-radius:var(--r-lg);padding:22px 20px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:var(--r-pill);background:var(--glass-pill);border:.5px solid var(--hairline-teal);font-size:11px;font-weight:500;color:var(--accent-teal)}
+.hr{height:.5px;background:var(--hairline);border:none;margin:16px 0}
+.nav-outer{position:sticky;top:0;z-index:100;background:var(--glass-nav);backdrop-filter:blur(14px) saturate(1.5);border-bottom:.5px solid var(--hairline-teal-2)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--teal-700),var(--teal-500));display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,105,110,.25);color:#fff;position:relative}
+.logo-mark::after{content:'';position:absolute;top:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:var(--gold-500);border:1.5px solid var(--surface)}
+.logo-text{font-family:var(--font-serif);font-size:19px;font-weight:600;color:var(--ink-900);letter-spacing:-.01em}.logo-text em{color:var(--gold-500);font-style:italic;font-weight:500}
+.nav-links{display:flex;gap:26px;font-size:13px;color:var(--ink-500)}.nav-links a{position:relative;padding-bottom:4px}.nav-links a:hover{color:var(--ink-900)}
+.nav-links a.active{color:var(--accent-teal);font-weight:500}.nav-links a.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1.5px;background:var(--gold-500)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.theme-toggle{width:34px;height:34px;border-radius:var(--r-pill);display:flex;align-items:center;justify-content:center;background:var(--glass-pill);border:.5px solid var(--hairline-teal);color:var(--ink-700);cursor:pointer}
+.theme-toggle:hover{color:var(--accent-teal)}.theme-toggle .moon{display:none}:root[data-theme="dark"] .theme-toggle .sun{display:none}:root[data-theme="dark"] .theme-toggle .moon{display:block}
+@media(max-width:900px){.nav-links{display:none}}
+.ft{background:var(--bg-card);border-top:.5px solid var(--hairline);margin-top:48px}
+.ft-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0 32px;border-top:.5px solid var(--hairline-soft);font-size:12px;color:var(--ink-400)}
+.wf-banner{background:repeating-linear-gradient(45deg,rgba(199,127,78,.10),rgba(199,127,78,.10) 10px,transparent 10px,transparent 20px);border-bottom:.5px solid var(--hairline);padding:8px 0}
+.wf-banner .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-500)}
+.wf-banner b{font-family:var(--font-mono);font-size:11px;color:var(--terracotta)}
+.wf-banner .wf-id{font-family:var(--font-mono);background:var(--tint-terra-bg);color:var(--tint-terra-fg);padding:2px 8px;border-radius:var(--r-pill);font-size:10px;font-weight:600}
+.wf-note{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.5;color:var(--ink-400);background:var(--tint-gold-bg);border-left:2px solid var(--gold-500);border-radius:6px;padding:8px 10px;margin:8px 0}
+.wf-note b{color:var(--accent-gold);font-weight:600}
+.wf-ref{font-family:var(--font-mono);font-size:10px;color:var(--accent-teal);background:var(--tint-teal-bg);padding:1px 6px;border-radius:4px;white-space:nowrap}
+</style>
+<style>
+  .cm-wrap{max-width:900px;margin:0 auto;padding:24px 32px}
+  .opt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 18px}
+  .sort{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-500)}
+  .sort .seg{display:flex;border:.5px solid var(--hairline-teal);border-radius:var(--r-pill);overflow:hidden}
+  .sort .seg span{padding:6px 12px;font-size:11px;color:var(--ink-500)}
+  .sort .seg span.sel{background:linear-gradient(135deg,var(--teal-700),var(--teal-500));color:#fff;font-weight:600}
+  .aff-toggle{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-700)}
+  .switch{width:38px;height:21px;border-radius:var(--r-pill);background:var(--teal-700);position:relative}
+  .switch::after{content:'';position:absolute;top:2px;right:2px;width:17px;height:17px;border-radius:50%;background:#fff}
+  .prov{display:flex;align-items:center;gap:14px;background:var(--surface);border:.5px solid var(--hairline);border-radius:var(--r-lg);padding:16px 18px;margin-bottom:10px}
+  .prov .logo-sq{width:44px;height:44px;border-radius:var(--r-md);background:var(--tint-teal-bg);display:flex;align-items:center;justify-content:center;color:var(--tint-teal-fg);font-family:var(--font-serif);font-weight:600;flex-shrink:0}
+  .prov .info{flex:1;min-width:0}
+  .prov .pname{font-family:var(--font-serif);font-size:16px;font-weight:600}
+  .prov .pmeta{font-size:11.5px;color:var(--ink-500);margin-top:2px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .aff-tag{font-size:9px;letter-spacing:.06em;font-weight:700;text-transform:uppercase;color:var(--tint-gold-fg);background:var(--tint-gold-bg);padding:2px 6px;border-radius:var(--r-pill)}
+  .non-aff{font-size:9px;letter-spacing:.06em;font-weight:700;text-transform:uppercase;color:var(--ink-400);background:var(--ink-100);padding:2px 6px;border-radius:var(--r-pill)}
+  .hcs{font-family:var(--font-mono);font-size:9px;padding:2px 6px;background:var(--tint-teal-bg);color:var(--tint-teal-fg);border-radius:3px;font-weight:600}
+  .prov .price{text-align:right;flex-shrink:0}
+  .prov .price .total{font-family:var(--font-serif);font-size:20px;font-weight:600;color:var(--accent-teal)}
+  .prov .price .total .mono{font-family:var(--font-mono);font-size:16px}
+  .prov .price .lbl{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-400)}
+  .xray{background:var(--bg-card);border:.5px dashed var(--hairline-teal);border-radius:var(--r-md);padding:12px 14px;margin:4px 0 16px}
+  .xray-row{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-500);padding:3px 0}
+  .xray-row .v{font-family:var(--font-mono);color:var(--ink-700)}
+  .xray-row.total{border-top:.5px solid var(--hairline);margin-top:4px;padding-top:6px;font-weight:600;color:var(--ink-900)}
+</style>
+</head>
+<body>
+<div class="wf-banner"><div class="wrap"><span class="wf-id">WIREFRAME</span><b>compare.html</b>
+  <span>· <span class="wf-ref">T05 · Compare Engine (v0)</span> · MVP 🟢 · transparent affiliate meta-search</span></div></div>
+
+<div class="nav-outer"><div class="wrap"><nav class="nav" style="padding:14px 0">
+  <a class="logo" href="../../index.html"><span class="logo-mark"><svg width="16" height="16" viewBox="0 0 24 24" class="ico"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="logo-text">Travelly<em>Ai</em></span></a>
+  <div class="nav-links"><a href="planner.html">Plan</a><a href="discover.html">Discover</a><a href="workspace.html">My Trips</a><a href="#">Marketplace</a><a href="#">Insights</a><a href="settings.html">Premium</a></div>
+  <div class="nav-actions"><button class="theme-toggle" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'"><svg class="sun ico" width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2"/></svg><svg class="moon ico" width="16" height="16" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg></button></div>
+</nav></div></div>
+
+<main class="cm-wrap">
+  <span class="section-label">Compare · honest totals</span>
+  <h1 class="section-title">Hotels in <em>Istanbul</em> · Sep 1–7</h1>
+
+  <div class="opt-bar">
+    <div class="sort">Sort by <div class="seg"><span class="sel">True total cost</span><span>Advertised price</span><span>HCS</span></div></div>
+    <label class="aff-toggle"><span class="switch"></span> Show all options incl. non-affiliate</label>
+  </div>
+  <div class="wf-note"><b>T05.2–T05.3 / house rules →</b> every affiliate link is <b>labeled</b>; a permanent "show all options incl. non-affiliate" toggle exists; default sort is <b>true total cost, not commission</b>. <span class="wf-ref">CLAUDE §6.1 · API-SPEC §6</span></div>
+
+  <!-- provider cards -->
+  <div class="prov">
+    <div class="logo-sq">B</div>
+    <div class="info"><div class="pname">Sirkeci Mansion <span class="hcs">verified</span></div>
+      <div class="pmeta"><span class="aff-tag">Affiliate</span> via Booking.com · ⭐ 4.8 · no-alcohol · 200m to tram</div></div>
+    <div class="price"><div class="lbl">All-in total</div><div class="total"><span class="mono">$840</span></div>
+      <a class="btn btn-primary" style="margin-top:6px">View deal</a></div>
+  </div>
+  <div class="xray">
+    <div class="xray-row">Room (6 nts) <span class="v">$720</span></div>
+    <div class="xray-row">City tax <span class="v">$54</span></div>
+    <div class="xray-row">Service / cleaning <span class="v">$66</span></div>
+    <div class="xray-row total">True total <span class="v">$840</span></div>
+  </div>
+
+  <div class="prov">
+    <div class="logo-sq" style="background:var(--tint-gold-bg);color:var(--tint-gold-fg)">A</div>
+    <div class="info"><div class="pname">Hotel Amira</div>
+      <div class="pmeta"><span class="non-aff">Non-affiliate</span> direct site · ⭐ 4.6 · prayer room <span class="hcs">HCS 88</span></div></div>
+    <div class="price"><div class="lbl">All-in total</div><div class="total" style="color:var(--ink-700)"><span class="mono">$905</span></div>
+      <a class="btn btn-outline" style="margin-top:6px">View deal</a></div>
+  </div>
+
+  <div class="wf-note"><b>T05.4 →</b> the dashed <b>total-cost X-ray</b> panel breaks out hidden fees (static in v0, live in v1.x). <b>T05.7</b> HCS badge overlays each card from T08. <b>T05.5</b> live fare/rate APIs (Amadeus/Duffel/Kiwi) are 🔵 v1.x. <span class="wf-ref">Master-Module-List §T05</span></div>
+</main>
+
+<footer class="ft"><div class="wrap"><div class="ft-bottom" style="border:none"><span>© 2026 TravellyAi · MVP wireframe</span><span class="mono" style="font-size:11px">T05 · compare</span></div></div></footer>
+</body>
+</html>

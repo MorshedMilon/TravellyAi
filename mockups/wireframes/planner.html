@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WIREFRAME · AI Trip Planner (T02) · TravellyAi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* TravellyAI wireframe tokens — inlined from wf.css so each page is self-contained (CLAUDE §3). */
+:root{--teal-900:#0F2A2C;--teal-800:#003F44;--teal-700:#00696e;--teal-500:#2ca4ab;--teal-300:#6AD7DE;--teal-50:#EAF5F5;--gold-700:#9A7C3F;--gold-500:#C5A059;--gold-300:#E2C896;--gold-50:#FBF6EA;--terracotta:#C77F4E;--sage:#7DA08A;--font-serif:'Cormorant Garamond',Georgia,serif;--font-sans:'Inter',-apple-system,sans-serif;--font-mono:'JetBrains Mono',monospace;--r-sm:8px;--r-md:12px;--r-lg:18px;--r-xl:24px;--r-pill:999px;--shadow-sm:0 1px 2px rgba(0,42,44,.04),0 1px 3px rgba(0,42,44,.04);--shadow-md:0 4px 16px rgba(0,42,44,.06),0 1px 3px rgba(0,42,44,.04);--shadow-lg:0 12px 40px rgba(0,42,44,.08),0 4px 12px rgba(0,42,44,.05);--shadow-glow:0 8px 32px rgba(0,105,110,.18)}
+:root[data-theme="light"]{--bg:#F4F7F7;--bg-card:#FAFBFB;--surface:#FFFFFF;--ink-900:#0F2A2C;--ink-700:#243738;--ink-500:#3d494a;--ink-400:#6d797a;--ink-300:#9DA8A9;--ink-200:#D4DCDC;--ink-100:#EEF2F2;--hairline:rgba(0,42,44,.08);--hairline-soft:rgba(0,42,44,.06);--hairline-teal:rgba(0,105,110,.15);--hairline-teal-2:rgba(0,105,110,.10);--tint-teal-bg:#EAF5F5;--tint-teal-fg:#00696e;--tint-gold-bg:#FBF6EA;--tint-gold-fg:#9A7C3F;--tint-terra-bg:rgba(199,127,78,.12);--tint-terra-fg:#C77F4E;--tint-sage-bg:rgba(125,160,138,.14);--tint-sage-fg:#5F8570;--accent-teal:#00696e;--accent-gold:#9A7C3F;--glass-nav:rgba(255,255,255,.85);--glass-card:rgba(255,255,255,.65);--glass-card-border:rgba(0,105,110,.15);--glass-pill:rgba(255,255,255,.70);color-scheme:light}
+:root[data-theme="dark"]{--bg:#07181A;--bg-card:#0C2123;--surface:#102B2D;--ink-900:#ECF6F6;--ink-700:#CFDCDC;--ink-500:#A6B8B8;--ink-400:#7F9192;--ink-300:#56696A;--ink-200:#2A4042;--ink-100:#173032;--hairline:rgba(255,255,255,.09);--hairline-soft:rgba(255,255,255,.06);--hairline-teal:rgba(0,150,160,.24);--hairline-teal-2:rgba(0,150,160,.16);--tint-teal-bg:rgba(44,164,171,.16);--tint-teal-fg:#6AD7DE;--tint-gold-bg:rgba(197,160,89,.16);--tint-gold-fg:#E2C896;--tint-terra-bg:rgba(199,127,78,.20);--tint-terra-fg:#DDA67E;--tint-sage-bg:rgba(125,160,138,.20);--tint-sage-fg:#9EC0AB;--accent-teal:#6AD7DE;--accent-gold:#E2C896;--glass-nav:rgba(8,22,24,.82);--glass-card:rgba(8,22,24,.66);--glass-card-border:rgba(0,150,160,.22);--glass-pill:rgba(12,33,35,.66);--shadow-sm:0 1px 2px rgba(0,0,0,.25),0 1px 3px rgba(0,0,0,.25);--shadow-md:0 4px 16px rgba(0,0,0,.32),0 1px 3px rgba(0,0,0,.30);--shadow-lg:0 18px 50px rgba(0,0,0,.50),0 6px 16px rgba(0,0,0,.35);--shadow-glow:0 8px 32px rgba(0,150,160,.28);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink-900);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;transition:background .3s ease,color .3s ease}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}.section{padding:56px 0}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-teal);font-weight:600;margin-bottom:12px}
+.section-label::before{content:'';width:24px;height:1px;background:var(--gold-500)}
+.section-title{font-family:var(--font-serif);font-size:34px;font-weight:600;color:var(--ink-900);letter-spacing:-.015em;line-height:1.1;margin-bottom:10px}
+.section-title em{color:var(--gold-500);font-style:italic;font-weight:500}
+.section-sub{font-size:15px;color:var(--ink-400);max-width:560px;line-height:1.6}.mono{font-family:var(--font-mono)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 16px;border-radius:var(--r-pill);font-family:var(--font-sans);font-size:12.5px;font-weight:500;border:none;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-1px)}.btn-lg{padding:12px 22px;font-size:14px}
+.btn-ghost{background:transparent;color:var(--ink-700)}.btn-ghost:hover{color:var(--accent-teal)}
+.btn-outline{background:var(--glass-pill);color:var(--accent-teal);border:.5px solid var(--hairline-teal);backdrop-filter:blur(8px)}
+.btn-primary{background:linear-gradient(135deg,var(--teal-700),var(--teal-500));color:#fff;box-shadow:0 2px 8px rgba(0,105,110,.25)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-500),var(--gold-700));color:#fff;box-shadow:0 2px 8px rgba(154,124,63,.25)}.arr{width:13px;height:13px}
+.tile{width:36px;height:36px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--tint-teal-bg);color:var(--tint-teal-fg)}
+.tile.gold{background:var(--tint-gold-bg);color:var(--tint-gold-fg)}.tile.terra{background:var(--tint-terra-bg);color:var(--tint-terra-fg)}.tile.sage{background:var(--tint-sage-bg);color:var(--tint-sage-fg)}
+.ico{stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--surface);border:.5px solid var(--hairline);border-radius:var(--r-lg);padding:22px 20px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:var(--r-pill);background:var(--glass-pill);border:.5px solid var(--hairline-teal);font-size:11px;font-weight:500;color:var(--accent-teal)}
+.hr{height:.5px;background:var(--hairline);border:none;margin:16px 0}
+.nav-outer{position:sticky;top:0;z-index:100;background:var(--glass-nav);backdrop-filter:blur(14px) saturate(1.5);border-bottom:.5px solid var(--hairline-teal-2)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--teal-700),var(--teal-500));display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,105,110,.25);color:#fff;position:relative}
+.logo-mark::after{content:'';position:absolute;top:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:var(--gold-500);border:1.5px solid var(--surface)}
+.logo-text{font-family:var(--font-serif);font-size:19px;font-weight:600;color:var(--ink-900);letter-spacing:-.01em}.logo-text em{color:var(--gold-500);font-style:italic;font-weight:500}
+.nav-links{display:flex;gap:26px;font-size:13px;color:var(--ink-500)}.nav-links a{position:relative;padding-bottom:4px}.nav-links a:hover{color:var(--ink-900)}
+.nav-links a.active{color:var(--accent-teal);font-weight:500}.nav-links a.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1.5px;background:var(--gold-500)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.theme-toggle{width:34px;height:34px;border-radius:var(--r-pill);display:flex;align-items:center;justify-content:center;background:var(--glass-pill);border:.5px solid var(--hairline-teal);color:var(--ink-700);cursor:pointer}
+.theme-toggle:hover{color:var(--accent-teal)}.theme-toggle .moon{display:none}:root[data-theme="dark"] .theme-toggle .sun{display:none}:root[data-theme="dark"] .theme-toggle .moon{display:block}
+@media(max-width:900px){.nav-links{display:none}}
+.ft{background:var(--bg-card);border-top:.5px solid var(--hairline);margin-top:48px}
+.ft-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;padding:48px 0 32px}
+.ft-tagline{font-size:13px;color:var(--ink-500);line-height:1.6;margin:12px 0 16px;max-width:280px}
+.ft-powered{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:var(--r-pill);background:var(--glass-pill);border:.5px solid var(--hairline-teal);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--accent-teal)}
+.ft-powered .orb{width:16px;height:16px;border-radius:5px;background:linear-gradient(135deg,var(--teal-700),var(--teal-500),var(--gold-500))}
+.ft-col-title{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-400);font-weight:600;margin-bottom:14px}
+.ft-links{display:flex;flex-direction:column;gap:10px}.ft-link{font-size:13px;color:var(--ink-500)}.ft-link:hover{color:var(--accent-teal)}
+.ft-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0 32px;border-top:.5px solid var(--hairline-soft);font-size:12px;color:var(--ink-400)}
+.wf-banner{background:repeating-linear-gradient(45deg,rgba(199,127,78,.10),rgba(199,127,78,.10) 10px,transparent 10px,transparent 20px);border-bottom:.5px solid var(--hairline);padding:8px 0}
+.wf-banner .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-500)}
+.wf-banner b{font-family:var(--font-mono);font-size:11px;color:var(--terracotta)}
+.wf-banner .wf-id{font-family:var(--font-mono);background:var(--tint-terra-bg);color:var(--tint-terra-fg);padding:2px 8px;border-radius:var(--r-pill);font-size:10px;font-weight:600}
+.wf-note{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.5;color:var(--ink-400);background:var(--tint-gold-bg);border-left:2px solid var(--gold-500);border-radius:6px;padding:8px 10px;margin:8px 0}
+.wf-note b{color:var(--accent-gold);font-weight:600}
+.wf-ref{font-family:var(--font-mono);font-size:10px;color:var(--accent-teal);background:var(--tint-teal-bg);padding:1px 6px;border-radius:4px;white-space:nowrap}
+.wf-ph{background:repeating-linear-gradient(45deg,var(--ink-100),var(--ink-100) 8px,transparent 8px,transparent 16px);border:.5px dashed var(--ink-300);border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;color:var(--ink-400);font-size:11px;font-style:italic;min-height:80px;text-align:center;padding:12px}
+</style>
+<style>
+  .pl-wrap{max-width:760px;margin:0 auto;padding:28px 32px}
+  .prompt-bar{display:flex;gap:6px;padding:8px;background:var(--surface);border:.5px solid var(--hairline-teal);
+    border-radius:var(--r-lg);box-shadow:0 8px 32px rgba(0,105,110,.08);align-items:center;margin-bottom:14px}
+  .ai-orb{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--teal-700),var(--teal-500),var(--gold-500));
+    display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;box-shadow:0 2px 8px rgba(0,105,110,.25)}
+  .prompt-field{flex:1;padding:10px 4px;font-family:var(--font-serif);font-style:italic;font-size:16px;color:var(--ink-400)}
+  .quick-prompts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+  .qp{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:var(--r-pill);
+    background:var(--glass-pill);border:.5px solid var(--hairline-teal);font-size:11.5px;color:var(--accent-teal);font-weight:500}
+  .trip-head{display:flex;justify-content:space-between;align-items:flex-end;margin:8px 0 4px}
+  .trip-h{font-family:var(--font-serif);font-size:26px;font-weight:600;letter-spacing:-.02em}
+  .ai-badge{font-family:var(--font-mono);font-size:9.5px;padding:3px 8px;background:var(--tint-teal-bg);
+    color:var(--tint-teal-fg);border-radius:4px;font-weight:600}
+  .daytabs{display:flex;gap:4px;margin:16px 0;overflow-x:auto}
+  .daytab{padding:6px 14px;border-radius:var(--r-md);font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-400);border:.5px solid var(--hairline);text-align:center;flex-shrink:0}
+  .daytab .n{font-family:var(--font-serif);font-size:16px;font-weight:600;color:var(--ink-900);display:block}
+  .daytab.active{background:linear-gradient(135deg,var(--teal-700),var(--teal-500));color:#fff}
+  .daytab.active .n{color:#fff}
+  .tl{position:relative;padding-left:22px}
+  .tl::before{content:'';position:absolute;left:8px;top:6px;bottom:10px;width:1.5px;background:linear-gradient(180deg,var(--teal-500),var(--gold-500))}
+  .stop{position:relative;padding:0 0 12px 14px}
+  .stop::before{content:'';position:absolute;left:-22px;top:4px;width:16px;height:16px;border-radius:50%;
+    background:var(--surface);border:2px solid var(--teal-700);box-shadow:0 0 0 3px rgba(0,105,110,.1)}
+  .stop.food::before{border-color:var(--terracotta);box-shadow:0 0 0 3px rgba(199,127,78,.15)}
+  .stop.hotel::before{border-color:var(--gold-500);box-shadow:0 0 0 3px rgba(197,160,89,.15)}
+  .stopcard{background:var(--bg-card);border:.5px solid var(--hairline);border-radius:var(--r-md);padding:11px 13px}
+  .stoprow{display:flex;align-items:center;gap:8px}
+  .time{font-family:var(--font-mono);font-size:10.5px;color:var(--accent-teal);font-weight:600}
+  .tag{padding:2px 7px;border-radius:4px;background:var(--tint-teal-bg);color:var(--tint-teal-fg);font-size:9px;letter-spacing:.06em;font-weight:600;text-transform:uppercase}
+  .tag.food{background:var(--tint-terra-bg);color:var(--tint-terra-fg)}
+  .tag.hotel{background:var(--tint-gold-bg);color:var(--tint-gold-fg)}
+  .cost{font-family:var(--font-mono);font-size:11px;color:var(--accent-gold);font-weight:600;margin-left:auto}
+  .stopname{font-family:var(--font-serif);font-size:15px;font-weight:600;margin-top:4px}
+  .stopmeta{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--ink-500);margin-top:3px}
+  .hcs{font-family:var(--font-mono);font-size:9px;padding:2px 6px;background:var(--tint-terra-bg);color:var(--tint-terra-fg);border-radius:3px;font-weight:600}
+  .refine{display:flex;gap:6px;align-items:center;margin-top:18px;padding:8px;background:var(--surface);border:.5px solid var(--hairline-teal);border-radius:var(--r-pill)}
+  .refine .field{flex:1;padding:6px 12px;font-size:12px;color:var(--ink-400)}
+  .save-row{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:16px;border-top:.5px solid var(--hairline)}
+  .nav-mini{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+</style>
+</head>
+<body>
+<div class="wf-banner"><div class="wrap"><span class="wf-id">WIREFRAME</span><b>planner.html</b>
+  <span>· <span class="wf-ref">T02 · AI Trip Planner</span> · MVP 🟢 · the conversational itinerary engine</span></div></div>
+
+<div class="nav-outer"><div class="wrap"><nav class="nav nav-mini">
+  <a class="logo" href="../../index.html"><span class="logo-mark"><svg width="16" height="16" viewBox="0 0 24 24" class="ico"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="logo-text">Travelly<em>Ai</em></span></a>
+  <div class="nav-links"><a class="active" href="planner.html">Plan</a><a href="discover.html">Discover</a><a href="workspace.html">My Trips</a><a href="#">Marketplace</a><a href="#">Insights</a><a href="settings.html">Premium</a></div>
+  <div class="nav-actions"><button class="theme-toggle" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'"><svg class="sun ico" width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg><svg class="moon ico" width="16" height="16" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg></button><a class="btn btn-ghost" href="#">Sign in</a></div>
+</nav></div></div>
+
+<main class="pl-wrap">
+  <span class="section-label">Describe it · we build it</span>
+  <h1 class="section-title" style="margin-bottom:16px">Where to, and <em>how</em> do you travel?</h1>
+
+  <div class="prompt-bar">
+    <span class="ai-orb"><svg width="15" height="15" viewBox="0 0 24 24" class="ico"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></span>
+    <span class="prompt-field">7 days in Istanbul, mid-budget, foodie + culture, halal…</span>
+    <button class="btn btn-primary">Plan trip <svg class="arr ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="quick-prompts">
+    <span class="qp">🏝️ Beach getaway under $1500</span><span class="qp">🕌 Halal-friendly city break</span>
+    <span class="qp">👨‍👩‍👧 Family week</span><span class="qp">✨ Surprise me</span>
+  </div>
+  <div class="wf-note"><b>T02.1–T02.2 →</b> the prompt is merged with the onboarding <b>constraint vector</b> into the planning brief, then sent to Claude via the serverless proxy (no key in client). <span class="wf-ref">API-SPEC §2.1 · D-008</span></div>
+
+  <hr class="hr" />
+
+  <!-- RESULT STATE -->
+  <div class="trip-head">
+    <div><div class="ob-step-num mono" style="font-size:10px;color:var(--ink-400);letter-spacing:.12em">RESULT · RENDERED FROM ITINERARY JSON</div>
+      <div class="trip-h">7 Days in <em style="color:var(--gold-500);font-style:italic">Istanbul</em> — Culture &amp; Halal Food</div></div>
+    <span class="ai-badge">AI · 84% · model + halal data</span>
+  </div>
+  <div class="wf-note"><b>T02.3–T02.4 →</b> render pipeline turns <span class="wf-ref">API-SPEC §2.2</span> JSON into timeline cards. Every cost/time/confidence is JetBrains Mono; any <code>ai</code> block shows the AI badge; <code>hcs</code> shows the HCS badge (T08).</div>
+
+  <div class="daytabs">
+    <div class="daytab active">D<span class="n">1</span></div><div class="daytab">D<span class="n">2</span></div>
+    <div class="daytab">D<span class="n">3</span></div><div class="daytab">D<span class="n">4</span></div>
+    <div class="daytab">D<span class="n">5</span></div><div class="daytab">D<span class="n">6</span></div><div class="daytab">D<span class="n">7</span></div>
+  </div>
+
+  <div class="tl">
+    <div class="stop"><div class="stopcard"><div class="stoprow"><span class="time">09:00</span><span class="tag">SIGHT</span><span class="cost">$15</span></div>
+      <div class="stopname">Hagia Sophia &amp; Blue Mosque</div><div class="stopmeta">⭐ 4.9 · 2 hr <span class="hcs" style="background:var(--tint-teal-bg);color:var(--tint-teal-fg)">prayer space</span></div></div></div>
+    <div class="stop food"><div class="stopcard"><div class="stoprow"><span class="time">12:30</span><span class="tag food">HALAL</span><span class="cost">$18</span></div>
+      <div class="stopname">Hamdi Restaurant</div><div class="stopmeta">⭐ 4.7 · lunch <span class="hcs">HCS 92</span></div></div></div>
+    <div class="stop hotel"><div class="stopcard"><div class="stoprow"><span class="time">20:00</span><span class="tag hotel">HOTEL</span><span class="cost">$120/nt</span></div>
+      <div class="stopname">Sirkeci Mansion</div><div class="stopmeta">⭐ 4.8 · no-alcohol <span class="hcs" style="background:var(--tint-gold-bg);color:var(--tint-gold-fg)">verified</span></div></div></div>
+  </div>
+
+  <div class="refine">
+    <span class="ai-orb" style="width:24px;height:24px"><svg width="13" height="13" viewBox="0 0 24 24" class="ico"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></span>
+    <span class="field">"swap lunch for a vegetarian halal spot"…</span>
+    <button class="btn btn-outline">Refine</button>
+  </div>
+  <div class="wf-note"><b>T02.5 →</b> refinement is a <b>JSON patch</b>, not a regen: model returns <code>ops[]</code> + budget delta + one-line explanation. <span class="wf-ref">API-SPEC §2.3</span></div>
+
+  <div class="save-row">
+    <div><span class="ob-step-num mono" style="font-size:9px;letter-spacing:.12em;color:var(--ink-400)">TRIP TOTAL</span>
+      <div style="font-family:var(--font-serif);font-size:22px;font-weight:600;color:var(--accent-teal)"><span class="mono" style="font-size:18px">$1,450</span></div></div>
+    <button class="btn btn-primary btn-lg">Save as trip → Workspace <svg class="arr ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="wf-note"><b>T02.9 →</b> "Save as trip" hands the JSON to Workspace (T03) and inserts a <span class="wf-ref">trips</span> row in Supabase. If signed out → prompt sign-up first (Flow 2 branch). <span class="wf-ref">Flow 2 · DB Schema §3.2</span></div>
+</main>
+
+<footer class="ft"><div class="wrap"><div class="ft-bottom" style="border:none"><span>© 2026 TravellyAi · MVP wireframe</span><span class="mono" style="font-size:11px">T02 · planner</span></div></div></footer>
+</body>
+</html>
